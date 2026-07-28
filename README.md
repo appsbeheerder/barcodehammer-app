@@ -3,7 +3,7 @@
 Openbare informatiepagina's voor de app **Barcodehammer**: privacybeleid,
 gebruiksvoorwaarden en ondersteuning, in het Nederlands, Engels en Spaans.
 
-Live op <https://appsbeheerder.github.io/barcodehammer/>.
+Live op <https://appsbeheerder.github.io/barcodehammer-app/>.
 
 | Pagina | NL | EN | ES |
 |---|---|---|---|
@@ -26,4 +26,4 @@ hier maakt, raak je bij de volgende publicatie kwijt.
 
 <appsbeheerder@lichtgolf.nl>
 
-Barcodehammer is ontwikkeld door Eric M. Kok.
+Barcodehammer is ontwikkeld door Eric M. Kok - Eric de Magiër.
