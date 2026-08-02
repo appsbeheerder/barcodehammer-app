@@ -34,7 +34,7 @@
 
 <main>
 
-<p class="datum">Laatst bijgewerkt: 28 juli 2026 · Geldig voor de app
+<p class="datum">Laatst bijgewerkt: 30 juli 2026 · Geldig voor de app
 <strong>Barcodehammer</strong> (Android en iOS)</p>
 
 <div class="kader nadruk">
@@ -47,8 +47,17 @@
 </div>
 
 <h2>1. Welke gegevens worden verzameld?</h2>
-<p><strong>Geen.</strong> De app vraagt geen internetrecht aan en legt geen
-verbinding. Er is geen server waar iets terechtkomt.</p>
+<p><strong>Geen.</strong> De app legt zelf geen verbinding. Er is geen server
+waar iets terechtkomt.</p>
+<p>Het internetrecht staat wel in het app-bestand. Barcodehammer vraagt het niet
+aan; het komt uit de scanbibliotheek van Google (ML Kit) die de codes herkent, en
+die zet het recht in haar eigen deel van het bestand. Die bibliotheek kan er
+gebruiksgegevens over zichzelf mee naar Google sturen. Wat je scant of maakt zit
+daar niet in: dat blijft op je toestel.</p>
+<p>Voor de eenmalige aankoop van Pro staat ook de toestemming
+com.android.vending.BILLING in het app-bestand. Die aankoop loopt via de Play
+Store-app op je toestel: Google verwerkt de betaling en Barcodehammer krijgt
+alleen te horen of er betaald is. Er gaat geen betaalgegeven door de app heen.</p>
 <p>Concreet betekent dat: geen registratie of inloggegevens, geen
 advertentie-identificatoren, geen analysesoftware of crashrapportage, geen
 locatiegegevens, contacten, agenda of microfoon, en geen cookies.</p>
