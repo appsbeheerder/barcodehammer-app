@@ -175,6 +175,42 @@ th {
   font-weight: 600;
 }
 
+/* Wel voorgelezen, niet getoond. Voor het bijschrift van de tabel: wie hem ziet
+   leest de kop erboven al, wie hem laat voorlezen hoort anders alleen cijfers
+   zonder te weten waar ze bij horen. */
+.verborgen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* De vergelijkingstabel op de startpagina. De eerste kolom beschrijft, de
+   kolommen erna dragen een vinkje of een streepje en zijn daarom smal en
+   gecentreerd. Op een smal scherm mag hij opzij schuiven in plaats van de
+   woorden in het midden te breken; vandaar de omhulling eromheen. */
+.vergelijk-omhulsel {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+}
+
+.vergelijk-omhulsel table { margin: 0; }
+
+.vergelijk th:first-child { min-width: 14rem; }
+
+.vergelijk th + th,
+.vergelijk td + td {
+  text-align: center;
+  width: 7rem;
+}
+
+/* Het vinkje zelf zegt het al voor wie kleur ziet; de tekst in het
+   `aria-label` van de cel zegt het voor wie het laat voorlezen. */
+.ja { color: var(--groen); font-weight: 700; }
+.nee { color: var(--grijs); }
+
 code {
   background: #f2f4f5;
   padding: 0.1rem 0.35rem;
@@ -245,6 +281,8 @@ footer a { color: var(--teal); }
   body { background: var(--wit); }
 
   th { background: #12313d; }
+
+  .ja { color: #6ede8f; }
 
   code { background: #17262c; }
 
