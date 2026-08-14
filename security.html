@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beveiliging: hoe Barcodehammer je gegevens versleutelt</title>
+<meta name="description" content="De geschiedenis staat versleuteld met AES-256-GCM en de sleutel in de beveiligde opslag van het toestel. De ticketkluis gaat pas open na een vingerafdruk, gezicht, pincode of patroon.">
+<meta name="theme-color" content="#00695c">
+<link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/security.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Beveiliging: hoe Barcodehammer je gegevens versleutelt">
+<meta property="og:description" content="AES-256-GCM, een sleutel in de beveiligde opslag van het toestel, en een kluis die pas opengaat na authenticatie.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/security.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Barcodehammer", "item": "https://appsbeheerder.github.io/barcodehammer-app/" },
+        { "@type": "ListItem", "position": 2, "name": "Beveiliging", "item": "https://appsbeheerder.github.io/barcodehammer-app/security.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hoe is de geschiedenis van Barcodehammer versleuteld?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De geschiedenis staat als versleuteld bestand in de privémap van de app, met AES-256-GCM. Elke versleuteling krijgt een eigen nonce. De sleutel staat in de beveiligde opslag van het besturingssysteem en nergens anders: niet in de gewone instellingen, niet in een logregel en niet in een exportbestand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat gebeurt er als ik in Barcodehammer alles wis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bij Alles wissen wordt ook de sleutel vervangen. Een gewist bestand is op flashgeheugen soms terug te halen; zonder de oude sleutel is wat er dan nog staat onleesbaar. Terughalen kan daarna niet meer, ook niet door de maker van de app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoe werkt het slot op de ticketkluis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De tickets staan in een tweede versleuteld bestand. De sleutel daarvan zit omhuld door een sleutel in de Android Keystore die alleen te gebruiken is direct na authenticatie met vingerafdruk, gezicht, pincode of patroon. Zonder die authenticatie is er niets te lezen, ook niet voor wie het bestand van het toestel haalt. Dit vraagt Android 10 of nieuwer en een schermvergrendeling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom zijn mijn tickets weg na het toevoegen van een vingerafdruk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Als er een vingerafdruk of gezichtsscan op het toestel bijkomt, gooit Android de sleutel van de kluis weg. Dat is met opzet: anders kan wie de pincode kent er een eigen vinger aan toevoegen en zo bij de tickets. Alleen een back-up brengt de tickets dan terug."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Verstuurt Barcodehammer gegevens naar een server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. Er is geen server en geen account. De app legt zelf geen verbinding. In het app-bestand staat wel het internetrecht, gezet door de scanbibliotheek van Google (ML Kit); gescande inhoud gaat daar niet doorheen."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="overslaan" href="#inhoud">Naar de inhoud</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Hoofdnavigatie">
+      <a href="features.html">Functies</a>
+      <a href="security.html" aria-current="page">Beveiliging</a>
+      <a href="symbologies.html">Codesoorten</a>
+      <a href="pricing.html">Prijs</a>
+      <a href="manual.html">Handleiding</a>
+      <a href="support.html">Hulp</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Taal kiezen">Nederlands</summary>
+      <ul>
+        <li><a href="security.html" aria-current="true">Nederlands</a></li>
+        <li><a href="en/index.html" hreflang="en">English</a></li>
+        <li><a href="es/index.html" hreflang="es">Español</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<div class="paginakop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Kruimelpad">
+      <ol>
+        <li><a href="./">Barcodehammer</a></li>
+        <li aria-current="page">Beveiliging</li>
+      </ol>
+    </nav>
+    <h1>Hoe je gegevens beschermd zijn</h1>
+    <p class="onderkop">Een gescande code kan een wifi-wachtwoord zijn, een
+    kaartje van driehonderd euro of het adres van je huis. Daarom staat hier
+    precies wat er met die gegevens gebeurt.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap prose">
+
+    <div class="kader">
+      <span class="kop">In het kort</span>
+      <p>De geschiedenis staat versleuteld met AES-256-GCM in de privémap van de
+      app. De sleutel zit in de beveiligde opslag van het besturingssysteem.
+      Tickets liggen in een tweede bestand waarvan de sleutel pas vrijkomt na je
+      vingerafdruk, gezicht, pincode of patroon. Er is geen server, geen account
+      en geen enkele plek buiten je toestel waar iets terechtkomt.</p>
+    </div>
+
+    <h2>Waar staat wat je scant?</h2>
+    <p>In een bestand in de privémap van de app, op je eigen toestel. Andere apps
+    komen daar niet bij. Er gaat niets naar een server, want er ís geen server.</p>
+    <p>Dat bestand is versleuteld. Zou iemand het toch te pakken krijgen, met een
+    kabel of via een back-up van de telefoon, dan staat er onleesbare rommel in.</p>
+
+    <h2>Hoe is die versleuteling gedaan?</h2>
+    <p>Met AES-256-GCM. Dat is de standaard die ook je bankverkeer beschermt en die
+    niet alleen dichttimmert, maar ook merkt of er aan het bestand geknoeid is.</p>
+    <p>Twee dingen zijn daarbij van belang, en die zijn allebei zo gedaan:</p>
+    <ul>
+      <li><strong>De sleutel staat apart.</strong> Niet in het bestand zelf, niet
+      in de gewone instellingen van de app, niet in een logregel en niet in een
+      exportbestand. Hij zit in de beveiligde opslag van het besturingssysteem, de
+      plek die daarvoor bedoeld is.</li>
+      <li><strong>Elke versleuteling krijgt een eigen nonce.</strong> Een nonce is
+      een getal dat maar één keer gebruikt mag worden. Hergebruik breekt AES-GCM
+      volledig, dus daar zit een aparte test op die rood wordt zodra iemand die
+      regel per ongeluk verandert.</li>
+    </ul>
+
+    <h2>Wat gebeurt er als ik alles wis?</h2>
+    <p>Dan wordt ook de sleutel vervangen. Dat is geen extraatje maar de kern van
+    de zaak: een gewist bestand is op flashgeheugen soms nog terug te halen. Zonder
+    de oude sleutel is wat daar eventueel nog staat onleesbaar.</p>
+    <p>Terughalen kan daarna dus niet meer, en ook de maker van de app kan er niets
+    aan doen. De app waarschuwt daar vooraf voor.</p>
+
+    <h2>Hoe zit het slot op de ticketkluis?</h2>
+    <p>Tickets staan in een tweede versleuteld bestand. De sleutel daarvan zit
+    omhuld door een sleutel in de Android Keystore, en die is alleen te gebruiken
+    direct na authenticatie met je vingerafdruk, gezicht, pincode of patroon.</p>
+    <p><strong>De grendel gaat tot de sleutel, niet tot het scherm.</strong> Dat is
+    het verschil met een app die alleen een venster voor je gegevens zet: daar
+    liggen de gegevens gewoon leesbaar op de schijf en is het slot niet meer dan
+    een gordijn. Hier is er zonder authenticatie niets te lezen, ook niet voor wie
+    het bestand van het toestel weet te halen.</p>
+    <p>De sleutel blijft daarna niet in het geheugen hangen. Daarom vraagt de kluis
+    elke keer opnieuw om je vingerafdruk, en valt hij vanzelf dicht zodra de app
+    naar de achtergrond gaat.</p>
+
+    <div class="kader let-op">
+      <span class="kop">Twee voorwaarden</span>
+      <p>De kluis vraagt Android 10 of nieuwer én een schermvergrendeling op het
+      toestel. Ontbreekt een van de twee, dan maakt de app geen kluis en zegt dat
+      erbij. Iets een kluis noemen terwijl de deur openstaat heeft geen zin.</p>
+    </div>
+
+    <h2>Waarom zijn mijn tickets weg na een nieuwe vingerafdruk?</h2>
+    <p>Omdat Android de sleutel van de kluis weggooit zodra er een vingerafdruk of
+    gezichtsscan bijkomt. Dat is met opzet zo gebouwd: anders kan iemand die je
+    pincode kent er een eigen vinger aan toevoegen en zo bij je tickets.</p>
+    <p>Wat er lag is daarmee onleesbaar. Alleen een back-up brengt het terug. De
+    app waarschuwt hiervoor voordat je de kluis in gebruik neemt, en meldt het
+    achteraf met de verwijzing naar de back-up.</p>
+
+    <h2>Hoe veilig is de back-up?</h2>
+    <p>De back-up is één bestand met de geschiedenis en de tickets erin,
+    versleuteld met een wachtwoord dat je zelf kiest. Dat wachtwoord wordt met
+    PBKDF2 tot een sleutel gerekend, zodat raden traag en duur is.</p>
+    <p>Buiten de app is dat bestand beschermd door je wachtwoord en niet meer door
+    je vingerafdruk. Kies er dus een die ergens op slaat. Raak je hem kwijt, dan is
+    het bestand niet meer te openen, door niemand. Dat is precies waarom de back-up
+    iets waard is.</p>
+
+    <h2>Welke rechten vraagt de app?</h2>
+    <div class="tabel-omhulsel">
+      <table>
+        <caption class="verborgen">De rechten die Barcodehammer gebruikt en waarvoor</caption>
+        <thead>
+          <tr><th scope="col">Recht</th><th scope="col">Waarvoor</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Camera</th>
+            <td>Codes lezen. Er worden geen foto's gemaakt of bewaard.</td>
+          </tr>
+          <tr>
+            <th scope="row">Vingerafdruk</th>
+            <td>Het slot op de ticketkluis. Zonder dit recht weigert Android al de
+            vraag of er een vingerafdruk beschikbaar is.</td>
+          </tr>
+          <tr>
+            <th scope="row">Aankoop in de app</th>
+            <td>De eenmalige aankoop van Pro, via de Play Store-app op je toestel.
+            Er gaat geen betaalgegeven door Barcodehammer heen.</td>
+          </tr>
+          <tr>
+            <th scope="row">Internet</th>
+            <td>Wordt door de app zelf niet gebruikt. Het recht staat wel in het
+            bestand; zie hieronder.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Waarom staat er dan toch een internetrecht in de app?</h2>
+    <p>Omdat de scanbibliotheek van Google, ML Kit, dat recht in haar eigen deel
+    van het bestand zet. Barcodehammer vraagt het niet aan en gebruikt het niet.
+    Die bibliotheek kan er gebruiksgegevens over zichzelf mee naar Google sturen;
+    wat jij scant of maakt zit daar niet in.</p>
+    <p>Dit had makkelijk verzwegen kunnen worden. Het staat er juist wél, want wie
+    de rechten naleest nadat hij "volledig offline" heeft gelezen, voelt zich
+    bekocht. Het volledige verhaal staat in het
+    <a href="privacy.html">privacybeleid</a>.</p>
+
+    <h2>Wat de app niet kan garanderen</h2>
+    <p>Dat een code netjes in beeld komt, zegt niets over wat erin staat. De
+    versleuteling beschermt wat je bewaart; ze zegt niets over de betrouwbaarheid
+    van een gescand webadres of over de geldigheid van een kaartje. De app leest
+    wat er staat en oordeelt niet. Zie hoofdstuk 4 van de
+    <a href="terms.html">gebruiksvoorwaarden</a>.</p>
+
+    <div class="verderop">
+      <h2>Verder lezen</h2>
+      <div class="raster">
+        <article class="kaart link">
+          <h3><a href="privacy.html">Privacybeleid</a></h3>
+          <p>Welke gegevens er verzameld worden, en waarom dat er geen zijn.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="features.html">Functies</a></h3>
+          <p>Wat de app allemaal doet, van scannen tot back-up.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="support.html">Veelgestelde vragen</a></h3>
+          <p>Antwoorden op wat er in de praktijk misgaat.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Streepjescodes en QR-codes lezen en maken. Alles op je eigen toestel.</p>
+      </div>
+      <div>
+        <h2>De app</h2>
+        <ul>
+          <li><a href="features.html">Functies</a></li>
+          <li><a href="security.html">Beveiliging</a></li>
+          <li><a href="symbologies.html">Codesoorten</a></li>
+          <li><a href="pricing.html">Gratis en Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hulp</h2>
+        <ul>
+          <li><a href="manual.html">Handleiding</a></li>
+          <li><a href="support.html">Veelgestelde vragen</a></li>
+          <li><a href="changelog.html">Wat er nieuw is</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Meer</h2>
+        <ul>
+          <li><a href="privacy.html">Privacybeleid</a></li>
+          <li><a href="terms.html">Gebruiksvoorwaarden</a></li>
+          <li><a href="press.html">Perskit</a></li>
+          <li><a href="en/index.html" hreflang="en">English</a> · <a href="es/index.html" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer is gemaakt door Eric M. Kok, Eric de Magiër.</p>
+      <p>Deze pagina's staan openbaar op <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> en zijn na te lezen zonder de app te installeren.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

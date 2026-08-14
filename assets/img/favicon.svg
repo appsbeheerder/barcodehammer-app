@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vereenvoudigd icoon voor het tabblad. Het volledige logo heeft QR-hoeken en
+     zeven verschillend dikke strepen; op 16 bij 16 pixels wordt dat een vlek.
+     Hier blijven de tegel, vier strepen en de scanlijn over - genoeg om het te
+     herkennen, weinig genoeg om het te kunnen zien. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img"
+     aria-label="Barcodehammer">
+  <defs>
+    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00897B"/>
+      <stop offset="1" stop-color="#003C34"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="url(#v)"/>
+  <g fill="#FFFFFF">
+    <rect x="8"  y="8"  width="2" height="16" rx="1"/>
+    <rect x="12" y="6"  width="3" height="20" rx="1.5"/>
+    <rect x="17" y="8"  width="2" height="16" rx="1"/>
+    <rect x="21" y="6"  width="3" height="20" rx="1.5"/>
+  </g>
+  <rect x="6" y="15.2" width="20" height="1.8" rx="0.9" fill="#FF8A65"/>
+</svg>

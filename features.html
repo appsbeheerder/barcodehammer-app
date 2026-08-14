@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functies: wat Barcodehammer doet</title>
+<meta name="description" content="Alle functies van Barcodehammer op een rij: scannen, codes maken met controlecijfer, versleutelde geschiedenis, ticketkluis, bulk scannen, PDF uitlezen, exporteren en back-up.">
+<meta name="theme-color" content="#00695c">
+<link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/features.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Functies: wat Barcodehammer doet">
+<meta property="og:description" content="Scannen, codes maken, versleutelde geschiedenis, ticketkluis, bulk scannen, PDF uitlezen, exporteren en back-up.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/features.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Barcodehammer", "item": "https://appsbeheerder.github.io/barcodehammer-app/" },
+        { "@type": "ListItem", "position": 2, "name": "Functies", "item": "https://appsbeheerder.github.io/barcodehammer-app/features.html" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Functies: wat Barcodehammer doet",
+      "inLanguage": "nl",
+      "url": "https://appsbeheerder.github.io/barcodehammer-app/features.html",
+      "about": { "@id": "https://appsbeheerder.github.io/barcodehammer-app/#app" },
+      "author": { "@type": "Person", "name": "Eric M. Kok" },
+      "description": "Alle functies van Barcodehammer, met per functie wat de gratis versie doet en wat Pro erbij doet."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="overslaan" href="#inhoud">Naar de inhoud</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Hoofdnavigatie">
+      <a href="features.html" aria-current="page">Functies</a>
+      <a href="security.html">Beveiliging</a>
+      <a href="symbologies.html">Codesoorten</a>
+      <a href="pricing.html">Prijs</a>
+      <a href="manual.html">Handleiding</a>
+      <a href="support.html">Hulp</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Taal kiezen">Nederlands</summary>
+      <ul>
+        <li><a href="features.html" aria-current="true">Nederlands</a></li>
+        <li><a href="en/index.html" hreflang="en">English</a></li>
+        <li><a href="es/index.html" hreflang="es">Español</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<div class="paginakop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Kruimelpad">
+      <ol>
+        <li><a href="./">Barcodehammer</a></li>
+        <li aria-current="page">Functies</li>
+      </ol>
+    </nav>
+    <h1>Wat Barcodehammer doet</h1>
+    <p class="onderkop">Van de camera tot de kluis, en alles wat daartussen zit.
+    Bij elke functie staat erbij of hij gratis is of bij Pro hoort.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap prose">
+
+    <h2>Scannen met de camera</h2>
+    <p>Je richt de camera op een code en de app leest hem uit. Er is niets in te
+    stellen en er hoeft niets te laden: de herkenning zit in het toestel zelf.
+    Dertien soorten worden herkend, van de QR op een poster tot de EAN op een pak
+    melk.</p>
+    <p>Wat de app na het lezen laat zien, is de inhoud en de soort. Meer niet.
+    Bij een gescande code zegt de app niets over geldigheid, en dat is met opzet:
+    de herkenning van het besturingssysteem levert alleen codes met een kloppend
+    controlecijfer af, dus een vinkje "geldig" zou schijnzekerheid zijn.</p>
+    <p>Onder in beeld staat een schuifje voor de zaklamp, en je kunt instellen dat
+    de camera meteen opengaat als je de app start.</p>
+
+    <h2>De knop Openen</h2>
+    <p>Staat er in een gelezen code iets waar je toestel raad mee weet, dan komt er
+    een knop <strong>Openen</strong> bij. Een webadres gaat naar de browser, een
+    telefoonnummer naar de bel-app, en zo ook een mailadres, een sms en een plaats
+    op de kaart.</p>
+    <p>Zit er meer dan één ding in, dan kies je uit een lijst waarin per regel de
+    bestemming staat. Je ziet dus waar je heen gaat vóórdat je tikt. Valt er niets
+    te openen, dan is de knop er gewoon niet.</p>
+    <div class="kader">
+      <span class="kop">Een reeks cijfers is geen telefoonnummer</span>
+      <p>8712345678906 is de EAN van een pak melk en 0612345678 is een nummer om te
+      bellen. Aan de cijfers alleen is dat verschil niet te zien, en artikelnummers
+      zijn veel talrijker dan telefoonnummers. Er moet dus een plusteken voorstaan
+      of een scheidingsteken in zitten, anders houdt de app het op een artikelnummer.</p>
+    </div>
+    <p>De app geeft het adres door en oordeelt niet over waar het heen gaat. Zie
+    hoofdstuk 4 van de <a href="terms.html">gebruiksvoorwaarden</a>.</p>
+
+    <h2>Codes maken in twintig soorten</h2>
+    <p>Je kiest een soort, typt de inhoud, en de code staat er. Er is geen
+    maak-knop: wat je typt verschijnt meteen als code. Bewaren is wel een aparte
+    stap, want anders zou elke toetsaanslag een regel in de geschiedenis opleveren.</p>
+    <p>De soorten staan in twee lijsten die uitklappen: vlakcodes (QR, Data Matrix,
+    Aztec, PDF417) en streepjescodes (de overige zestien). Naast de gekozen soort
+    staat een i die in gewone taal vertelt wat voor code het is en waar je hem
+    tegenkomt.</p>
+    <p>Vóór het tekenen kijkt de app naar de lengte, de toegestane tekens en de
+    capaciteit van de soort, met per geval een eigen melding. Tijdens het typen
+    zwijgt de app over een code die alleen nog te kort is; bij een verkeerd teken
+    krijg je meteen bericht. Meer daarover op de pagina
+    <a href="symbologies.html">Codesoorten</a>.</p>
+
+    <h3>Een logo midden in je QR-code</h3>
+    <p>In een QR-code past een logo in het midden. De app zet het herstelvermogen
+    dan zo hoog dat de code leesbaar blijft. Gratis kies je een afbeelding uit je
+    galerij; met Pro kan het ook uit een bestand, en dan blijft een SVG of PDF
+    vector in de geëxporteerde SVG of PDF.</p>
+
+    <h2>Een geschiedenis die je terugvindt</h2>
+    <p>Alles wat je scant of maakt komt in de geschiedenis, in kaarten die je open
+    en dicht klapt. Tik op een regel en de code wordt opnieuw getekend, met de
+    inhoud eronder.</p>
+    <p>In die geopende regel vul je een <strong>omschrijving</strong> en
+    <strong>tags</strong> in. Staat er een omschrijving, dan komt die bovenaan de
+    regel en schuift de inhoud van de code eronder. Hij verdwijnt dus niet, want je
+    moet een code kunnen thuisbrengen. Tags typ je zelf; wat je eerder gebruikte
+    staat eronder om aan te tikken.</p>
+    <p>Drie knoppen bepalen het beeld. <strong>Indelen</strong> kiest waar de
+    kaarten voor staan: gescand en gemaakt, soort code, datum of tag.
+    <strong>Sorteren</strong> bepaalt de volgorde binnen een kaart: op moment,
+    inhoud of soort, in beide richtingen. Het <strong>vergrootglas</strong> maakt
+    van de titelbalk een zoekbalk, en zoekt in de inhoud, de soortnaam, de
+    omschrijving en de tags.</p>
+    <p>De hele geschiedenis staat versleuteld op je toestel. Hoe dat werkt, staat
+    op de pagina <a href="security.html">Beveiliging</a>.</p>
+
+    <h2>De ticketkluis <span class="merkje">Pro</span></h2>
+    <p>Kaartjes liggen apart van de rest, op een eigen scherm, achter een slot dat
+    opengaat met je vingerafdruk, gezicht, pincode of patroon. De kluis valt weer
+    dicht zodra de app naar de achtergrond gaat of je zelf op het slotje tikt.</p>
+    <p>Zoeken kan ook in de kluis, maar het vergrootglas verschijnt pas nadat je
+    hem hebt opengedaan. Zoeken vraagt dus nooit uit zichzelf om je vingerafdruk.
+    Elk kaartje krijgt een eigen omschrijving en tags, net als in de geschiedenis.</p>
+    <p>Bij Aztec, PDF417 en lange ondoorzichtige QR-codes stelt de app voor om iets
+    als ticket te bewaren. Een voorstel, nooit een stilzwijgende indeling.</p>
+
+    <h2>Bulk scannen <span class="merkje">Pro</span></h2>
+    <p>Hier stopt de camera niet bij de eerste code. Elke nieuwe code komt in een
+    lijst en dezelfde code opnieuw scannen telt er één bij. Klopt een telling niet,
+    dan haal je er met de min-knop één af of gooi je de regel weg.</p>
+    <p>Vlak na een telling wordt diezelfde code drie seconden overgeslagen. Zonder
+    die wachttijd telt één doos die in beeld blijft liggen zichzelf vol, want de
+    camera levert vier keer per seconde een code af.</p>
+    <p>De lijst gaat als xlsx-bestand naar buiten, met vijf kolommen: inhoud,
+    soort, aantal, eerst gescand en laatst gescand. Xlsx en geen csv, om één reden:
+    in een csv maakt Excel van 007312 het getal 7312 en van een lange EAN een
+    wetenschappelijke notatie. In een xlsx staat per cel vastgelegd dat het tekst
+    is.</p>
+
+    <h2>Een PDF vol kaartjes uitlezen <span class="merkje">Pro</span></h2>
+    <p>Vier kaartjes voor hetzelfde festival, allemaal in één PDF van de
+    ticketverkoper. Deel dat bestand naar Barcodehammer en de app tekent bladzijde
+    voor bladzijde en zoekt ze allemaal af. Je krijgt één lijst met alles wat erin
+    zat, met het bladzijdenummer erbij.</p>
+    <p>Die lijst bewaar je als tekstbestand, deel je als tekst, of je legt hem in
+    één keer in de ticketkluis. Je typt zelf hoe de groep heet; elk kaartje krijgt
+    die naam als etiket en zijn bladzijdenummer als omschrijving.</p>
+
+    <h2>Delen, opslaan en inlezen</h2>
+    <ul>
+      <li><strong>Opslaan als bestand.</strong> PNG, en met Pro ook SVG en PDF. Je
+      wijst zelf aan waar het bestand heen gaat, via de systeemkiezer. Gratis is een
+      PNG 512 pixels breed, met Pro 2048.</li>
+      <li><strong>Delen naar een andere app.</strong> Als afbeelding of als tekst,
+      vanaf het maak-scherm, na een scan en vanuit een geopende regel.</li>
+      <li><strong>Inlezen uit een andere app.</strong> Deel een afbeelding naar
+      Barcodehammer en de app zoekt er een code in. Deel je tekst, dan opent het
+      maak-scherm met die tekst al ingevuld.</li>
+    </ul>
+
+    <h2>Back-up met je eigen wachtwoord</h2>
+    <p>Via het menu van de geschiedenis maak je één bestand met de geschiedenis én
+    de tickets erin, versleuteld met een wachtwoord dat je zelf kiest.
+    Terugzetten voegt samen en slaat over wat er al staat; tickets gaan de kluis
+    weer in.</p>
+    <p>Buiten de app zijn ze beschermd door dat wachtwoord en niet meer door je
+    vingerafdruk. Raak je het wachtwoord kwijt, dan is het bestand niet meer te
+    openen, ook niet door de maker van de app.</p>
+
+    <h2>Uitleg die je niet hoeft te zoeken</h2>
+    <p>Elk scherm heeft rechtsboven een vraagteken dat je naar het onderwerp brengt
+    dat over dát scherm gaat. De uitleg zelf bestaat uit vierentwintig onderwerpen
+    in zes hoofdstukken, op volgorde van wat je achter elkaar doet. Elk onderwerp
+    begint met het korte antwoord; de rest komt pas als je erom vraagt.</p>
+    <p>Je kunt de uitleg doorzoeken: typ een woord en je krijgt de onderwerpen
+    waarin het voorkomt, met de zin erbij. Dezelfde uitleg staat op deze site, op
+    de pagina <a href="manual.html">Handleiding</a>.</p>
+
+    <h2>Instellingen</h2>
+    <ul>
+      <li>Taal: Nederlands, Engels of Spaans.</li>
+      <li>Thema: licht, donker of wat het toestel doet.</li>
+      <li>Tekstgrootte, los van de instelling van het toestel.</li>
+      <li>Volledig scherm, waarmee de balken van Android verdwijnen.</li>
+      <li>Meteen scannen bij het openen van de app.</li>
+      <li>Een trilling bij een gelezen code.</li>
+    </ul>
+
+    <div class="verderop">
+      <h2>Verder lezen</h2>
+      <div class="raster">
+        <article class="kaart link">
+          <h3><a href="security.html">Beveiliging</a></h3>
+          <p>Hoe de geschiedenis en de kluis versleuteld zijn, en wat er gebeurt
+          als je alles wist.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="symbologies.html">Codesoorten</a></h3>
+          <p>Alle twintig soorten, met lengte, toegestane tekens en waar je ze
+          tegenkomt.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="pricing.html">Gratis en Pro</a></h3>
+          <p>Wat de aankoop kost en waar precies de grens ligt.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Streepjescodes en QR-codes lezen en maken. Alles op je eigen toestel.</p>
+      </div>
+      <div>
+        <h2>De app</h2>
+        <ul>
+          <li><a href="features.html">Functies</a></li>
+          <li><a href="security.html">Beveiliging</a></li>
+          <li><a href="symbologies.html">Codesoorten</a></li>
+          <li><a href="pricing.html">Gratis en Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hulp</h2>
+        <ul>
+          <li><a href="manual.html">Handleiding</a></li>
+          <li><a href="support.html">Veelgestelde vragen</a></li>
+          <li><a href="changelog.html">Wat er nieuw is</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Meer</h2>
+        <ul>
+          <li><a href="privacy.html">Privacybeleid</a></li>
+          <li><a href="terms.html">Gebruiksvoorwaarden</a></li>
+          <li><a href="press.html">Perskit</a></li>
+          <li><a href="en/index.html" hreflang="en">English</a> · <a href="es/index.html" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer is gemaakt door Eric M. Kok, Eric de Magiër.</p>
+      <p>Deze pagina's staan openbaar op <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> en zijn na te lezen zonder de app te installeren.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

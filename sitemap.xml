@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alle pagina's van de site. De Nederlandse pagina's zijn de bron; en/ en es/
+     bestaan voorlopig alleen voor de vier oudste pagina's. Komt er een
+     vertaling bij, zet die dan hier én als xhtml:link bij de Nederlandse
+     pagina. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/index.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/index.html"/>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/features.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/security.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/symbologies.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/pricing.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/manual.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/support.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/support.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/support.html"/>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/changelog.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/press.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/privacy.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/privacy.html"/>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/terms.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/terms.html"/>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/en/index.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/en/support.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/en/privacy.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/en/terms.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/es/index.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/es/support.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/es/privacy.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://appsbeheerder.github.io/barcodehammer-app/es/terms.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+</urlset>

@@ -1,0 +1,85 @@
+# Barcodehammer
+
+> Android-app die twintig soorten streepjescodes en QR-codes leest en maakt.
+> Het rekenwerk gebeurt op het toestel zelf: geen account, geen inloggen, geen
+> server en geen advertenties. De geschiedenis staat versleuteld met AES-256-GCM
+> en tickets kunnen in een kluis die pas opengaat na een vingerafdruk, gezicht,
+> pincode of patroon. Gemaakt door Eric M. Kok. De app is gratis; Pro is een
+> eenmalige aankoop van € 4,95 inclusief btw, zonder abonnement.
+
+Dit bestand vat de site samen voor taalmodellen en andere geautomatiseerde
+lezers. De pagina's hieronder zijn de bron; wijkt iets af, dan geldt de pagina.
+
+## Feiten
+
+- Naam: Barcodehammer (in de Play Store: "Barcodehammer: QR & barcode")
+- Platform: Android 10 of nieuwer
+- Pakketnaam: com.appsbeheerder.barcodehammer
+- Talen in de app: Nederlands, Engels, Spaans
+- Prijs: gratis; Pro eenmalig € 4,95 inclusief btw, geen abonnement
+- Advertenties: geen, in geen van beide versies
+- Account of inloggen: niet nodig, en niet mogelijk
+- Maker: Eric M. Kok, Eric de Magiër
+- Contact: appsbeheerder@lichtgolf.nl
+- Website: https://appsbeheerder.github.io/barcodehammer-app/
+
+## Wat de app doet
+
+- Scannen met de camera, met de barcodeherkenning van het besturingssysteem
+- Codes maken in twintig soorten, met controle op lengte, tekens en
+  controlecijfer
+- Een logo midden in een QR-code
+- Versleutelde geschiedenis met eigen omschrijving, tags, zoeken en indelen
+- Ticketkluis achter vingerafdruk, gezicht, pincode of patroon (Pro)
+- Bulk scannen met een telling en een xlsx-bestand (Pro)
+- Alle codes uit een gedeelde PDF halen (Pro)
+- Opslaan als PNG, en met Pro ook als SVG en PDF
+- Back-up van geschiedenis en tickets in één bestand, met een eigen wachtwoord
+- Uitleg in de app: vierentwintig onderwerpen in zes hoofdstukken
+
+## Codesoorten
+
+Maken en terugscannen (13): QR, Data Matrix, Aztec, PDF417, EAN-13, EAN-8,
+UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF, Codabar.
+
+Wel te maken, komen terug onder een andere naam (3): ISBN (leest terug als
+EAN-13), ITF-14 (als ITF), GS1-128 (als Code 128).
+
+Alleen te maken, niet terug te scannen (4): EAN-2, EAN-5, Telepen, RM4SCC. Dat
+ligt aan de barcodeherkenning van het besturingssysteem, niet aan de app, en de
+app meldt het voordat je zo'n code maakt.
+
+## Wat de app niet doet
+
+- Geen server, geen account, geen synchronisatie
+- Geen advertenties, geen trackers, geen analysesoftware
+- Geen foto's bewaren tijdens het scannen
+- Geen oordeel over de inhoud van een code. Dat een code leesbaar is, zegt niets
+  over de betrouwbaarheid van een webadres of over de geldigheid van een kaartje.
+- Bij een gescande code meldt de app niet "geldig". De herkenning levert alleen
+  codes met een kloppend controlecijfer af, dus zo'n melding zou schijnzekerheid
+  zijn. Bij handmatige invoer wordt er wél gecontroleerd.
+
+Het internetrecht staat wél in het app-bestand. Barcodehammer vraagt het niet
+aan; de scanbibliotheek van Google (ML Kit) zet het in haar eigen deel van het
+bestand. Gescande of gemaakte inhoud gaat daar niet doorheen.
+
+## Pagina's
+
+- [Over de app](https://appsbeheerder.github.io/barcodehammer-app/index.html): wat Barcodehammer is, in het kort
+- [Functies](https://appsbeheerder.github.io/barcodehammer-app/features.html): elke functie apart, met per functie of hij gratis is
+- [Beveiliging](https://appsbeheerder.github.io/barcodehammer-app/security.html): versleuteling, ticketkluis, back-up en de rechten die de app gebruikt
+- [Codesoorten](https://appsbeheerder.github.io/barcodehammer-app/symbologies.html): alle twintig soorten met toegestane tekens, lengte en controlecijfer
+- [Prijs](https://appsbeheerder.github.io/barcodehammer-app/pricing.html): gratis versus Pro, en vragen over de aankoop
+- [Handleiding](https://appsbeheerder.github.io/barcodehammer-app/manual.html): dezelfde uitleg als in de app, in zes hoofdstukken
+- [Hulp](https://appsbeheerder.github.io/barcodehammer-app/support.html): veelgestelde vragen en contact
+- [Wat er nieuw is](https://appsbeheerder.github.io/barcodehammer-app/changelog.html): versiegeschiedenis
+- [Perskit](https://appsbeheerder.github.io/barcodehammer-app/press.html): beschrijvingen, logo en feiten voor publicaties
+- [Privacybeleid](https://appsbeheerder.github.io/barcodehammer-app/privacy.html)
+- [Gebruiksvoorwaarden](https://appsbeheerder.github.io/barcodehammer-app/terms.html)
+
+## Andere talen
+
+De Engelse en Spaanse versies staan onder /en/ en /es/. Die zijn nog niet voor
+alle pagina's beschikbaar; wat er staat is de startpagina, ondersteuning, het
+privacybeleid en de gebruiksvoorwaarden.

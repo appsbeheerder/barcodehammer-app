@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codesoorten: alle twintig codes die Barcodehammer maakt</title>
+<meta name="description" content="Overzicht van alle twintig codesoorten in Barcodehammer: QR, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, ISBN, Code 128, GS1-128, Code 39, Code 93, ITF, ITF-14, Codabar, EAN-2, EAN-5, Telepen en RM4SCC, met toegestane tekens, lengte en controlecijfer.">
+<meta name="theme-color" content="#00695c">
+<link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/symbologies.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Codesoorten: alle twintig codes die Barcodehammer maakt">
+<meta property="og:description" content="Per soort: waar je hem tegenkomt, welke tekens mogen, hoe lang de inhoud is en of je hem kunt terugscannen.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/symbologies.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Barcodehammer", "item": "https://appsbeheerder.github.io/barcodehammer-app/" },
+        { "@type": "ListItem", "position": 2, "name": "Codesoorten", "item": "https://appsbeheerder.github.io/barcodehammer-app/symbologies.html" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Codesoorten in Barcodehammer",
+      "description": "De twintig soorten streepjescodes en QR-codes die Barcodehammer kan maken.",
+      "numberOfItems": 20,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "QR" },
+        { "@type": "ListItem", "position": 2, "name": "Data Matrix" },
+        { "@type": "ListItem", "position": 3, "name": "Aztec" },
+        { "@type": "ListItem", "position": 4, "name": "PDF417" },
+        { "@type": "ListItem", "position": 5, "name": "EAN-13" },
+        { "@type": "ListItem", "position": 6, "name": "EAN-8" },
+        { "@type": "ListItem", "position": 7, "name": "UPC-A" },
+        { "@type": "ListItem", "position": 8, "name": "UPC-E" },
+        { "@type": "ListItem", "position": 9, "name": "ISBN" },
+        { "@type": "ListItem", "position": 10, "name": "Code 128" },
+        { "@type": "ListItem", "position": 11, "name": "GS1-128" },
+        { "@type": "ListItem", "position": 12, "name": "Code 39" },
+        { "@type": "ListItem", "position": 13, "name": "Code 93" },
+        { "@type": "ListItem", "position": 14, "name": "ITF" },
+        { "@type": "ListItem", "position": 15, "name": "ITF-14" },
+        { "@type": "ListItem", "position": 16, "name": "Codabar" },
+        { "@type": "ListItem", "position": 17, "name": "EAN-2" },
+        { "@type": "ListItem", "position": 18, "name": "EAN-5" },
+        { "@type": "ListItem", "position": 19, "name": "Telepen" },
+        { "@type": "ListItem", "position": 20, "name": "RM4SCC" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Welke codesoorten kan Barcodehammer maken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twintig: QR, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, ISBN, Code 128, GS1-128, Code 39, Code 93, ITF, ITF-14, Codabar, EAN-2, EAN-5, Telepen en RM4SCC. Alle twintig zitten in de gratis versie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom leest de app niet elke soort die hij kan maken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wat gelezen kan worden ligt vast bij de barcodeherkenning van het besturingssysteem; daar kan een app niets aan toevoegen. EAN-2, EAN-5, Telepen en RM4SCC zijn daardoor wel te maken maar niet terug te scannen. De app zegt dat vóórdat je zo'n code maakt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom voegt Barcodehammer een cijfer toe aan mijn EAN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dat is het controlecijfer. Een EAN-13 bestaat uit twaalf cijfers plus een dertiende die uit de andere twaalf wordt berekend. Typ je die zelf, dan controleert de app hem in plaats van hem toe te voegen. Hetzelfde geldt bij EAN-8, UPC-A, UPC-E, ISBN en ITF-14."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="overslaan" href="#inhoud">Naar de inhoud</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Hoofdnavigatie">
+      <a href="features.html">Functies</a>
+      <a href="security.html">Beveiliging</a>
+      <a href="symbologies.html" aria-current="page">Codesoorten</a>
+      <a href="pricing.html">Prijs</a>
+      <a href="manual.html">Handleiding</a>
+      <a href="support.html">Hulp</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Taal kiezen">Nederlands</summary>
+      <ul>
+        <li><a href="symbologies.html" aria-current="true">Nederlands</a></li>
+        <li><a href="en/index.html" hreflang="en">English</a></li>
+        <li><a href="es/index.html" hreflang="es">Español</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<div class="paginakop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Kruimelpad">
+      <ol>
+        <li><a href="./">Barcodehammer</a></li>
+        <li aria-current="page">Codesoorten</li>
+      </ol>
+    </nav>
+    <h1>Twintig soorten codes</h1>
+    <p class="onderkop">Wat elke soort is, waar je hem tegenkomt, welke tekens
+    erin mogen en hoe lang de inhoud moet zijn. Alle twintig zitten in de gratis
+    versie.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap prose">
+
+    <div class="kader">
+      <span class="kop">In het kort</span>
+      <p>Barcodehammer maakt twintig soorten codes. Dertien daarvan komen bij het
+      scannen terug onder hun eigen naam. ISBN, ITF-14 en GS1-128 lees je ook
+      terug, maar dan onder de naam van de code die ze technisch zijn. EAN-2,
+      EAN-5, Telepen en RM4SCC zijn wel te maken maar niet terug te scannen, en
+      dat zegt de app voordat je er een maakt.</p>
+    </div>
+
+    <h2>Vlakcodes</h2>
+    <p>Vierkant of blokvormig, met veel tekst erin. Onder elke hoek te scannen.</p>
+
+    <div class="tabel-omhulsel">
+      <table>
+        <caption class="verborgen">De vier vlakcodes met hun eigenschappen</caption>
+        <thead>
+          <tr>
+            <th scope="col">Soort</th>
+            <th scope="col">Waarvoor</th>
+            <th scope="col">Inhoud</th>
+            <th scope="col">Terugscannen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">QR</th>
+            <td>De bekende zwart-witte vierkanten. Er kan veel in: een webadres,
+            een lap tekst, de gegevens van een wifi-netwerk. Elke telefooncamera
+            leest ze, ook scheef of ondersteboven.</td>
+            <td>Alle tekst, ook accenten en emoji. Tot 2953 tekens.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Data Matrix</th>
+            <td>Lijkt op een QR, maar past in veel minder ruimte. Je vindt hem op
+            kleine onderdelen en op doosjes medicijnen, waar een QR niet op zou
+            passen.</td>
+            <td>Alle tekst. Tot 2335 tekens.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Aztec</th>
+            <td>Te herkennen aan het blokje in het midden. Veel gebruikt voor
+            treinkaartjes en instapkaarten, omdat hij goed van een telefoonscherm
+            te lezen is.</td>
+            <td>Alle tekst. Tot 3067 tekens.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">PDF417</th>
+            <td>Een breed blok van korte streepjes, gestapeld in rijen. Staat op
+            rijbewijzen, instapkaarten en pakketlabels; er past een hele regel
+            gegevens in.</td>
+            <td>Alle tekst. Tot 1850 tekens.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Streepjescodes</h2>
+    <p>Strepen naast elkaar, zoals op verpakkingen in de winkel. Meestal alleen
+    een nummer.</p>
+
+    <div class="tabel-omhulsel">
+      <table>
+        <caption class="verborgen">De zestien streepjescodes met hun eigenschappen</caption>
+        <thead>
+          <tr>
+            <th scope="col">Soort</th>
+            <th scope="col">Waarvoor</th>
+            <th scope="col">Inhoud</th>
+            <th scope="col">Terugscannen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">EAN-13</th>
+            <td>De streepjescode op vrijwel elk product in de winkel: dertien
+            cijfers. De eerste cijfers zeggen in welk land het nummer is
+            uitgegeven, niet waar het product vandaan komt.</td>
+            <td>12 cijfers, het controlecijfer komt erbij.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">EAN-8</th>
+            <td>De korte vorm van EAN-13, acht cijfers. Voor kleine verpakkingen
+            waar de lange code niet op past, zoals een pakje kauwgom.</td>
+            <td>7 cijfers, het controlecijfer komt erbij.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">UPC-A</th>
+            <td>De Amerikaanse vorm van EAN-13, twaalf cijfers. Kassa's in Europa
+            lezen hem meestal ook gewoon.</td>
+            <td>11 cijfers, het controlecijfer komt erbij.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">UPC-E</th>
+            <td>Een ingekorte UPC-A voor kleine verpakkingen: de nullen zijn eruit
+            gelaten. De kassa maakt er zelf de lange code weer van.</td>
+            <td>7 cijfers, het controlecijfer komt erbij.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">ISBN</th>
+            <td>Het nummer van een boek.</td>
+            <td>12 cijfers, het controlecijfer komt erbij.</td>
+            <td>Ja, maar de app noemt hem dan EAN-13</td>
+          </tr>
+          <tr>
+            <th scope="row">Code 128</th>
+            <td>Voor letters, cijfers en leestekens door elkaar, zonder vaste
+            lengte. Veel gebruikt in magazijnen en op verzendlabels.</td>
+            <td>Letters, cijfers en leestekens; geen accenten of emoji.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">GS1-128</th>
+            <td>Code 128 met vaste velden erin: houdbaarheidsdatum, partijnummer,
+            aantal. De haakjes in de inhoud zeggen welk veld erop volgt.</td>
+            <td>Letters, cijfers en leestekens.</td>
+            <td>Ja, maar de app noemt hem dan Code 128</td>
+          </tr>
+          <tr>
+            <th scope="row">Code 39</th>
+            <td>Een oude, eenvoudige code met hoofdletters en cijfers. Nog volop in
+            gebruik in de industrie en bij de overheid, omdat vrijwel elke scanner
+            hem kent.</td>
+            <td>Hoofdletters, cijfers en - . $ / + % en spatie.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Code 93</th>
+            <td>Een compactere opvolger van Code 39, met dezelfde soort inhoud.
+            Neemt minder ruimte in, maar niet elke oude scanner leest hem.</td>
+            <td>Letters, cijfers en leestekens.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">ITF</th>
+            <td>Alleen cijfers, altijd een even aantal. Wordt op golfkarton
+            gedrukt, waar fijne streepjes zouden vervagen.</td>
+            <td>Alleen cijfers.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">ITF-14</th>
+            <td>De code op een doos vol dezelfde artikelen: veertien cijfers, met
+            het artikelnummer erin verwerkt.</td>
+            <td>13 cijfers, het controlecijfer komt erbij.</td>
+            <td>Ja, maar de app noemt hem dan ITF</td>
+          </tr>
+          <tr>
+            <th scope="row">Codabar</th>
+            <td>Oude code voor bibliotheken, bloedbanken en koeriers. Simpel van
+            opbouw, en juist daardoor onverwoestbaar.</td>
+            <td>Letters, cijfers en leestekens.</td>
+            <td><span class="ja" aria-label="ja">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">EAN-2</th>
+            <td>Twee cijfers als aanvulling naast een EAN, bijvoorbeeld het nummer
+            van een tijdschriftaflevering. Niet bedoeld om los te gebruiken.</td>
+            <td>Precies 2 cijfers.</td>
+            <td><span class="nee" aria-label="nee">✗</span></td>
+          </tr>
+          <tr>
+            <th scope="row">EAN-5</th>
+            <td>Vijf cijfers naast een EAN-13, meestal de prijs van een boek. Ook
+            deze hoort naast een andere code te staan.</td>
+            <td>Precies 5 cijfers.</td>
+            <td><span class="nee" aria-label="nee">✗</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Telepen</th>
+            <td>Britse code voor bibliotheken; kan alle gewone letters en tekens
+            aan. Daarbuiten kom je hem zelden tegen.</td>
+            <td>Letters, cijfers en leestekens.</td>
+            <td><span class="nee" aria-label="nee">✗</span></td>
+          </tr>
+          <tr>
+            <th scope="row">RM4SCC</th>
+            <td>De streepjes met stokjes boven en onder die Royal Mail op post
+            drukt, voor de postcode. Sorteermachines lezen ze; telefoons niet.</td>
+            <td>Hoofdletters en cijfers.</td>
+            <td><span class="nee" aria-label="nee">✗</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Waarom kan de app niet alles lezen wat hij maakt?</h2>
+    <p>Omdat het lezen gebeurt door de barcodeherkenning van het
+    besturingssysteem, en die lijst ligt vast. Een app kan er niets aan
+    toevoegen, hoe graag hij ook zou willen.</p>
+    <p>Barcodehammer lost dat op door het te zeggen in plaats van het te
+    verzwijgen: kies je een soort die niet terug te scannen is, dan staat dat
+    onder de keuze voordat je iets typt. Zo kom je er niet achter op het moment
+    dat je de code nodig hebt.</p>
+
+    <h2>Wat is een controlecijfer?</h2>
+    <p>Het laatste cijfer van een code, uitgerekend uit alle cijfers ervoor. De
+    kassa rekent het opnieuw uit; komt het niet overeen, dan is er iets misgelezen
+    of verzonnen.</p>
+    <p>Bij EAN-13, EAN-8, UPC-A, UPC-E, ISBN en ITF-14 rekent Barcodehammer dat
+    cijfer zelf uit als je het weglaat, en zegt welk cijfer erbij is gekomen. Typ
+    je het wel, dan controleert de app of het klopt.</p>
+    <p>Heeft een soort een vaste lengte, dan telt de app onder het invoerveld mee,
+    bijvoorbeeld <em>9 van de 12 cijfers</em>. Zo zie je hoe ver je bent zonder dat
+    er een foutmelding voor nodig is.</p>
+
+    <div class="kader let-op">
+      <span class="kop">Alleen bij wat je zelf typt</span>
+      <p>Bij een gescande code zegt de app niets over geldigheid. De herkenning van
+      het besturingssysteem levert alleen codes met een kloppend controlecijfer af,
+      dus een vinkje "geldig" zou schijnzekerheid zijn. Dat een code klopt, zegt
+      trouwens nog steeds niets over of het product of het kaartje echt is.</p>
+    </div>
+
+    <h2>Welke tekens mag ik gebruiken?</h2>
+    <p>Dat verschilt per soort, en de app controleert het voordat er iets getekend
+    wordt. Vier groepen:</p>
+    <ul>
+      <li><strong>Alle tekst</strong>, ook accenten en emoji: QR, Data Matrix,
+      Aztec en PDF417.</li>
+      <li><strong>Letters, cijfers en leestekens</strong>, zonder accenten of
+      emoji: Code 128, GS1-128, Code 93, Codabar en Telepen.</li>
+      <li><strong>Hoofdletters, cijfers en - . $ / + % en spatie</strong>: Code 39
+      en RM4SCC.</li>
+      <li><strong>Alleen cijfers</strong>: EAN-13, EAN-8, UPC-A, UPC-E, ISBN, ITF,
+      ITF-14, EAN-2 en EAN-5.</li>
+    </ul>
+    <p>In de app staat dit ook achter de <strong>i</strong> naast elke soort in de
+    keuzelijst.</p>
+
+    <div class="verderop">
+      <h2>Verder lezen</h2>
+      <div class="raster">
+        <article class="kaart link">
+          <h3><a href="features.html">Codes maken</a></h3>
+          <p>Hoe het maak-scherm werkt, met logo in een QR en export naar SVG of
+          PDF.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="manual.html">Handleiding</a></h3>
+          <p>Stap voor stap door de app, in dezelfde volgorde als de uitleg in de
+          app zelf.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="support.html">Veelgestelde vragen</a></h3>
+          <p>Mijn code wordt niet gelezen, en andere praktijkvragen.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Streepjescodes en QR-codes lezen en maken. Alles op je eigen toestel.</p>
+      </div>
+      <div>
+        <h2>De app</h2>
+        <ul>
+          <li><a href="features.html">Functies</a></li>
+          <li><a href="security.html">Beveiliging</a></li>
+          <li><a href="symbologies.html">Codesoorten</a></li>
+          <li><a href="pricing.html">Gratis en Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hulp</h2>
+        <ul>
+          <li><a href="manual.html">Handleiding</a></li>
+          <li><a href="support.html">Veelgestelde vragen</a></li>
+          <li><a href="changelog.html">Wat er nieuw is</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Meer</h2>
+        <ul>
+          <li><a href="privacy.html">Privacybeleid</a></li>
+          <li><a href="terms.html">Gebruiksvoorwaarden</a></li>
+          <li><a href="press.html">Perskit</a></li>
+          <li><a href="en/index.html" hreflang="en">English</a> · <a href="es/index.html" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer is gemaakt door Eric M. Kok, Eric de Magiër.</p>
+      <p>Deze pagina's staan openbaar op <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> en zijn na te lezen zonder de app te installeren.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

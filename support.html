@@ -3,121 +3,528 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ondersteuning — Barcodehammer</title>
-<meta name="description" content="Hulp bij Barcodehammer: veelgestelde vragen en contact.">
+<title>Hulp en veelgestelde vragen over Barcodehammer</title>
+<meta name="description" content="Antwoorden op veelgestelde vragen over Barcodehammer: scannen, controlecijfers, de ticketkluis, de back-up, de aankoop van Pro en contact met de maker.">
+<meta name="theme-color" content="#00695c">
 <link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/support.html">
 <link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/support.html">
 <link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/support.html">
 <link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/support.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/support.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Hulp en veelgestelde vragen over Barcodehammer">
+<meta property="og:description" content="Antwoorden op de vragen die er in de praktijk zijn, en een adres om te mailen.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/support.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Barcodehammer", "item": "https://appsbeheerder.github.io/barcodehammer-app/" },
+        { "@type": "ListItem", "position": 2, "name": "Hulp", "item": "https://appsbeheerder.github.io/barcodehammer-app/support.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "De app scant mijn code niet, wat nu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Controleer eerst of het om een soort gaat die gelezen kan worden. Zorg verder voor genoeg licht, houd het toestel stil, en vul de zoeker met de code zonder er te dicht op te gaan. Een code op een glimmend scherm leest makkelijker als je de helderheid van dat scherm hoger zet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ik heb een code gemaakt maar de app leest hem niet terug",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EAN-2, EAN-5, Telepen en RM4SCC kun je wel maken maar niet terugscannen. ISBN, ITF-14 en GS1-128 lees je wel terug, maar de app noemt ze dan EAN-13, ITF en Code 128, want dat zijn ze technisch. De app waarschuwt hiervoor bij het kiezen van de soort."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom voegt de app een cijfer toe aan mijn EAN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dat is het controlecijfer. Een EAN-13 bestaat uit twaalf cijfers plus een dertiende die uit de andere twaalf wordt berekend. Typ je die zelf, dan controleert de app hem in plaats van hem toe te voegen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waar staat mijn geschiedenis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Versleuteld op je eigen toestel, in de privémap van de app. Er gaat niets naar een server. Wissen kan per regel of in één keer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan ik mijn geschiedenis terugkrijgen na Alles wissen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. Bij die keuze wordt ook de sleutel vervangen, juist zodat er niets terug te halen is. Daarom staat er een waarschuwing voor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "De ticketkluis vraagt elke keer opnieuw om mijn vingerafdruk",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dat hoort zo. De sleutel van de kluis komt pas vrij na de authenticatie en blijft daarna niet in het geheugen hangen. Zou de app hem vasthouden, dan was het slot niet meer dan een scherm ervoor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "De app zegt dat de ticketkluis niet beschikbaar is",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Daarvoor moet aan twee dingen zijn voldaan: een schermvergrendeling op het toestel en Android 10 of nieuwer. Ontbreekt een van de twee, dan maakt de app geen kluis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mijn tickets zijn niet meer te openen na een nieuwe vingerafdruk",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Als er een vingerafdruk of gezichtsscan op het toestel bijkomt, gooit Android de sleutel van de kluis weg. Dat is met opzet: anders kan wie je pincode kent er een eigen vinger aan toevoegen en zo bij je tickets. Alleen een back-up brengt het terug."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ik ben het wachtwoord van mijn back-up kwijt",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dan is dat bestand niet meer te openen, ook niet door de maker van de app. Het wachtwoord is nergens bewaard; er valt niets te herstellen of te resetten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat zit er in Barcodehammer Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De ticketkluis, bulk scannen met een lijst naar Excel, opslaan als SVG of PDF, een PNG op 2048 pixels, een logo uit een bestand en het lezen van codes uit een gedeelde PDF. Al het andere is gratis. Het is één eenmalige aankoop van 4,95 euro, zonder advertenties en zonder abonnement."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
-<header class="top">
-  <div class="binnen">
-    <div class="merk">
-      <div>
-        <h1>Ondersteuning</h1>
-        <p>Barcodehammer — streepjescodes lezen en maken, offline</p>
-      </div>
-    </div>
+<a class="overslaan" href="#inhoud">Naar de inhoud</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Hoofdnavigatie">
+      <a href="features.html">Functies</a>
+      <a href="security.html">Beveiliging</a>
+      <a href="symbologies.html">Codesoorten</a>
+      <a href="pricing.html">Prijs</a>
+      <a href="manual.html">Handleiding</a>
+      <a href="support.html" aria-current="page">Hulp</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Taal kiezen">Nederlands</summary>
+      <ul>
+        <li><a href="support.html" aria-current="true">Nederlands</a></li>
+        <li><a href="en/support.html" hreflang="en">English</a></li>
+        <li><a href="es/support.html" hreflang="es">Español</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
-<nav class="hoofd" aria-label="Ondersteuning">
-  <a href="./">Over de app</a>
-  <a href="privacy.html">Privacybeleid</a>
-  <a href="support.html" aria-current="page">Ondersteuning</a>
-  <a href="terms.html">Gebruiksvoorwaarden</a>
-  <span class="talen">Taal: <strong>Nederlands</strong> · <a href="en/support.html">English</a> · <a href="es/support.html">Español</a></span>
-</nav>
+<main id="inhoud">
 
-<main>
+<div class="paginakop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Kruimelpad">
+      <ol>
+        <li><a href="./">Barcodehammer</a></li>
+        <li aria-current="page">Hulp</li>
+      </ol>
+    </nav>
+    <h1>Hulp nodig?</h1>
+    <p class="onderkop">Hieronder staan de vragen die het vaakst gesteld worden.
+    Staat je vraag er niet bij, dan lees ik graag een bericht.</p>
+  </div>
+</div>
 
-<h2>Hulp nodig?</h2>
-<p>Stuur een bericht naar <a href="mailto:appsbeheerder@lichtgolf.nl">appsbeheerder@lichtgolf.nl</a>. Zet erbij welk
-toestel je gebruikt, welke versie van de app (die staat onderaan de
-instellingen) en wat er precies misging.</p>
+<section class="band">
+  <div class="wrap prose">
 
-<h2>Veelgestelde vragen</h2>
+    <div class="kader">
+      <span class="kop">Een bericht sturen</span>
+      <p>Mail naar <a href="mailto:appsbeheerder@lichtgolf.nl">appsbeheerder@lichtgolf.nl</a>.
+      Zet erbij welk toestel je gebruikt, welke versie van de app (die staat
+      onderaan de instellingen) en wat er precies misging. Met die drie dingen is
+      een probleem meestal in één keer te vinden.</p>
+    </div>
 
-<h3>De app scant mijn code niet</h3>
-<p>Controleer of het om een soort gaat die gelezen kan worden — zie de lijst op
-de <a href="./">startpagina</a>. Zorg verder voor genoeg licht, houd het toestel
-stil, en vul de zoeker met de code zonder er te dicht op te gaan.</p>
+    <!-- Het zoekveld is een toevoeging voor wie javascript aan heeft staan.
+         Zonder script staat het veld er niet en werkt de pagina gewoon: alle
+         vragen staan er dan uitgeklapt onder elkaar. -->
+    <div id="zoekvak" hidden>
+      <label for="vraagzoek"><strong>Zoeken in de vragen</strong></label>
+      <input type="search" id="vraagzoek" placeholder="Bijvoorbeeld: kluis, EAN, back-up"
+             autocomplete="off"
+             style="width:100%;padding:0.7rem 0.9rem;margin:0.5rem 0 0;font:inherit;
+                    border:1px solid var(--rand);border-radius:9px;background:var(--vlak);color:inherit">
+      <p id="zoekuitslag" class="datum" role="status" aria-live="polite"></p>
+    </div>
 
-<h3>Ik heb een code gemaakt maar de app leest hem niet terug</h3>
-<p>Zeven soorten kun je wel maken maar niet lezen: EAN-2, EAN-5, GS1-128,
-Telepen en RM4SCC, en verder ISBN en ITF-14 — die laatste twee lees je wél,
-maar de app noemt ze dan EAN-13 en ITF, want dat zijn ze technisch. De app
-waarschuwt hiervoor bij het kiezen van de soort.</p>
+    <h2 id="scannen">Scannen en maken</h2>
 
-<h3>Waarom voegt de app een cijfer toe aan mijn EAN?</h3>
-<p>Dat is het controlecijfer. Een EAN-13 bestaat uit twaalf cijfers plus een
-dertiende die uit de andere twaalf wordt berekend. Typ je die zelf, dan
-controleert de app hem in plaats van hem toe te voegen.</p>
+    <details class="vouw">
+      <summary>De app scant mijn code niet</summary>
+      <div class="inhoud">
+        <p>Controleer eerst of het om een soort gaat die gelezen kan worden; de
+        lijst staat op de pagina <a href="symbologies.html">Codesoorten</a>.</p>
+        <p>Zorg verder voor genoeg licht, houd het toestel stil en vul de zoeker
+        met de code zonder er te dicht op te gaan. Lees je een code van een
+        telefoonscherm, zet dan de helderheid van dát scherm hoger.</p>
+      </div>
+    </details>
 
-<h3>Waar staat mijn geschiedenis?</h3>
-<p>Versleuteld op je eigen toestel, in de privémap van de app. Er gaat niets
-naar een server. Wissen kan per regel of in één keer.</p>
+    <details class="vouw">
+      <summary>Ik heb een code gemaakt maar de app leest hem niet terug</summary>
+      <div class="inhoud">
+        <p>EAN-2, EAN-5, Telepen en RM4SCC kun je wel maken maar niet
+        terugscannen. Dat ligt aan de barcodeherkenning van het
+        besturingssysteem, niet aan de app.</p>
+        <p>ISBN, ITF-14 en GS1-128 lees je wél terug, maar de app noemt ze dan
+        EAN-13, ITF en Code 128, want dat zijn ze technisch. Bij het kiezen van de
+        soort waarschuwt de app hiervoor.</p>
+      </div>
+    </details>
 
-<h3>Kan ik mijn geschiedenis terugkrijgen na 'alles wissen'?</h3>
-<p>Nee. Bij die keuze wordt ook de sleutel vervangen, juist zodat er niets
-terug te halen is. Daarom staat er een waarschuwing voor.</p>
+    <details class="vouw">
+      <summary>Waarom voegt de app een cijfer toe aan mijn EAN?</summary>
+      <div class="inhoud">
+        <p>Dat is het controlecijfer. Een EAN-13 bestaat uit twaalf cijfers plus
+        een dertiende die uit de andere twaalf wordt berekend. Typ je die zelf,
+        dan controleert de app hem in plaats van hem toe te voegen.</p>
+        <p>Hetzelfde gebeurt bij EAN-8, UPC-A, UPC-E, ISBN en ITF-14. Meer daarover
+        op de pagina <a href="symbologies.html">Codesoorten</a>.</p>
+      </div>
+    </details>
 
-<h3>De ticketkluis vraagt elke keer opnieuw om mijn vingerafdruk</h3>
-<p>Dat hoort zo. De sleutel van de kluis komt pas vrij ná de authenticatie en
-blijft daarna niet in het geheugen hangen. Zou de app hem vasthouden, dan was
-het slot niet meer dan een scherm ervóór.</p>
+    <details class="vouw">
+      <summary>Er verschijnt geen code terwijl ik wel typ</summary>
+      <div class="inhoud">
+        <p>Dan is de invoer nog te kort voor de gekozen soort. De app zwijgt
+        daarover met opzet, want doortypen lost het op. Onder het invoerveld loopt
+        wel een teller mee, bijvoorbeeld <em>9 van de 12 cijfers</em>, zodat je
+        ziet hoe ver je bent.</p>
+      </div>
+    </details>
 
-<h3>De app zegt dat de ticketkluis niet beschikbaar is</h3>
-<p>Daarvoor moet aan twee dingen zijn voldaan: een schermvergrendeling op het
-toestel (pincode, patroon, wachtwoord of vingerafdruk) en Android 10 of nieuwer.
-Ontbreekt een van de twee, dan maakt de app geen kluis — iets een kluis noemen
-terwijl de deur openstaat heeft geen zin.</p>
+    <details class="vouw">
+      <summary>Waar is de knop om de code te maken?</summary>
+      <div class="inhoud">
+        <p>Die is er niet. Wat je typt staat meteen als code in beeld. Bewaren is
+        wel een aparte stap, met de knop <em>Bewaren</em> onder de code. Zonder die
+        stap zou elke toetsaanslag een regel in de geschiedenis opleveren.</p>
+      </div>
+    </details>
 
-<h3>Mijn tickets zijn niet meer te openen na een nieuwe vingerafdruk</h3>
-<p>Als er een vingerafdruk of gezichtsscan op het toestel bijkomt, gooit Android
-de sleutel van de kluis weg. Dat is met opzet: anders kan wie je pincode kent er
-een eigen vinger aan toevoegen en zo bij je tickets. Wat er lag is daarmee
-onleesbaar; alleen een back-up brengt het terug. De app waarschuwt hiervoor
-voordat je de kluis in gebruik neemt.</p>
+    <h2 id="bewaren">Geschiedenis en kluis</h2>
 
-<h3>Wat zit er in Pro?</h3>
-<p>De ticketkluis, bulk scannen met een lijst naar Excel, bewaren als SVG of
-PDF, een PNG op hoge resolutie en het
-lezen van een code uit een gedeelde PDF. Al het andere is gratis. Het is één
-eenmalige aankoop in de app; er zijn geen advertenties en geen abonnement. De
-volledige lijst staat op de <a href="./">startpagina</a>.</p>
+    <details class="vouw">
+      <summary>Waar staat mijn geschiedenis?</summary>
+      <div class="inhoud">
+        <p>Versleuteld op je eigen toestel, in de privémap van de app. Er gaat
+        niets naar een server. Wissen kan per regel of in één keer. Hoe de
+        versleuteling werkt, staat op de pagina
+        <a href="security.html">Beveiliging</a>.</p>
+      </div>
+    </details>
 
-<h3>Waar vind ik uitleg in de app zelf?</h3>
-<p>Elk scherm heeft rechtsboven een vraagteken; dat brengt je naar het onderwerp
-dat over dát scherm gaat. De uitleg zelf staat in zes hoofdstukken, op volgorde
-van wat je achter elkaar doet, en is te doorzoeken: typ een woord en je krijgt
-de onderwerpen waarin het voorkomt, met de zin erbij. Tik op een treffer en je
-belandt bij het opengeklapte onderwerp.</p>
+    <details class="vouw">
+      <summary>Kan ik mijn geschiedenis terugkrijgen na 'alles wissen'?</summary>
+      <div class="inhoud">
+        <p>Nee. Bij die keuze wordt ook de sleutel vervangen, juist zodat er niets
+        terug te halen is. Daarom staat er een waarschuwing voor.</p>
+      </div>
+    </details>
 
-<h3>Kan ik de app het hele scherm laten gebruiken?</h3>
-<p>Ja. Bij Instellingen staat het schuifje <em>Volledig scherm</em>. Daarmee
-verdwijnen de balken van Android bovenaan en onderaan. Veeg vanaf de rand en ze
-komen even terug; daarna gaan ze uit zichzelf weer weg.</p>
+    <details class="vouw">
+      <summary>De ticketkluis vraagt elke keer opnieuw om mijn vingerafdruk</summary>
+      <div class="inhoud">
+        <p>Dat hoort zo. De sleutel van de kluis komt pas vrij ná de authenticatie
+        en blijft daarna niet in het geheugen hangen. Zou de app hem vasthouden,
+        dan was het slot niet meer dan een scherm ervóór.</p>
+      </div>
+    </details>
 
-<h3>Ik ben het wachtwoord van mijn back-up kwijt</h3>
-<p>Dan is dat bestand niet meer te openen, ook niet door de maker van de app.
-Het wachtwoord is niet ergens bewaard; er valt niets te herstellen of te
-resetten. Dat is precies waarom de back-up iets waard is.</p>
+    <details class="vouw">
+      <summary>De app zegt dat de ticketkluis niet beschikbaar is</summary>
+      <div class="inhoud">
+        <p>Daarvoor moet aan twee dingen zijn voldaan: een schermvergrendeling op
+        het toestel (pincode, patroon, wachtwoord of vingerafdruk) en Android 10 of
+        nieuwer. Ontbreekt een van de twee, dan maakt de app geen kluis. Iets een
+        kluis noemen terwijl de deur openstaat heeft geen zin.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Mijn tickets zijn niet meer te openen na een nieuwe vingerafdruk</summary>
+      <div class="inhoud">
+        <p>Als er een vingerafdruk of gezichtsscan op het toestel bijkomt, gooit
+        Android de sleutel van de kluis weg. Dat is met opzet: anders kan wie je
+        pincode kent er een eigen vinger aan toevoegen en zo bij je tickets.</p>
+        <p>Wat er lag is daarmee onleesbaar; alleen een back-up brengt het terug.
+        De app waarschuwt hiervoor voordat je de kluis in gebruik neemt.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Waarom vindt het zoeken in de geschiedenis mijn tickets niet?</summary>
+      <div class="inhoud">
+        <p>Omdat de kluis achter je vingerafdruk zit, en die vraagt de app alleen
+        als je er zelf om vraagt. Zou het zoekvak ook de kluis doorzoeken, dan
+        vroeg elke zoekopdracht om je vinger. De kluis heeft een eigen
+        vergrootglas, en dat verschijnt pas als je hem hebt opengedaan.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Ik ben het wachtwoord van mijn back-up kwijt</summary>
+      <div class="inhoud">
+        <p>Dan is dat bestand niet meer te openen, ook niet door de maker van de
+        app. Het wachtwoord is nergens bewaard; er valt niets te herstellen of te
+        resetten. Dat is precies waarom de back-up iets waard is.</p>
+      </div>
+    </details>
+
+    <h2 id="pro">Aankoop en Pro</h2>
+
+    <details class="vouw">
+      <summary>Wat zit er in Pro?</summary>
+      <div class="inhoud">
+        <p>De ticketkluis, bulk scannen met een lijst naar Excel, opslaan als SVG
+        of PDF, een PNG op 2048 pixels, een logo uit een bestand en het lezen van
+        codes uit een gedeelde PDF. Al het andere is gratis.</p>
+        <p>Het is één eenmalige aankoop van 4,95 euro in de app. Er zijn geen
+        advertenties en geen abonnement. De volledige lijst staat op de pagina
+        <a href="pricing.html">Prijs</a>.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Ik heb Pro gekocht maar de functies zijn nog op slot</summary>
+      <div class="inhoud">
+        <p>Tik op <em>Aankopen herstellen</em>, onder de koopknop op het
+        uitlegscherm. De app vraagt dan opnieuw aan de winkel wat er op naam van je
+        account staat. Werkt dat niet, mail dan even; zet het adres van je
+        Google-account er niet bij, dat heb ik niet nodig.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Ik heb een nieuwe telefoon, moet ik opnieuw betalen?</summary>
+      <div class="inhoud">
+        <p>Nee. De aankoop hangt aan je Google-account. Installeer de app met
+        hetzelfde account en tik op <em>Aankopen herstellen</em>.</p>
+      </div>
+    </details>
+
+    <h2 id="instellen">Instellen</h2>
+
+    <details class="vouw">
+      <summary>Kan ik de app het hele scherm laten gebruiken?</summary>
+      <div class="inhoud">
+        <p>Ja. Bij Instellingen staat het schuifje <em>Volledig scherm</em>.
+        Daarmee verdwijnen de balken van Android bovenaan en onderaan. Veeg vanaf
+        de rand en ze komen even terug; daarna gaan ze uit zichzelf weer weg.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Kan de tekst groter?</summary>
+      <div class="inhoud">
+        <p>Ja, bij Instellingen staat een eigen tekstgrootte voor de app. Die werkt
+        los van de instelling van het toestel, zodat je Barcodehammer groter kunt
+        zetten zonder al je andere apps aan te passen.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Waar vind ik uitleg in de app zelf?</summary>
+      <div class="inhoud">
+        <p>Elk scherm heeft rechtsboven een vraagteken; dat brengt je naar het
+        onderwerp dat over dát scherm gaat. De uitleg staat in zes hoofdstukken, op
+        volgorde van wat je achter elkaar doet, en is te doorzoeken.</p>
+        <p>Dezelfde uitleg staat op deze site, op de pagina
+        <a href="manual.html">Handleiding</a>.</p>
+      </div>
+    </details>
+
+    <h2 id="privacy">Privacy</h2>
+
+    <details class="vouw">
+      <summary>Stuurt de app iets naar internet?</summary>
+      <div class="inhoud">
+        <p>Nee. Er is geen server en geen account, en de app legt zelf geen
+        verbinding. In het app-bestand staat wel het internetrecht, gezet door de
+        scanbibliotheek van Google. Het hele verhaal staat in het
+        <a href="privacy.html">privacybeleid</a>.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Worden er foto's bewaard als ik scan?</summary>
+      <div class="inhoud">
+        <p>Nee. De camera wordt alleen gebruikt om codes te herkennen. Er wordt
+        geen beeld opgeslagen en er gaat geen beeld het toestel af.</p>
+      </div>
+    </details>
+
+    <div class="verderop">
+      <h2>Verder lezen</h2>
+      <div class="raster">
+        <article class="kaart link">
+          <h3><a href="manual.html">Handleiding</a></h3>
+          <p>Stap voor stap door de app, in dezelfde volgorde als de uitleg in de
+          app zelf.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="security.html">Beveiliging</a></h3>
+          <p>Hoe de geschiedenis en de kluis versleuteld zijn.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="changelog.html">Wat er nieuw is</a></h3>
+          <p>Wat er in de laatste versies veranderd is.</p>
+          <span class="verder">Lees verder</span>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 </main>
 
-<footer>
-  <div class="binnen">
-    <p>Barcodehammer is gemaakt door Eric M. Kok - Eric de Magiër. ·
-    <a href="./">Over de app</a> ·
-    <a href="privacy.html">Privacybeleid</a> ·
-    <a href="terms.html">Gebruiksvoorwaarden</a></p>
-    <p>Deze pagina's staan openbaar op GitHub Pages: <a href="https://appsbeheerder.github.io/barcodehammer-app/">appsbeheerder.github.io/barcodehammer-app</a> — na te lezen zonder de app te installeren.</p>
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Streepjescodes en QR-codes lezen en maken. Alles op je eigen toestel.</p>
+      </div>
+      <div>
+        <h2>De app</h2>
+        <ul>
+          <li><a href="features.html">Functies</a></li>
+          <li><a href="security.html">Beveiliging</a></li>
+          <li><a href="symbologies.html">Codesoorten</a></li>
+          <li><a href="pricing.html">Gratis en Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hulp</h2>
+        <ul>
+          <li><a href="manual.html">Handleiding</a></li>
+          <li><a href="support.html">Veelgestelde vragen</a></li>
+          <li><a href="changelog.html">Wat er nieuw is</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Meer</h2>
+        <ul>
+          <li><a href="privacy.html">Privacybeleid</a></li>
+          <li><a href="terms.html">Gebruiksvoorwaarden</a></li>
+          <li><a href="press.html">Perskit</a></li>
+          <li><a href="en/index.html" hreflang="en">English</a> · <a href="es/index.html" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer is gemaakt door Eric M. Kok, Eric de Magiër.</p>
+      <p>Deze pagina's staan openbaar op <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> en zijn na te lezen zonder de app te installeren.</p>
+    </div>
   </div>
 </footer>
+
+<script>
+// Zoeken in de vragen. Draait alleen als javascript aan staat; daarom staat het
+// zoekvak in de html op `hidden` en wordt het hier pas zichtbaar gemaakt. Zonder
+// script mist er dus niets: alle vragen staan er gewoon.
+(function () {
+  var vak = document.getElementById('zoekvak');
+  var veld = document.getElementById('vraagzoek');
+  var uitslag = document.getElementById('zoekuitslag');
+  var vragen = Array.prototype.slice.call(document.querySelectorAll('.vouw'));
+  if (!vak || !veld || vragen.length === 0) return;
+
+  vak.hidden = false;
+
+  // De koppen boven de groepen moeten mee verdwijnen zodra er in die groep niets
+  // overblijft, anders staat er een kop zonder vragen eronder.
+  var koppen = Array.prototype.slice.call(document.querySelectorAll('main h2[id]'));
+
+  function zoek() {
+    var term = veld.value.trim().toLowerCase();
+    var gevonden = 0;
+
+    vragen.forEach(function (vraag) {
+      var tekst = vraag.textContent.toLowerCase();
+      var past = term === '' || tekst.indexOf(term) !== -1;
+      vraag.hidden = !past;
+      if (past) gevonden++;
+      // Bij een zoekterm gaan de treffers open, zodat het antwoord meteen te
+      // lezen is. Bij een leeg veld gaan ze weer dicht.
+      vraag.open = term !== '' && past;
+    });
+
+    koppen.forEach(function (kop) {
+      var iets = false;
+      var volgende = kop.nextElementSibling;
+      while (volgende && volgende.tagName !== 'H2') {
+        if (volgende.classList.contains('vouw') && !volgende.hidden) iets = true;
+        volgende = volgende.nextElementSibling;
+      }
+      kop.hidden = !iets;
+    });
+
+    if (term === '') {
+      uitslag.textContent = '';
+    } else if (gevonden === 0) {
+      uitslag.textContent = 'Geen vraag gevonden. Stuur gerust een bericht.';
+    } else if (gevonden === 1) {
+      uitslag.textContent = '1 vraag gevonden.';
+    } else {
+      uitslag.textContent = gevonden + ' vragen gevonden.';
+    }
+  }
+
+  veld.addEventListener('input', zoek);
+})();
+</script>
 
 </body>
 </html>
