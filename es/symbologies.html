@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipos de código: los veinte códigos que crea Barcodehammer</title>
+<meta name="description" content="Resumen de los veinte tipos de código de Barcodehammer: QR, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, ISBN, Code 128, GS1-128, Code 39, Code 93, ITF, ITF-14, Codabar, EAN-2, EAN-5, Telepen y RM4SCC, con los caracteres admitidos, la longitud y el dígito de control.">
+<meta name="theme-color" content="#00695c">
+<link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/es/symbologies.html">
+<link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/symbologies.html">
+<link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/symbologies.html">
+<link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/symbologies.html">
+<link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/symbologies.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Tipos de código: los veinte códigos que crea Barcodehammer">
+<meta property="og:description" content="Por cada tipo: dónde te lo encuentras, qué caracteres admite, qué longitud tiene el contenido y si se puede volver a escanear.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/es/symbologies.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Barcodehammer", "item": "https://appsbeheerder.github.io/barcodehammer-app/es/" },
+        { "@type": "ListItem", "position": 2, "name": "Tipos de código", "item": "https://appsbeheerder.github.io/barcodehammer-app/es/symbologies.html" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Tipos de código en Barcodehammer",
+      "description": "Los veinte tipos de códigos de barras y códigos QR que Barcodehammer puede crear.",
+      "numberOfItems": 20,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "QR" },
+        { "@type": "ListItem", "position": 2, "name": "Data Matrix" },
+        { "@type": "ListItem", "position": 3, "name": "Aztec" },
+        { "@type": "ListItem", "position": 4, "name": "PDF417" },
+        { "@type": "ListItem", "position": 5, "name": "EAN-13" },
+        { "@type": "ListItem", "position": 6, "name": "EAN-8" },
+        { "@type": "ListItem", "position": 7, "name": "UPC-A" },
+        { "@type": "ListItem", "position": 8, "name": "UPC-E" },
+        { "@type": "ListItem", "position": 9, "name": "ISBN" },
+        { "@type": "ListItem", "position": 10, "name": "Code 128" },
+        { "@type": "ListItem", "position": 11, "name": "GS1-128" },
+        { "@type": "ListItem", "position": 12, "name": "Code 39" },
+        { "@type": "ListItem", "position": 13, "name": "Code 93" },
+        { "@type": "ListItem", "position": 14, "name": "ITF" },
+        { "@type": "ListItem", "position": 15, "name": "ITF-14" },
+        { "@type": "ListItem", "position": 16, "name": "Codabar" },
+        { "@type": "ListItem", "position": 17, "name": "EAN-2" },
+        { "@type": "ListItem", "position": 18, "name": "EAN-5" },
+        { "@type": "ListItem", "position": 19, "name": "Telepen" },
+        { "@type": "ListItem", "position": 20, "name": "RM4SCC" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué tipos de código puede crear Barcodehammer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Veinte: QR, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, ISBN, Code 128, GS1-128, Code 39, Code 93, ITF, ITF-14, Codabar, EAN-2, EAN-5, Telepen y RM4SCC. Los veinte están en la versión gratuita."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué la aplicación no lee todos los tipos que puede crear?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo que se puede leer lo determina el reconocimiento de códigos del sistema operativo; una aplicación no puede añadir nada a esa lista. Por eso EAN-2, EAN-5, Telepen y RM4SCC se pueden crear, pero no volver a escanear. La aplicación lo dice antes de que crees un código así."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué Barcodehammer añade un dígito a mi EAN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es el dígito de control. Un EAN-13 se compone de doce dígitos más un decimotercero que se calcula a partir de los otros doce. Si lo escribes tú, la aplicación lo comprueba en lugar de añadirlo. Lo mismo vale para EAN-8, UPC-A, UPC-E, ISBN e ITF-14."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="overslaan" href="#inhoud">Ir al contenido</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Navegación principal">
+      <a href="features.html">Funciones</a>
+      <a href="security.html">Seguridad</a>
+      <a href="symbologies.html" aria-current="page">Tipos de código</a>
+      <a href="pricing.html">Precio</a>
+      <a href="manual.html">Manual</a>
+      <a href="support.html">Ayuda</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Elegir idioma">Español</summary>
+      <ul>
+        <li><a href="../symbologies.html">Nederlands</a></li>
+        <li><a href="../en/symbologies.html" hreflang="en">English</a></li>
+        <li><a href="symbologies.html" aria-current="true">Español</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<div class="paginakop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="./">Barcodehammer</a></li>
+        <li aria-current="page">Tipos de código</li>
+      </ol>
+    </nav>
+    <h1>Veinte tipos de códigos</h1>
+    <p class="onderkop">Qué es cada tipo, dónde te lo encuentras, qué caracteres
+    admite y qué longitud debe tener el contenido. Los veinte están en la versión
+    gratuita.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap prose">
+
+    <div class="kader">
+      <span class="kop">En resumen</span>
+      <p>Barcodehammer crea veinte tipos de códigos. Trece de ellos vuelven al
+      escanear con su propio nombre. ISBN, ITF-14 y GS1-128 también se leen, pero
+      bajo el nombre del código que técnicamente son. EAN-2, EAN-5, Telepen y
+      RM4SCC se pueden crear, pero no volver a escanear, y la aplicación lo dice
+      antes de que crees uno.</p>
+    </div>
+
+    <h2>Códigos de superficie</h2>
+    <p>Cuadrados o en bloque, con mucho texto dentro. Se leen desde cualquier ángulo.</p>
+
+    <div class="tabel-omhulsel">
+      <table>
+        <caption class="verborgen">Los cuatro códigos de superficie con sus propiedades</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tipo</th>
+            <th scope="col">Para qué</th>
+            <th scope="col">Contenido</th>
+            <th scope="col">Volver a escanear</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">QR</th>
+            <td>Los conocidos cuadrados en blanco y negro. Caben muchas cosas: una
+            dirección web, un texto largo, los datos de una red wifi. Cualquier
+            cámara de móvil los lee, incluso torcidos o al revés.</td>
+            <td>Cualquier texto, incluidos acentos y emojis. Hasta 2953 caracteres.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Data Matrix</th>
+            <td>Se parece a un QR, pero ocupa mucho menos. Aparece en piezas
+            pequeñas y en cajas de medicamentos, donde un QR no cabría.</td>
+            <td>Cualquier texto. Hasta 2335 caracteres.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Aztec</th>
+            <td>Se reconoce por el bloque del centro. Muy usado en billetes de tren
+            y tarjetas de embarque, porque se lee bien desde la pantalla del
+            móvil.</td>
+            <td>Cualquier texto. Hasta 3067 caracteres.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">PDF417</th>
+            <td>Un bloque ancho de barras cortas, apiladas en filas. Está en carnés
+            de conducir, tarjetas de embarque y etiquetas de paquetes; cabe una
+            línea entera de datos.</td>
+            <td>Cualquier texto. Hasta 1850 caracteres.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Códigos de barras</h2>
+    <p>Barras una al lado de otra, como en los envases de la tienda. Casi siempre
+    solo un número.</p>
+
+    <div class="tabel-omhulsel">
+      <table>
+        <caption class="verborgen">Los dieciséis códigos de barras con sus propiedades</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tipo</th>
+            <th scope="col">Para qué</th>
+            <th scope="col">Contenido</th>
+            <th scope="col">Volver a escanear</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">EAN-13</th>
+            <td>El código de barras de casi todos los productos de la tienda: trece
+            cifras. Las primeras indican en qué país se emitió el número, no de
+            dónde viene el producto.</td>
+            <td>12 dígitos, el dígito de control se añade.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">EAN-8</th>
+            <td>La forma corta del EAN-13, ocho cifras. Para envases pequeños en los
+            que el código largo no cabe, como un paquete de chicles.</td>
+            <td>7 dígitos, el dígito de control se añade.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">UPC-A</th>
+            <td>La forma estadounidense del EAN-13, doce cifras. Las cajas
+            registradoras de Europa suelen leerlo sin problema.</td>
+            <td>11 dígitos, el dígito de control se añade.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">UPC-E</th>
+            <td>Un UPC-A abreviado para envases pequeños: se han quitado los ceros.
+            La caja registradora vuelve a componer el código largo por su
+            cuenta.</td>
+            <td>7 dígitos, el dígito de control se añade.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">ISBN</th>
+            <td>El número de un libro.</td>
+            <td>12 dígitos, el dígito de control se añade.</td>
+            <td>Sí, pero la aplicación lo llama entonces EAN-13</td>
+          </tr>
+          <tr>
+            <th scope="row">Code 128</th>
+            <td>Para letras, cifras y signos mezclados, sin longitud fija. Muy usado
+            en almacenes y en etiquetas de envío.</td>
+            <td>Letras, dígitos y signos; sin acentos ni emojis.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">GS1-128</th>
+            <td>Code 128 con campos fijos dentro: fecha de caducidad, número de
+            lote, cantidad. Los paréntesis del contenido indican qué campo viene a
+            continuación.</td>
+            <td>Letras, dígitos y signos.</td>
+            <td>Sí, pero la aplicación lo llama entonces Code 128</td>
+          </tr>
+          <tr>
+            <th scope="row">Code 39</th>
+            <td>Un código antiguo y sencillo, con mayúsculas y cifras. Sigue muy
+            vivo en la industria y en la administración, porque casi cualquier
+            lector lo conoce.</td>
+            <td>Mayúsculas, dígitos y - . $ / + % y espacio.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Code 93</th>
+            <td>Un sucesor más compacto del Code 39, con el mismo tipo de contenido.
+            Ocupa menos, pero no todos los lectores antiguos lo leen.</td>
+            <td>Letras, dígitos y signos.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">ITF</th>
+            <td>Solo cifras, y siempre en número par. Se imprime sobre cartón
+            ondulado, donde las barras finas se difuminarían.</td>
+            <td>Solo dígitos.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">ITF-14</th>
+            <td>El código de una caja llena de artículos iguales: catorce cifras,
+            con el número de artículo incorporado.</td>
+            <td>13 dígitos, el dígito de control se añade.</td>
+            <td>Sí, pero la aplicación lo llama entonces ITF</td>
+          </tr>
+          <tr>
+            <th scope="row">Codabar</th>
+            <td>Código antiguo para bibliotecas, bancos de sangre y mensajería.
+            Sencillo de estructura y, justo por eso, indestructible.</td>
+            <td>Letras, dígitos y signos.</td>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">EAN-2</th>
+            <td>Dos cifras como complemento junto a un EAN, por ejemplo el número de
+            un ejemplar de revista. No está pensado para usarse solo.</td>
+            <td>Exactamente 2 dígitos.</td>
+            <td><span class="nee" aria-label="no">✗</span></td>
+          </tr>
+          <tr>
+            <th scope="row">EAN-5</th>
+            <td>Cinco cifras junto a un EAN-13, normalmente el precio de un libro.
+            Este tampoco va solo: acompaña a otro código.</td>
+            <td>Exactamente 5 dígitos.</td>
+            <td><span class="nee" aria-label="no">✗</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Telepen</th>
+            <td>Código británico para bibliotecas; admite todas las letras y signos
+            corrientes. Fuera de ese mundo se ve poco.</td>
+            <td>Letras, dígitos y signos.</td>
+            <td><span class="nee" aria-label="no">✗</span></td>
+          </tr>
+          <tr>
+            <th scope="row">RM4SCC</th>
+            <td>Las barras con palitos arriba y abajo que Royal Mail imprime en el
+            correo, para el código postal. Las máquinas de clasificación las leen;
+            los móviles no.</td>
+            <td>Mayúsculas y dígitos.</td>
+            <td><span class="nee" aria-label="no">✗</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>¿Por qué la aplicación no puede leer todo lo que crea?</h2>
+    <p>Porque de la lectura se encarga el reconocimiento de códigos del sistema
+    operativo, y esa lista es fija. Una aplicación no puede añadirle nada, por
+    mucho que quisiera.</p>
+    <p>Barcodehammer lo resuelve diciéndolo en lugar de callarlo: si eliges un tipo
+    que no se puede volver a escanear, lo verás debajo de la elección antes de
+    escribir nada. Así no te enteras justo en el momento en que necesitas el
+    código.</p>
+
+    <h2>¿Qué es un dígito de control?</h2>
+    <p>La última cifra de un código, calculada a partir de todas las anteriores. La
+    caja registradora la vuelve a calcular; si no coincide, algo se ha leído mal o
+    se ha inventado.</p>
+    <p>En EAN-13, EAN-8, UPC-A, UPC-E, ISBN e ITF-14, Barcodehammer calcula ese
+    dígito por su cuenta si lo omites, e indica cuál ha añadido. Si lo escribes tú,
+    la aplicación comprueba si es correcto.</p>
+    <p>Si un tipo tiene una longitud fija, la aplicación va contando debajo del
+    campo de entrada, por ejemplo <em>9 de 12 dígitos</em>. Así ves por dónde vas
+    sin que haga falta un aviso de error.</p>
+
+    <div class="kader let-op">
+      <span class="kop">Solo con lo que escribes tú</span>
+      <p>Con un código escaneado, la aplicación no dice nada sobre su validez. El
+      reconocimiento del sistema operativo solo entrega códigos con un dígito de
+      control correcto, así que una marca de «válido» sería una seguridad falsa.
+      Que un código sea correcto tampoco dice nada, por cierto, sobre si el
+      producto o la entrada son auténticos.</p>
+    </div>
+
+    <h2>¿Qué caracteres puedo usar?</h2>
+    <p>Depende del tipo, y la aplicación lo comprueba antes de dibujar nada. Cuatro
+    grupos:</p>
+    <ul>
+      <li><strong>Cualquier texto</strong>, incluidos acentos y emojis: QR, Data
+      Matrix, Aztec y PDF417.</li>
+      <li><strong>Letras, dígitos y signos</strong>, sin acentos ni emojis: Code
+      128, GS1-128, Code 93, Codabar y Telepen.</li>
+      <li><strong>Mayúsculas, dígitos y - . $ / + % y espacio</strong>: Code 39 y
+      RM4SCC.</li>
+      <li><strong>Solo dígitos</strong>: EAN-13, EAN-8, UPC-A, UPC-E, ISBN, ITF,
+      ITF-14, EAN-2 y EAN-5.</li>
+    </ul>
+    <p>En la aplicación esto también aparece detrás de la <strong>i</strong> que hay
+    junto a cada tipo en la lista.</p>
+
+    <div class="verderop">
+      <h2>Seguir leyendo</h2>
+      <div class="raster">
+        <article class="kaart link">
+          <h3><a href="features.html">Crear códigos</a></h3>
+          <p>Cómo funciona la pantalla de creación, con un logotipo en un QR y la
+          exportación a SVG o PDF.</p>
+          <span class="verder">Leer más</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="manual.html">Manual</a></h3>
+          <p>Paso a paso por la aplicación, en el mismo orden que la ayuda dentro de
+          la aplicación.</p>
+          <span class="verder">Leer más</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="support.html">Preguntas frecuentes</a></h3>
+          <p>Mi código no se lee, y otras preguntas de la práctica.</p>
+          <span class="verder">Leer más</span>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Leer y crear códigos de barras y códigos QR. Todo en tu propio dispositivo.</p>
+      </div>
+      <div>
+        <h2>La aplicación</h2>
+        <ul>
+          <li><a href="features.html">Funciones</a></li>
+          <li><a href="security.html">Seguridad</a></li>
+          <li><a href="symbologies.html">Tipos de código</a></li>
+          <li><a href="pricing.html">Gratis y Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ayuda</h2>
+        <ul>
+          <li><a href="manual.html">Manual</a></li>
+          <li><a href="support.html">Preguntas frecuentes</a></li>
+          <li><a href="changelog.html">Novedades</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Más</h2>
+        <ul>
+          <li><a href="privacy.html">Política de privacidad</a></li>
+          <li><a href="terms.html">Condiciones de uso</a></li>
+          <li><a href="press.html">Kit de prensa</a></li>
+          <li><a href="../index.html" hreflang="nl">Nederlands</a> · <a href="../en/index.html" hreflang="en">English</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer está desarrollada por Eric M. Kok, Eric de Magiër.</p>
+      <p>Estas páginas están publicadas en <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> y se pueden leer sin instalar la aplicación.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

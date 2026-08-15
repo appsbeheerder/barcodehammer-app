@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features: what Barcodehammer does</title>
+<meta name="description" content="Every feature of Barcodehammer in one list: scanning, creating codes with a check digit, an encrypted history, the ticket vault, bulk scanning, reading a PDF, saving and backup.">
+<meta name="theme-color" content="#00695c">
+<link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/en/features.html">
+<link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/features.html">
+<link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/features.html">
+<link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/features.html">
+<link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/features.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Features: what Barcodehammer does">
+<meta property="og:description" content="Scanning, creating codes, an encrypted history, the ticket vault, bulk scanning, reading a PDF, saving and backup.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/en/features.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Barcodehammer", "item": "https://appsbeheerder.github.io/barcodehammer-app/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://appsbeheerder.github.io/barcodehammer-app/en/features.html" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Features: what Barcodehammer does",
+      "inLanguage": "en",
+      "url": "https://appsbeheerder.github.io/barcodehammer-app/en/features.html",
+      "about": { "@id": "https://appsbeheerder.github.io/barcodehammer-app/en/#app" },
+      "author": { "@type": "Person", "name": "Eric M. Kok" },
+      "description": "Every feature of Barcodehammer, with what the free version does and what Pro adds to it."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="overslaan" href="#inhoud">Skip to the content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Main navigation">
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="security.html">Security</a>
+      <a href="symbologies.html">Code formats</a>
+      <a href="pricing.html">Price</a>
+      <a href="manual.html">Manual</a>
+      <a href="support.html">Help</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Choose a language">English</summary>
+      <ul>
+        <li><a href="../features.html">Nederlands</a></li>
+        <li><a href="features.html" aria-current="true">English</a></li>
+        <li><a href="../es/features.html" hreflang="es">Español</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<div class="paginakop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="./">Barcodehammer</a></li>
+        <li aria-current="page">Features</li>
+      </ol>
+    </nav>
+    <h1>What Barcodehammer does</h1>
+    <p class="onderkop">From the camera to the vault, and everything in between.
+    Each feature says whether it is free or belongs to Pro.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap prose">
+
+    <h2>Scanning with the camera</h2>
+    <p>You point the camera at a code and the app reads it. There is nothing to
+    set and nothing to load: the recognition sits in the device itself. Thirteen
+    formats are recognised, from the QR on a poster to the EAN on a carton of
+    milk.</p>
+    <p>What the app shows after reading is the content and the format. Nothing
+    more. For a code you scanned, the app says nothing about validity, and that is
+    deliberate: the operating system's recognition only hands over codes whose
+    check digit adds up, so a tick saying "valid" would be false reassurance.</p>
+    <p>At the bottom of the screen there is a switch for the torch, and you can
+    set the camera to open straight away when you start the app.</p>
+
+    <h2>The Open button</h2>
+    <p>If a code you read holds something your device can handle, an
+    <strong>Open</strong> button appears. A web address goes to the browser, a
+    phone number to the dialler, and likewise an email address, a text message and
+    a place on the map.</p>
+    <p>If there is more than one thing in it, you pick from a list that names the
+    destination on every line. So you see where you are going before you tap. If
+    there is nothing to open, the button is simply not there.</p>
+    <div class="kader">
+      <span class="kop">A row of digits is not a phone number</span>
+      <p>8712345678906 is the EAN of a carton of milk and 0612345678 is a number
+      to call. From the digits alone that difference cannot be seen, and article
+      numbers are far more common than phone numbers. So there has to be a plus
+      sign in front of it or a separator inside it, otherwise the app takes it for
+      an article number.</p>
+    </div>
+    <p>The app hands the address on and does not judge where it leads. See chapter
+    4 of the <a href="terms.html">terms of use</a>.</p>
+
+    <h2>Creating codes in twenty formats</h2>
+    <p>You pick a format, type the content, and the code is there. There is no
+    create button: what you type appears as a code at once. Saving is a separate
+    step, because otherwise every keystroke would leave a line in the history.</p>
+    <p>The formats sit in two lists that fold open: area codes (QR, Data Matrix,
+    Aztec, PDF417) and bar codes (the other sixteen). Beside the chosen format is
+    an i that says in plain language what kind of code it is and where you come
+    across it.</p>
+    <p>Before it draws anything, the app looks at the length, the permitted
+    characters and the capacity of the format, with its own message for each case.
+    While you type, the app stays quiet about an entry that is only still too
+    short; with a wrong character you hear about it at once. More about that on
+    the <a href="symbologies.html">Code formats</a> page.</p>
+
+    <h3>A logo in the middle of your QR code</h3>
+    <p>A logo fits in the middle of a QR code. The app then raises the error
+    recovery high enough for the code to stay readable. For free you pick an image
+    from your gallery; with Pro it can come from a file as well, and an SVG or PDF
+    logo then stays vector in the exported SVG or PDF.</p>
+
+    <h2>A history you find your way back in</h2>
+    <p>Everything you scan or create is added to the history, in cards you fold
+    open and shut. Tap a row and the code is drawn again, with the content below
+    it.</p>
+    <p>In that opened row you fill in a <strong>description</strong> and
+    <strong>tags</strong>. If there is a description, it goes at the top of the
+    row and the content of the code moves below it. So it does not disappear,
+    because you have to be able to place a code. You type tags yourself; what you
+    used before is listed underneath to tap.</p>
+    <p>Three buttons decide what you see. <strong>Group</strong> chooses what the
+    cards stand for: scanned and created, code format, date or tag.
+    <strong>Sort</strong> sets the order within a card: by moment, content or
+    format, in both directions. The <strong>magnifying glass</strong> turns the
+    title bar into a search bar, and searches the content, the name of the format,
+    the description and the tags.</p>
+    <p>The whole history is stored encrypted on your device. How that works is on
+    the <a href="security.html">Security</a> page.</p>
+
+    <h2>The ticket vault <span class="merkje">Pro</span></h2>
+    <p>Tickets sit apart from the rest, on a screen of their own, behind a lock
+    that opens with your fingerprint, face, PIN or pattern. The vault closes again
+    as soon as the app goes to the background or you tap the padlock yourself.</p>
+    <p>You can search the vault too, but the magnifying glass only appears once
+    you have opened it. So searching never asks for your fingerprint of its own
+    accord. Every ticket gets a description and tags of its own, just as in the
+    history.</p>
+    <p>With Aztec, PDF417 and long opaque QR codes the app suggests keeping
+    something as a ticket. A suggestion, never a silent filing.</p>
+
+    <h2>Bulk scanning <span class="merkje">Pro</span></h2>
+    <p>Here the camera does not stop at the first code. Every new code goes into a
+    list and scanning the same code again adds one. If a count is wrong, you take
+    one off with the One less button or throw the row away.</p>
+    <p>Just after a count, that same code is skipped for three seconds. Without
+    that pause, one box left lying in view counts itself up, because the camera
+    hands over a code four times a second.</p>
+    <p>The list goes out as an xlsx file, with five columns: content, format,
+    count, first scanned and last scanned. Xlsx and not csv, for one reason: in a
+    csv, Excel turns 007312 into the number 7312 and a long EAN into scientific
+    notation. In an xlsx it is recorded per cell that the value is text.</p>
+
+    <h2>Reading a PDF full of tickets <span class="merkje">Pro</span></h2>
+    <p>Four tickets for the same festival, all in one PDF from the ticket seller.
+    Share that file to Barcodehammer and the app draws page after page and
+    searches every one of them. You get a single list with everything that was in
+    it, with the page number beside each entry.</p>
+    <p>You save that list as a text file, share it as text, or put it in the
+    ticket vault in one go. You type what the group is called; every ticket gets
+    that name as a label and its page number as a description.</p>
+
+    <h2>Sharing, saving and reading in</h2>
+    <ul>
+      <li><strong>Save as file.</strong> PNG, and with Pro also SVG and PDF. You
+      point out yourself where the file goes, through the system picker. For free
+      a PNG is 512 pixels wide, with Pro 2048.</li>
+      <li><strong>Share to another app.</strong> As an image or as text, from the
+      create screen, after a scan and from an opened row.</li>
+      <li><strong>Read in from another app.</strong> Share an image to
+      Barcodehammer and the app looks for a code in it. Share text and the create
+      screen opens with that text already filled in.</li>
+    </ul>
+
+    <h2>Backup with a password of your own</h2>
+    <p>Through the menu in the history you make one file with the history and the
+    tickets in it, encrypted with a password you choose yourself. Restoring merges
+    and skips what is already there; tickets go back into the vault.</p>
+    <p>Outside the app they are protected by that password and no longer by your
+    fingerprint. If you lose the password, the file can no longer be opened, not
+    even by the person who made the app.</p>
+
+    <h2>Help you do not have to hunt for</h2>
+    <p>Every screen has a question mark at the top right that takes you to the
+    topic about that screen. The help itself is twenty-four topics in six
+    chapters, in the order in which you do things. Every topic starts with the
+    short answer; the rest only comes when you ask for it.</p>
+    <p>You can search the help: type a word and you get the topics it appears in,
+    with the sentence beside it. The same help is on this site, on the
+    <a href="manual.html">Manual</a> page.</p>
+
+    <h2>Settings</h2>
+    <ul>
+      <li>Language: Dutch, English or Spanish.</li>
+      <li>Theme: light, dark or whatever the device does.</li>
+      <li>Text size, separate from the setting of the device.</li>
+      <li>Full screen, which makes Android's bars disappear.</li>
+      <li>Start scanning as soon as the app opens.</li>
+      <li>A vibration when a code is recognised.</li>
+    </ul>
+
+    <div class="verderop">
+      <h2>Read on</h2>
+      <div class="raster">
+        <article class="kaart link">
+          <h3><a href="security.html">Security</a></h3>
+          <p>How the history and the vault are encrypted, and what happens when
+          you delete everything.</p>
+          <span class="verder">Read more</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="symbologies.html">Code formats</a></h3>
+          <p>All twenty formats, with length, permitted characters and where you
+          come across them.</p>
+          <span class="verder">Read more</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="pricing.html">Free and Pro</a></h3>
+          <p>What the purchase costs and exactly where the line runs.</p>
+          <span class="verder">Read more</span>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Read and create barcodes and QR codes. Everything on your own device.</p>
+      </div>
+      <div>
+        <h2>The app</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="symbologies.html">Code formats</a></li>
+          <li><a href="pricing.html">Free and Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="manual.html">Manual</a></li>
+          <li><a href="support.html">Frequently asked questions</a></li>
+          <li><a href="changelog.html">What is new</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="press.html">Press kit</a></li>
+          <li><a href="../index.html" hreflang="nl">Nederlands</a> · <a href="../es/index.html" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer is made by Eric M. Kok, Eric de Magiër.</p>
+      <p>These pages are published openly on <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> and can be read without installing the app.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

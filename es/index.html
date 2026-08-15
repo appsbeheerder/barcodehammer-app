@@ -3,227 +3,475 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sobre la aplicación — Barcodehammer</title>
-<meta name="description" content="Barcodehammer lee y crea códigos de barras y QR. Todo ocurre en tu propio dispositivo.">
+<title>Barcodehammer: leer y crear códigos de barras y códigos QR</title>
+<meta name="description" content="Barcodehammer lee y crea veinte formatos de códigos de barras y códigos QR. Todo ocurre en tu propio dispositivo: sin cuenta, sin anuncios, historial cifrado y una caja fuerte de entradas detrás de tu huella.">
+<meta name="theme-color" content="#00695c">
 <link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/es/index.html">
 <link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/index.html">
 <link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/index.html">
 <link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/index.html">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Barcodehammer: leer y crear códigos de barras y códigos QR">
+<meta property="og:description" content="Leer y crear veinte formatos de código. Todo ocurre en tu propio dispositivo: sin cuenta, sin anuncios, historial cifrado.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/es/index.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El logotipo de Barcodehammer con el texto: leer y crear códigos de barras y códigos QR.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://appsbeheerder.github.io/barcodehammer-app/es/#website",
+      "url": "https://appsbeheerder.github.io/barcodehammer-app/es/",
+      "name": "Barcodehammer",
+      "inLanguage": "es",
+      "publisher": { "@id": "https://appsbeheerder.github.io/barcodehammer-app/es/#maker" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://appsbeheerder.github.io/barcodehammer-app/es/#maker",
+      "name": "Eric M. Kok",
+      "alternateName": "Eric de Magiër",
+      "email": "appsbeheerder@lichtgolf.nl"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://appsbeheerder.github.io/barcodehammer-app/es/#app",
+      "name": "Barcodehammer",
+      "alternateName": "Barcodehammer: QR y código de barras",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Escáner de códigos de barras",
+      "operatingSystem": "Android 10 o posterior",
+      "softwareVersion": "1.26.3",
+      "inLanguage": ["nl", "en", "es"],
+      "url": "https://appsbeheerder.github.io/barcodehammer-app/es/",
+      "image": "https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png",
+      "description": "Barcodehammer lee y crea veinte formatos de códigos de barras y códigos QR. Todo ocurre en el propio dispositivo: sin cuenta, sin anuncios, con un historial cifrado y una caja fuerte de entradas detrás de la huella.",
+      "author": { "@id": "https://appsbeheerder.github.io/barcodehammer-app/es/#maker" },
+      "permissions": ["Cámara", "Huella o reconocimiento facial", "Compra dentro de la aplicación"],
+      "featureList": [
+        "Escanear códigos de barras y códigos QR con la cámara",
+        "Crear códigos en veinte formatos, con dígito de control",
+        "Historial cifrado con descripción, etiquetas y búsqueda",
+        "Caja fuerte de entradas detrás de la huella, la cara, el PIN o el patrón",
+        "Escaneo en lote con recuento y exportación a Excel",
+        "Sacar todos los códigos de un PDF compartido",
+        "Exportar a PNG, SVG y PDF",
+        "Copia de seguridad con una contraseña que eliges tú"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Barcodehammer",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "description": "La versión gratuita es una aplicación completa, no una versión de prueba."
+        },
+        {
+          "@type": "Offer",
+          "name": "Barcodehammer Pro",
+          "price": "4.95",
+          "priceCurrency": "EUR",
+          "description": "Compra única dentro de la aplicación, IVA incluido, sin suscripción. Google Play muestra el importe en la moneda de tu país."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://appsbeheerder.github.io/barcodehammer-app/es/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es Barcodehammer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Barcodehammer es una aplicación de Android que lee y crea veinte formatos de códigos de barras y códigos QR. El cálculo ocurre en el propio dispositivo: no hay cuenta, no hay inicio de sesión y no hay servidor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Barcodehammer necesita conexión a internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Todo ocurre en tu propio dispositivo. La aplicación no establece ninguna conexión por sí misma y no hay servidor. El permiso de internet sí figura en el archivo de la aplicación, porque la biblioteca de escaneo de Google (ML Kit) lo pone ahí por su cuenta; lo que escaneas o creas no pasa por ahí."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta Barcodehammer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La aplicación es gratuita. Pro es una compra única de 4,95 € con IVA incluido, sin suscripción, y añade la caja fuerte de entradas, el escaneo en lote, la exportación a SVG y PDF, más resolución y la búsqueda dentro de un PDF compartido. Google Play muestra el importe en la moneda de tu país."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué formatos de código lee y crea Barcodehammer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Crear y leer (13): QR, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF y Codabar. Solo crear (7): EAN-2, EAN-5, ISBN, GS1-128, ITF-14, Telepen y RM4SCC."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
-<header class="top">
-  <div class="binnen">
-    <div class="merk">
-      <div>
-        <h1>Sobre la aplicación</h1>
-        <p>Barcodehammer: leer y crear códigos de barras en tu propio dispositivo</p>
-      </div>
-    </div>
+<a class="overslaan" href="#inhoud">Ir al contenido</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Navegación principal">
+      <a href="features.html">Funciones</a>
+      <a href="security.html">Seguridad</a>
+      <a href="symbologies.html">Formatos de código</a>
+      <a href="pricing.html">Precio</a>
+      <a href="manual.html">Manual</a>
+      <a href="support.html">Ayuda</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Elegir idioma">Español</summary>
+      <ul>
+        <li><a href="../index.html">Nederlands</a></li>
+        <li><a href="../en/index.html" hreflang="en">English</a></li>
+        <li><a href="index.html" aria-current="true">Español</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
-<nav class="hoofd" aria-label="Sobre la aplicación">
-  <a href="./" aria-current="page">Sobre la app</a>
-  <a href="privacy.html">Política de privacidad</a>
-  <a href="support.html">Asistencia</a>
-  <a href="terms.html">Condiciones de uso</a>
-  <span class="talen">Idioma: <a href="../index.html">Nederlands</a> · <a href="../en/index.html">English</a> · <strong>Español</strong></span>
-</nav>
+<main id="inhoud">
 
-<main>
+<div class="hero op-donker">
+  <span class="scanlijn" aria-hidden="true"></span>
+  <div class="wrap">
+    <span class="oogmerk">Android · compra única, sin suscripción</span>
+    <h1>Del EAN de un brik de leche a la entrada guardada en la caja fuerte</h1>
+    <p class="onderkop">Barcodehammer lee y crea veinte formatos de códigos de
+    barras y códigos QR. El cálculo ocurre en tu propio dispositivo. Sin cuenta,
+    sin iniciar sesión, sin anuncios, y lo que escaneas queda guardado
+    cifrado.</p>
 
-<div class="kader nadruk">
-  <p><strong>Barcodehammer lee y crea códigos de barras y QR: veinte
-  formatos.</strong> Todo ocurre en tu propio dispositivo: sin cuenta y sin
-  anuncios, y la aplicación no establece ninguna conexión por sí misma. Lo que
-  escaneas o creas permanece cifrado en el propio teléfono, y tus entradas
-  quedan detrás de tu huella.</p>
+    <div class="knoprij">
+      <!-- Botón de la tienda. Mientras la ficha no sea pública, esto es un
+           recuadro gris sin enlace. Para convertirlo: sustituye todo este
+           <span> por el <a> que figura en README.md de la carpeta superior. El
+           mismo bloque está al final de esta página y en pricing.html. -->
+      <span class="knop winkel" aria-disabled="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.9 12 3.6 21.7A1.6 1.6 0 0 1 3 20.4V3.6c0-.5.2-1 .6-1.3Zm11.6 10.8 2.6 2.5-9.6 5.5 7-8Zm0-2.2-7-8 9.6 5.5-2.6 2.5Zm3.9-1.2 2.4 1.4c.9.5.9 1.9 0 2.4l-2.4 1.4L16.4 12l2.7-2.3Z"/></svg>
+        <span><span class="klein">Próximamente en</span>Google Play</span>
+      </span>
+      <a class="knop rand" href="features.html">Mira lo que hace la aplicación</a>
+    </div>
+
+    <ul class="beloftes">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sin cuenta, sin iniciar sesión</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Sin anuncios, en ninguna de las dos versiones</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Historial cifrado con AES-256</li>
+    </ul>
+  </div>
 </div>
 
-<h2>Por qué Barcodehammer</h2>
-<ul>
-  <li><strong>Veinte formatos.</strong> Del QR de un cartel al EAN de un brik de
-  leche, y del Aztec de un billete de tren al ITF-14 de una caja. Trece de ellos
-  la aplicación también los vuelve a leer. El formato nunca queda detrás de la
-  compra: todos se pueden crear en las dos versiones.</li>
-  <li><strong>Todo se queda aquí.</strong> Sin cuenta, sin iniciar sesión, sin
-  servidor. La aplicación no establece ninguna conexión por sí misma, así que
-  tampoco hay nada mirando por encima del hombro.</li>
-  <li><strong>Lo vuelves a encontrar.</strong> Todo lo que escaneas y creas pasa
-  a un historial cifrado. Ponle una descripción propia y etiquetas, busca dentro
-  y agrupa la lista por formato, fecha o etiqueta.</li>
-  <li><strong>Tus entradas quedan bajo llave.</strong> La caja fuerte de
-  entradas tiene una clave propia que solo se libera tras tu huella; mira más
-  abajo.</li>
-  <li><strong>Ayuda que no hay que buscar.</strong> Cada pantalla tiene un signo
-  de interrogación que lleva al tema que la explica, y la ayuda se puede buscar.
-  Cada respuesta empieza corta; el resto llega solo cuando lo pides.</li>
-  <li><strong>Sin anuncios, sin suscripción.</strong> Una sola compra para los
-  extras. La versión gratuita es una aplicación completa, no una versión de
-  prueba.</li>
-</ul>
+<section class="band">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>Seis cosas que la aplicación hace por ti</h2>
+      <p>Un escáner se monta rápido. Lo que puedes hacer después con un código es
+      lo que marca la diferencia.</p>
+    </div>
 
-<h2>La caja fuerte de entradas: tus entradas detrás de tu huella</h2>
-<p>Concierto, tren, avión: una entrada es un derecho de acceso, y lo quieres a
-mano justo cuando llegas a la puerta. En la caja fuerte están en un solo sitio,
-aparte de todo lo demás, tras un cierre que se abre con tu huella, tu cara, tu
-PIN o tu patrón. Se acabó rebuscar en el correo mientras crece la cola detrás de
-ti.</p>
-<p>Ese cierre llega hasta la clave. Sin autenticación no hay nada que leer,
-tampoco para quien consiga sacar el archivo del dispositivo. La caja se vuelve a
-cerrar sola en cuanto sales de la aplicación. Y como todo está en el
-dispositivo, funciona igual de bien en una puerta donde no hay cobertura.</p>
-<p>También puedes buscar dentro, pero la lupa aparece solo cuando la has
-abierto: buscar nunca pide tu huella por su cuenta. Cada entrada lleva su propia
-descripción y sus etiquetas, igual que en el historial.
-<em>(Pro)</em></p>
+    <div class="raster">
 
-<h2>Un PDF lleno de entradas, leído de una vez</h2>
-<p>Cuatro entradas para el mismo festival, todas en un PDF de la empresa de
-venta. Comparte ese archivo con Barcodehammer: la aplicación dibuja página a
-página y las repasa todas. Recibes una sola lista con todo lo que había dentro,
-con el número de página al lado, para que sepas de dónde viene cada código.</p>
-<p>Esa lista la guardas como archivo de texto, la compartes como texto, o la
-metes de una vez en la caja fuerte. Escribes cómo se llama el grupo; cada
-entrada lleva ese nombre como etiqueta y su número de página como descripción.
-Así están juntas y aun así las distingues en la puerta.
-<em>(Pro)</em></p>
+      <article class="kaart">
+        <div class="pictogram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/></svg></div>
+        <h3>Escanear con la cámara</h3>
+        <p>Apunta y lee. Reconoce trece formatos, con el reconocimiento del propio
+        sistema operativo, así que no hay nada que cargar ni que esperar.</p>
+      </article>
 
-<h2>Qué hace la aplicación</h2>
-<ul>
-  <li><strong>Escanear</strong> — apunta la cámara a un código y léelo.</li>
-  <li><strong>Escaneo en lote</strong> — lee una serie de códigos seguidos; la
-  cámara no se detiene y el mismo código suma a su recuento. La lista sale como
-  archivo de Excel. <em>(Pro)</em></li>
-  <li><strong>Crear</strong> — elige un formato, escribe el contenido y la
-  aplicación dibuja el código.</li>
-  <li><strong>Abrir</strong> — si un código leído contiene algo que tu
-  dispositivo sabe manejar, aparece el botón Abrir: una dirección web va al
-  navegador, un número de teléfono a la aplicación de llamadas, y lo mismo con
-  una dirección de correo, un SMS o un lugar en el mapa. Si hay varias cosas,
-  eliges en una lista que indica el destino. La aplicación solo entrega esa
-  dirección y no juzga adónde lleva; consulta las
-  <a href="terms.html">condiciones de uso</a>.</li>
-  <li><strong>Historial</strong> — todo lo que escaneas y creas, guardado
-  cifrado, se puede borrar por entrada o todo de una vez. Toca una entrada y el
-  código se vuelve a dibujar. Le pones una descripción propia y etiquetas, y
-  también buscas por ellas; la lista se puede agrupar por formato, fecha o
-  etiqueta.</li>
-  <li><strong>Caja fuerte de entradas</strong> — las entradas aparte, detrás de
-  tu huella; mira más arriba. <em>(Pro)</em></li>
-  <li><strong>Guardar y compartir</strong> — guarda un código como PNG o
-  envíalo a otra aplicación. También al revés: comparte una imagen con
-  Barcodehammer y la aplicación busca un código dentro. <em>(SVG, PDF, alta
-  resolución y leer un PDF compartido: Pro)</em></li>
-  <li><strong>Copia de seguridad</strong> — historial y entradas en un solo
-  archivo, cifrado con una contraseña que eliges tú.</li>
-  <li><strong>Ayuda dentro de la aplicación</strong> — veinticuatro temas en
-  seis capítulos, en el orden en que se hacen las cosas. Cada tema empieza por
-  la respuesta corta; el resto llega solo cuando lo pides. Puedes buscar en la
-  ayuda e ir directamente a un resultado, y cada pantalla tiene un signo de
-  interrogación que te lleva al tema que la explica.</li>
-</ul>
+      <article class="kaart">
+        <div class="pictogram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg></div>
+        <h3>Crear códigos en veinte formatos</h3>
+        <p>Elige un formato, escribe el contenido y el código aparece al momento,
+        sin botón de crear. Con comprobación de la longitud, los caracteres y el
+        dígito de control.</p>
+      </article>
 
-<h2>Qué tipos de código</h2>
-<p><strong>Leer y crear</strong> (13): QR, Data Matrix, Aztec, PDF417, EAN-13,
-EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF y Codabar.</p>
-<p><strong>Solo crear</strong> (7): EAN-2, EAN-5, ISBN, GS1-128, ITF-14,
-Telepen y RM4SCC.</p>
-<p>Qué tipos se pueden leer lo determina el reconocimiento de códigos del
-sistema operativo; la aplicación no puede ampliar esa lista. Si un formato no se
-puede volver a escanear, la aplicación lo indica antes de crearlo.</p>
+      <article class="kaart">
+        <div class="pictogram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Un historial en el que vuelves a encontrar las cosas</h3>
+        <p>Todo lo que escaneas o creas pasa cifrado a una lista con descripciones
+        propias y etiquetas. Se puede buscar dentro y agrupar por formato, fecha o
+        etiqueta.</p>
+      </article>
 
-<h2>Dígitos de control</h2>
-<p>En EAN-13, EAN-8, UPC-A, UPC-E, ISBN e ITF-14 la aplicación calcula ella
-misma el último dígito si lo omites, e indica cuál ha añadido. Si lo escribes,
-comprueba si es correcto. También verifica la longitud, los caracteres
-permitidos y la capacidad antes de dibujar nada, de modo que recibas una
-explicación en lugar de un código que ningún lector puede leer.</p>
-<p>Lo que permite exactamente cada formato está detrás de la <strong>i</strong>
-que hay junto a su nombre en la lista: qué caracteres valen y qué longitud debe
-tener el contenido. Si el formato tiene una longitud fija, la aplicación va
-contando debajo del campo —<em>9 de los 12 dígitos</em>— para que veas por dónde
-vas sin necesidad de un aviso de error.</p>
+      <article class="kaart">
+        <div class="pictogram accent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></div>
+        <h3>La caja fuerte de entradas <span class="merkje">Pro</span></h3>
+        <p>Concierto, tren, avión: las entradas aparte, tras un cierre que se abre
+        con tu huella, tu cara, tu PIN o tu patrón.</p>
+      </article>
 
-<h2>Gratis y Pro</h2>
-<p>Barcodehammer es una sola aplicación. Casi todo funciona gratis; una compra
-única dentro de la aplicación añade algunas cosas. <strong>Sin anuncios</strong>
-—en ninguna de las dos versiones— y sin suscripción.</p>
+      <article class="kaart">
+        <div class="pictogram accent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+        <h3>Escaneo en lote <span class="merkje">Pro</span></h3>
+        <p>La cámara no se detiene. Cada código pasa a una lista, el mismo código
+        suma a su recuento, y ese recuento sale como archivo de Excel.</p>
+      </article>
 
-<div class="vergelijk-omhulsel">
-<table class="vergelijk">
-  <caption class="verborgen">Qué trae la versión gratuita y qué añade Pro</caption>
-  <thead>
-    <tr><th scope="col">Qué puedes hacer</th><th scope="col">Gratis</th><th scope="col">Pro</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Escanear con la cámara</th>
-      <td><span class="ja" aria-label="sí">✓</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">Crear códigos, los veinte formatos</th>
-      <td><span class="ja" aria-label="sí">✓</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">Historial cifrado con descripción, etiquetas, búsqueda y agrupación</th>
-      <td><span class="ja" aria-label="sí">✓</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">Un logotipo en medio de un código QR</th>
-      <td>de la galería</td>
-      <td>también desde un archivo: PNG, SVG o PDF</td></tr>
-    <tr><th scope="row">Un logotipo que sigue siendo vectorial en un SVG o PDF</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">Compartir, y el botón Abrir</th>
-      <td><span class="ja" aria-label="sí">✓</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">Leer un código de una imagen compartida</th>
-      <td><span class="ja" aria-label="sí">✓</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">Copia de seguridad con contraseña propia</th>
-      <td><span class="ja" aria-label="sí">✓</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">Guardar un código como PNG</th>
-      <td>512 px</td>
-      <td>2048 px</td></tr>
-    <tr><th scope="row">Guardar un código como SVG o PDF</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">La caja fuerte de entradas detrás de tu huella</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">Todos los códigos de un PDF de varias páginas</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-    <tr><th scope="row">Escaneo en lote con recuento y archivo de Excel</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="sí">✓</span></td></tr>
-  </tbody>
-</table>
+      <article class="kaart">
+        <div class="pictogram accent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/></svg></div>
+        <h3>Un PDF lleno de entradas <span class="merkje">Pro</span></h3>
+        <p>Comparte un PDF con la aplicación y se repasa cada página. Recibes una
+        sola lista, con el número de página al lado.</p>
+      </article>
+
+    </div>
+
+    <div class="knoprij">
+      <a class="knop rand" href="features.html">Todas las funciones en una lista</a>
+    </div>
+  </div>
+</section>
+
+<section class="band zacht">
+  <div class="wrap">
+    <div class="uitgelicht">
+      <div>
+        <h2>Tus entradas detrás de tu huella</h2>
+        <p>Una entrada es un derecho de acceso, y lo quieres a mano justo cuando
+        llegas a la puerta. En la caja fuerte están en un solo sitio, aparte de
+        todo lo demás, tras un cierre que se abre con tu huella, tu cara, tu PIN o
+        tu patrón.</p>
+        <p><strong>Ese cierre llega hasta la clave.</strong> La clave de la caja
+        fuerte va envuelta por una clave del Android Keystore que solo se puede
+        usar justo después de identificarte. Sin huella, cara o PIN no hay nada
+        que leer, tampoco para quien consiga sacar el archivo del dispositivo.</p>
+        <p>La caja se vuelve a cerrar sola en cuanto sales de la aplicación. Y como
+        todo está en el dispositivo, funciona igual de bien en una puerta donde no
+        hay cobertura.</p>
+        <p><a href="security.html">Cómo funciona el cifrado →</a></p>
+      </div>
+      <div class="vlak-visueel">
+        <div>
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>
+          <p><strong>AES-256-GCM</strong></p>
+          <p>Una clave propia por archivo, un nonce propio por cifrado, y la clave
+          en el almacenamiento seguro del sistema operativo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>Veinte formatos de código</h2>
+      <p>Trece formatos se pueden crear y volver a escanear; siete solo se pueden
+      crear. Esa diferencia la fija el reconocimiento del sistema operativo, y la
+      aplicación lo dice antes de que crees un código así.</p>
+    </div>
+
+    <div class="raster twee">
+      <article class="kaart">
+        <h3>Crear y leer <span class="merkje">13</span></h3>
+        <p>QR, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128,
+        Code 39, Code 93, ITF y Codabar.</p>
+      </article>
+      <article class="kaart">
+        <h3>Solo crear <span class="merkje">7</span></h3>
+        <p>EAN-2, EAN-5, ISBN, GS1-128, ITF-14, Telepen y RM4SCC.</p>
+      </article>
+    </div>
+
+    <p class="lead" style="margin-top:1.5rem">En seis formatos la aplicación
+    calcula ella misma el dígito de control si lo omites, y lo comprueba si sí lo
+    escribes.</p>
+
+    <div class="knoprij">
+      <a class="knop rand" href="symbologies.html">Los veinte formatos, con longitud y caracteres</a>
+    </div>
+  </div>
+</section>
+
+<section class="band zacht">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>Gratis y Pro</h2>
+      <p>Una sola aplicación. Casi todo funciona gratis; una compra única añade
+      algunas cosas. El límite va por la calidad, nunca por el tipo de código.
+      Todos los códigos se pueden crear, leer y compartir en las dos versiones.</p>
+    </div>
+
+    <div class="tabel-omhulsel">
+      <table class="vergelijk">
+        <caption class="verborgen">Qué trae la versión gratuita y qué añade Pro</caption>
+        <thead>
+          <tr><th scope="col">Qué puedes hacer</th><th scope="col">Gratis</th><th scope="col">Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Escanear con la cámara</th>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+            <td><span class="ja" aria-label="sí">✓</span></td></tr>
+          <tr><th scope="row">Crear códigos, los veinte formatos</th>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+            <td><span class="ja" aria-label="sí">✓</span></td></tr>
+          <tr><th scope="row">Historial cifrado con etiquetas y búsqueda</th>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+            <td><span class="ja" aria-label="sí">✓</span></td></tr>
+          <tr><th scope="row">Copia de seguridad con contraseña propia</th>
+            <td><span class="ja" aria-label="sí">✓</span></td>
+            <td><span class="ja" aria-label="sí">✓</span></td></tr>
+          <tr><th scope="row">Guardar como PNG</th>
+            <td>512 px</td>
+            <td>2048 px</td></tr>
+          <tr><th scope="row">Guardar como SVG o PDF</th>
+            <td><span class="nee" aria-label="no">✗</span></td>
+            <td><span class="ja" aria-label="sí">✓</span></td></tr>
+          <tr><th scope="row">La caja fuerte de entradas detrás de tu huella</th>
+            <td><span class="nee" aria-label="no">✗</span></td>
+            <td><span class="ja" aria-label="sí">✓</span></td></tr>
+          <tr><th scope="row">Todos los códigos de un PDF compartido</th>
+            <td><span class="nee" aria-label="no">✗</span></td>
+            <td><span class="ja" aria-label="sí">✓</span></td></tr>
+          <tr><th scope="row">Escaneo en lote con recuento y archivo de Excel</th>
+            <td><span class="nee" aria-label="no">✗</span></td>
+            <td><span class="ja" aria-label="sí">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knoprij">
+      <a class="knop rand" href="pricing.html">La comparación completa y el precio</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>Lo que no pasa</h2>
+      <p>La parte más fácil de comprobar de una aplicación es lo que no hace. Por
+      eso está aquí, y no en letra pequeña.</p>
+    </div>
+
+    <div class="raster">
+      <article class="kaart">
+        <h3>Sin servidor</h3>
+        <p>No hay cuenta, no hay inicio de sesión y no hay ningún sitio donde acabe
+        nada. La aplicación no establece ninguna conexión por sí misma.</p>
+      </article>
+      <article class="kaart">
+        <h3>Sin anuncios, sin rastreadores</h3>
+        <p>En ninguna de las dos versiones. No lleva software de análisis y no se
+        cuenta nada.</p>
+      </article>
+      <article class="kaart">
+        <h3>Y claridad sobre el permiso de internet</h3>
+        <p>En el archivo de la aplicación figura el permiso de internet.
+        Barcodehammer no lo pide; viene de la biblioteca de escaneo de Google. No
+        lo callamos. <a href="privacy.html">Lee por qué</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band zacht">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>De qué no responde la aplicación</h2>
+    </div>
+    <div class="prose">
+      <p>Que un código aparezca bien en pantalla no dice nada sobre lo que
+      contiene. Si una dirección web es de fiar, si una entrada ya se ha usado, si
+      ese brik de leche es auténtico, eso queda de tu parte. La aplicación lee lo
+      que hay y lo entrega. No juzga.</p>
+      <p>Lo mismo dice la aplicación, en la tarjeta de ayuda <em>De qué no responde
+      la aplicación</em>, y en el capítulo 4 de las
+      <a href="terms.html">condiciones de uso</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="oproep">
+    <h2>Barcodehammer llega a Google Play</h2>
+    <p>La aplicación está lista y se está repasando en dispositivos reales. En
+    cuanto la ficha sea pública, aquí estará el botón.</p>
+    <div class="knoprij op-donker">
+      <!-- Mira el comentario del mismo botón al principio de esta página. -->
+      <span class="knop winkel" aria-disabled="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.9 12 3.6 21.7A1.6 1.6 0 0 1 3 20.4V3.6c0-.5.2-1 .6-1.3Zm11.6 10.8 2.6 2.5-9.6 5.5 7-8Zm0-2.2-7-8 9.6 5.5-2.6 2.5Zm3.9-1.2 2.4 1.4c.9.5.9 1.9 0 2.4l-2.4 1.4L16.4 12l2.7-2.3Z"/></svg>
+        <span><span class="klein">Próximamente en</span>Google Play</span>
+      </span>
+      <a class="knop rand" href="support.html">Hacer una pregunta</a>
+    </div>
+  </div>
 </div>
-
-<p>Al guardar y compartir, la diferencia está en la calidad, nunca en el tipo de
-código: todos los formatos funcionan en ambas versiones. Lo que queda tras la
-compra sigue visible en la aplicación con un candado al lado, para que sepas que
-existe.</p>
-
-<h2>Privacidad en una frase</h2>
-<p>La aplicación pide la cámara, únicamente para leer códigos —no se toman ni se
-guardan fotos—, y el permiso biométrico, únicamente para el cierre de la caja
-fuerte de entradas. Por sí misma no establece ninguna conexión; el permiso de
-internet que figura en el archivo procede de la biblioteca de escaneo de Google.
-Consulta la
-<a href="privacy.html">política de privacidad</a>.</p>
 
 </main>
 
-<footer>
-  <div class="binnen">
-    <p>Barcodehammer está desarrollada por Eric M. Kok - Eric de Magiër. ·
-    <a href="privacy.html">Política de privacidad</a> ·
-    <a href="support.html">Asistencia</a> ·
-    <a href="terms.html">Condiciones de uso</a></p>
-    <p>Estas páginas están publicadas en GitHub Pages: <a href="https://appsbeheerder.github.io/barcodehammer-app/">appsbeheerder.github.io/barcodehammer-app</a>: puedes leerlas sin instalar la aplicación.</p>
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Leer y crear códigos de barras y códigos QR. Todo ocurre en tu propio dispositivo.</p>
+      </div>
+      <div>
+        <h2>La aplicación</h2>
+        <ul>
+          <li><a href="features.html">Funciones</a></li>
+          <li><a href="security.html">Seguridad</a></li>
+          <li><a href="symbologies.html">Formatos de código</a></li>
+          <li><a href="pricing.html">Gratis y Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ayuda</h2>
+        <ul>
+          <li><a href="manual.html">Manual</a></li>
+          <li><a href="support.html">Preguntas frecuentes</a></li>
+          <li><a href="changelog.html">Novedades</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Más</h2>
+        <ul>
+          <li><a href="privacy.html">Política de privacidad</a></li>
+          <li><a href="terms.html">Condiciones de uso</a></li>
+          <li><a href="press.html">Kit de prensa</a></li>
+          <li><a href="../index.html" hreflang="nl">Nederlands</a> · <a href="../en/index.html" hreflang="en">English</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer está desarrollada por Eric M. Kok, Eric de Magiër.</p>
+      <p>Estas páginas están publicadas en <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> y se pueden leer sin instalar la aplicación.</p>
+    </div>
   </div>
 </footer>
 

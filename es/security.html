@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguridad: cómo cifra Barcodehammer tus datos</title>
+<meta name="description" content="El historial está cifrado con AES-256-GCM y la clave vive en el almacenamiento seguro del dispositivo. La caja fuerte de entradas solo se abre tras una huella, la cara, el PIN o el patrón.">
+<meta name="theme-color" content="#00695c">
+<link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/es/security.html">
+<link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/security.html">
+<link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/security.html">
+<link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/security.html">
+<link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/security.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Seguridad: cómo cifra Barcodehammer tus datos">
+<meta property="og:description" content="AES-256-GCM, una clave en el almacenamiento seguro del dispositivo y una caja fuerte que solo se abre tras identificarte.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/es/security.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Barcodehammer", "item": "https://appsbeheerder.github.io/barcodehammer-app/es/" },
+        { "@type": "ListItem", "position": 2, "name": "Seguridad", "item": "https://appsbeheerder.github.io/barcodehammer-app/es/security.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo está cifrado el historial de Barcodehammer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El historial es un archivo cifrado con AES-256-GCM dentro de la carpeta privada de la aplicación. Cada cifrado recibe un nonce propio. La clave está en el almacenamiento seguro del sistema operativo y en ningún otro sitio: ni en los ajustes corrientes, ni en una línea de registro, ni en un archivo de exportación."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa cuando borro todo en Barcodehammer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Al borrar el historial también se sustituye la clave. Un archivo borrado a veces se puede recuperar de la memoria flash; sin la clave antigua, lo que quede allí es ilegible. Después ya no hay forma de recuperarlo, tampoco para quien desarrolla la aplicación."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona el cierre de la caja fuerte de entradas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las entradas están en un segundo archivo cifrado. Su clave va envuelta por una clave del Android Keystore que solo se puede usar justo después de identificarte con la huella, la cara, el PIN o el patrón. Sin esa identificación no hay nada que leer, tampoco para quien saque el archivo del dispositivo. Esto necesita Android 10 o posterior y un bloqueo de pantalla."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué han desaparecido mis entradas tras añadir una huella?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si se añade una huella o un escaneo facial al dispositivo, Android tira la clave de la caja fuerte. Es a propósito: de lo contrario, quien conozca el PIN podría añadir su propio dedo y llegar así a las entradas. Solo una copia de seguridad devuelve entonces las entradas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Barcodehammer envía datos a un servidor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. No hay servidor ni cuenta. La aplicación no establece ninguna conexión por sí misma. En el archivo de la aplicación sí figura el permiso de internet, puesto por la biblioteca de escaneo de Google (ML Kit); el contenido escaneado no pasa por ahí."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="overslaan" href="#inhoud">Ir al contenido</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Navegación principal">
+      <a href="features.html">Funciones</a>
+      <a href="security.html" aria-current="page">Seguridad</a>
+      <a href="symbologies.html">Formatos de código</a>
+      <a href="pricing.html">Precio</a>
+      <a href="manual.html">Manual</a>
+      <a href="support.html">Ayuda</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Elegir idioma">Español</summary>
+      <ul>
+        <li><a href="../security.html">Nederlands</a></li>
+        <li><a href="../en/security.html" hreflang="en">English</a></li>
+        <li><a href="security.html" aria-current="true">Español</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<div class="paginakop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="./">Barcodehammer</a></li>
+        <li aria-current="page">Seguridad</li>
+      </ol>
+    </nav>
+    <h1>Cómo están protegidos tus datos</h1>
+    <p class="onderkop">Un código escaneado puede ser la contraseña de una red
+    wifi, una entrada de trescientos euros o la dirección de tu casa. Por eso aquí
+    pone exactamente qué pasa con esos datos.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap prose">
+
+    <div class="kader">
+      <span class="kop">En resumen</span>
+      <p>El historial está cifrado con AES-256-GCM en la carpeta privada de la
+      aplicación. La clave vive en el almacenamiento seguro del sistema operativo.
+      Las entradas están en un segundo archivo cuya clave solo se libera tras tu
+      huella, tu cara, tu PIN o tu patrón. No hay servidor, no hay cuenta y no hay
+      ningún sitio fuera de tu dispositivo donde acabe nada.</p>
+    </div>
+
+    <h2>¿Dónde está lo que escaneas?</h2>
+    <p>En un archivo dentro de la carpeta privada de la aplicación, en tu propio
+    dispositivo. Otras aplicaciones no llegan ahí. No va nada a un servidor, porque
+    servidor no hay.</p>
+    <p>Ese archivo está cifrado. Si alguien lo consiguiera de todos modos, con un
+    cable o a través de una copia de seguridad del teléfono, dentro solo encontraría
+    ruido ilegible.</p>
+
+    <h2>¿Cómo está hecho ese cifrado?</h2>
+    <p>Con AES-256-GCM. Es el estándar que protege también tus movimientos
+    bancarios, y no solo cierra el archivo: además nota si alguien lo ha
+    manipulado.</p>
+    <p>Ahí hay dos cosas que importan, y las dos están resueltas así:</p>
+    <ul>
+      <li><strong>La clave está aparte.</strong> No en el propio archivo, no en los
+      ajustes corrientes de la aplicación, no en una línea de registro y no en un
+      archivo de exportación. Vive en el almacenamiento seguro del sistema
+      operativo, el sitio pensado para eso.</li>
+      <li><strong>Cada cifrado recibe un nonce propio.</strong> Un nonce es un
+      número que solo se puede usar una vez. Reutilizarlo rompe AES-GCM por
+      completo, así que hay una prueba aparte que se pone en rojo en cuanto alguien
+      cambia esa línea por descuido.</li>
+    </ul>
+
+    <h2>¿Qué pasa cuando lo borro todo?</h2>
+    <p>Entonces también se sustituye la clave. Eso no es un extra, sino el meollo
+    del asunto: un archivo borrado a veces se puede recuperar de la memoria flash.
+    Sin la clave antigua, lo que quede allí es ilegible.</p>
+    <p>Recuperarlo después ya no es posible, y quien desarrolla la aplicación tampoco
+    puede hacer nada. La aplicación avisa de ello por adelantado.</p>
+
+    <h2>¿Cómo es el cierre de la caja fuerte de entradas?</h2>
+    <p>Las entradas están en un segundo archivo cifrado. Su clave va envuelta por
+    una clave del Android Keystore, y esa solo se puede usar justo después de
+    identificarte con tu huella, tu cara, tu PIN o tu patrón.</p>
+    <p><strong>El cerrojo llega hasta la clave, no hasta la pantalla.</strong> Esa es
+    la diferencia con una aplicación que solo pone una ventana delante de tus datos:
+    allí los datos están legibles en el disco y el cierre no pasa de ser una cortina.
+    Aquí, sin identificarte no hay nada que leer, tampoco para quien consiga sacar el
+    archivo del dispositivo.</p>
+    <p>La clave no se queda después colgada en la memoria. Por eso la caja fuerte
+    pide tu huella cada vez, y se cierra sola en cuanto la aplicación pasa al segundo
+    plano.</p>
+
+    <div class="kader let-op">
+      <span class="kop">Dos condiciones</span>
+      <p>La caja fuerte necesita Android 10 o posterior y un bloqueo de pantalla en
+      el dispositivo. Si falta una de las dos cosas, la aplicación no crea ninguna
+      caja fuerte y lo dice. Llamar caja fuerte a algo con la puerta abierta no
+      sirve de nada.</p>
+    </div>
+
+    <h2>¿Por qué han desaparecido mis entradas tras una huella nueva?</h2>
+    <p>Porque Android tira la clave de la caja fuerte en cuanto se añade una huella
+    o un escaneo facial. Está hecho así a propósito: de lo contrario, quien conozca
+    tu PIN podría añadir su propio dedo y llegar así a tus entradas.</p>
+    <p>Lo que hubiera dentro queda ilegible. Solo una copia de seguridad lo devuelve.
+    La aplicación avisa de esto antes de que empieces a usar la caja fuerte, y lo
+    comunica después con la referencia a la copia de seguridad.</p>
+
+    <h2>¿Cuánta seguridad tiene la copia de seguridad?</h2>
+    <p>La copia de seguridad es un solo archivo con el historial y las entradas
+    dentro, cifrado con una contraseña que eliges tú. Esa contraseña se convierte en
+    clave con PBKDF2, de modo que adivinarla resulta lento y caro.</p>
+    <p>Fuera de la aplicación, ese archivo lo protege tu contraseña y ya no tu
+    huella. Elige por tanto una que signifique algo. Si la pierdes, el archivo no se
+    puede volver a abrir, por nadie. Y eso es justo lo que hace que la copia de
+    seguridad valga algo.</p>
+
+    <h2>¿Qué permisos pide la aplicación?</h2>
+    <div class="tabel-omhulsel">
+      <table>
+        <caption class="verborgen">Los permisos que usa Barcodehammer y para qué</caption>
+        <thead>
+          <tr><th scope="col">Permiso</th><th scope="col">Para qué</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Cámara</th>
+            <td>Leer códigos. No se toman ni se guardan fotos.</td>
+          </tr>
+          <tr>
+            <th scope="row">Huella</th>
+            <td>El cierre de la caja fuerte de entradas. Sin este permiso, Android
+            ya rechaza la pregunta de si hay una huella disponible.</td>
+          </tr>
+          <tr>
+            <th scope="row">Compra dentro de la aplicación</th>
+            <td>La compra única de Pro, a través de la aplicación de Play Store de
+            tu dispositivo. Por Barcodehammer no pasa ningún dato de pago.</td>
+          </tr>
+          <tr>
+            <th scope="row">Internet</th>
+            <td>La aplicación no lo usa por sí misma. El permiso sí figura en el
+            archivo; mira más abajo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>¿Y por qué figura entonces un permiso de internet en la aplicación?</h2>
+    <p>Porque la biblioteca de escaneo de Google, ML Kit, pone ese permiso en su
+    propia parte del archivo. Barcodehammer no lo pide y no lo usa. Esa biblioteca
+    puede enviar con él datos de uso sobre sí misma a Google; lo que escaneas o creas
+    no va ahí dentro.</p>
+    <p>Callarlo habría sido fácil. Está aquí precisamente porque quien lee los
+    permisos después de haber leído "completamente sin conexión" se siente engañado.
+    La historia completa está en la
+    <a href="privacy.html">política de privacidad</a>.</p>
+
+    <h2>Lo que la aplicación no puede garantizar</h2>
+    <p>Que un código aparezca bien en pantalla no dice nada sobre lo que contiene. El
+    cifrado protege lo que guardas; no dice nada sobre si una dirección web escaneada
+    es de fiar ni sobre si una entrada sigue sirviendo. La aplicación lee lo que hay
+    y no juzga. Consulta el capítulo 4 de las
+    <a href="terms.html">condiciones de uso</a>.</p>
+
+    <div class="verderop">
+      <h2>Seguir leyendo</h2>
+      <div class="raster">
+        <article class="kaart link">
+          <h3><a href="privacy.html">Política de privacidad</a></h3>
+          <p>Qué datos se recogen, y por qué no hay ninguno.</p>
+          <span class="verder">Seguir leyendo</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="features.html">Funciones</a></h3>
+          <p>Todo lo que hace la aplicación, del escaneo a la copia de seguridad.</p>
+          <span class="verder">Seguir leyendo</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="support.html">Preguntas frecuentes</a></h3>
+          <p>Respuestas a lo que sale mal en la práctica.</p>
+          <span class="verder">Seguir leyendo</span>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Leer y crear códigos de barras y códigos QR. Todo ocurre en tu propio dispositivo.</p>
+      </div>
+      <div>
+        <h2>La aplicación</h2>
+        <ul>
+          <li><a href="features.html">Funciones</a></li>
+          <li><a href="security.html">Seguridad</a></li>
+          <li><a href="symbologies.html">Formatos de código</a></li>
+          <li><a href="pricing.html">Gratis y Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ayuda</h2>
+        <ul>
+          <li><a href="manual.html">Manual</a></li>
+          <li><a href="support.html">Preguntas frecuentes</a></li>
+          <li><a href="changelog.html">Novedades</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Más</h2>
+        <ul>
+          <li><a href="privacy.html">Política de privacidad</a></li>
+          <li><a href="terms.html">Condiciones de uso</a></li>
+          <li><a href="press.html">Kit de prensa</a></li>
+          <li><a href="../index.html" hreflang="nl">Nederlands</a> · <a href="../en/index.html" hreflang="en">English</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer está desarrollada por Eric M. Kok, Eric de Magiër.</p>
+      <p>Estas páginas están publicadas en <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> y se pueden leer sin instalar la aplicación.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -3,121 +3,535 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support — Barcodehammer</title>
-<meta name="description" content="Help with Barcodehammer: frequently asked questions and contact.">
+<title>Help and frequently asked questions about Barcodehammer</title>
+<meta name="description" content="Answers to frequently asked questions about Barcodehammer: scanning, check digits, the ticket vault, the backup, buying Pro and contacting the maker.">
+<meta name="theme-color" content="#00695c">
 <link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/en/support.html">
 <link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/support.html">
 <link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/support.html">
 <link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/support.html">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/support.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Help and frequently asked questions about Barcodehammer">
+<meta property="og:description" content="Answers to the questions that come up in practice, and an address to write to.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/en/support.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Barcodehammer", "item": "https://appsbeheerder.github.io/barcodehammer-app/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Support", "item": "https://appsbeheerder.github.io/barcodehammer-app/en/support.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "The app does not scan my code, what now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First check whether it is a format that can be read. Then make sure there is enough light, hold the device steady, and fill the viewfinder with the code without getting too close. A code on a shiny screen reads more easily if you turn the brightness of that screen up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I created a code but the app will not read it back",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EAN-2, EAN-5, Telepen and RM4SCC can be created but not scanned back. ISBN, ITF-14 and GS1-128 are read back, but the app then calls them EAN-13, ITF and Code 128, because technically that is what they are. The app warns you about this when you pick the format."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the app add a digit to my EAN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is the check digit. An EAN-13 consists of twelve digits plus a thirteenth calculated from the other twelve. If you type it yourself, the app verifies it instead of adding one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my history stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Encrypted on your own device, in the app's private folder. Nothing goes to a server. You can delete entries individually or all at once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get my history back after Delete history?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. That action also replaces the key, precisely so that nothing can be recovered. That is why it warns you first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The ticket vault asks for my fingerprint every single time",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is by design. The vault's key is released only after authentication and is not kept in memory afterwards. If the app held on to it, the lock would be no more than a screen in front of the door."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The app says the ticket vault is unavailable",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two things have to be in place: a screen lock on the device and Android 10 or later. If either is missing, the app creates no vault."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My tickets will not open after a new fingerprint was added",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When a fingerprint or face scan is added to the device, Android discards the vault's key. That is deliberate: otherwise someone who knows your PIN could add a finger of their own and reach your tickets. Only a backup brings it back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I lost the password to my backup",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then that file can no longer be opened, not even by the app's author. The password is not stored anywhere; there is nothing to recover or reset."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is in Barcodehammer Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ticket vault, bulk scanning with a list to Excel, saving as SVG or PDF, a PNG at 2048 pixels, a logo from a file and reading codes from a shared PDF. Everything else is free. It is a single one-off purchase of 4.95 euro, without advertising and without a subscription. Google Play shows the amount in your own currency."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
-<header class="top">
-  <div class="binnen">
-    <div class="merk">
-      <div>
-        <h1>Support</h1>
-        <p>Barcodehammer: read and create barcodes on your own device</p>
-      </div>
-    </div>
+<a class="overslaan" href="#inhoud">Skip to the content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Main navigation">
+      <a href="features.html">Features</a>
+      <a href="security.html">Security</a>
+      <a href="symbologies.html">Code formats</a>
+      <a href="pricing.html">Price</a>
+      <a href="manual.html">Manual</a>
+      <a href="support.html" aria-current="page">Support</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Choose a language">English</summary>
+      <ul>
+        <li><a href="../support.html">Nederlands</a></li>
+        <li><a href="support.html" aria-current="true">English</a></li>
+        <li><a href="../es/support.html" hreflang="es">Español</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
-<nav class="hoofd" aria-label="Support">
-  <a href="./">About</a>
-  <a href="privacy.html">Privacy policy</a>
-  <a href="support.html" aria-current="page">Support</a>
-  <a href="terms.html">Terms of use</a>
-  <span class="talen">Language: <a href="../support.html">Nederlands</a> · <strong>English</strong> · <a href="../es/support.html">Español</a></span>
-</nav>
+<main id="inhoud">
 
-<main>
+<div class="paginakop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="./">Barcodehammer</a></li>
+        <li aria-current="page">Support</li>
+      </ol>
+    </nav>
+    <h1>Need help?</h1>
+    <p class="onderkop">Below are the questions that get asked most often. If
+    yours is not among them, I am glad to read a message.</p>
+  </div>
+</div>
 
-<h2>Need help?</h2>
-<p>Send a message to <a href="mailto:appsbeheerder@lichtgolf.nl">appsbeheerder@lichtgolf.nl</a>. Please mention which
-device you use, which version of the app (shown at the bottom of the settings)
-and what exactly went wrong.</p>
+<section class="band">
+  <div class="wrap prose">
 
-<h2>Frequently asked questions</h2>
+    <div class="kader">
+      <span class="kop">Sending a message</span>
+      <p>Write to <a href="mailto:appsbeheerder@lichtgolf.nl">appsbeheerder@lichtgolf.nl</a>.
+      Please mention which device you use, which version of the app (it is at the
+      bottom of the settings) and what exactly went wrong. With those three
+      things a problem is usually found in one go.</p>
+    </div>
 
-<h3>The app does not scan my code</h3>
-<p>Check whether it is a format that can be read — see the list on the
-<a href="./">home page</a>. Make sure there is enough light, hold the device
-steady, and fill the viewfinder with the code without getting too close.</p>
+    <!-- Het zoekveld is een toevoeging voor wie javascript aan heeft staan.
+         Zonder script staat het veld er niet en werkt de pagina gewoon: alle
+         vragen staan er dan uitgeklapt onder elkaar. -->
+    <div id="zoekvak" hidden>
+      <label for="vraagzoek"><strong>Search the questions</strong></label>
+      <input type="search" id="vraagzoek" placeholder="For example: vault, EAN, backup"
+             autocomplete="off"
+             style="width:100%;padding:0.7rem 0.9rem;margin:0.5rem 0 0;font:inherit;
+                    border:1px solid var(--rand);border-radius:9px;background:var(--vlak);color:inherit">
+      <p id="zoekuitslag" class="datum" role="status" aria-live="polite"></p>
+    </div>
 
-<h3>I created a code but the app will not read it back</h3>
-<p>Seven formats can be created but not read: EAN-2, EAN-5, GS1-128, Telepen and
-RM4SCC, plus ISBN and ITF-14 — those last two <em>are</em> read, but the app
-calls them EAN-13 and ITF, because technically that is what they are. The app
-warns you about this when you pick the format.</p>
+    <h2 id="scannen">Scanning and making</h2>
 
-<h3>Why does the app add a digit to my EAN?</h3>
-<p>That is the check digit. An EAN-13 consists of twelve digits plus a
-thirteenth calculated from the other twelve. If you type it yourself, the app
-verifies it instead of adding one.</p>
+    <details class="vouw">
+      <summary>The app does not scan my code</summary>
+      <div class="inhoud">
+        <p>First check whether it is a format that can be read; the list is on
+        the <a href="symbologies.html">Code formats</a> page.</p>
+        <p>Then make sure there is enough light, hold the device steady and fill
+        the viewfinder with the code without getting too close. If you are
+        reading a code off a phone screen, turn the brightness of <em>that</em>
+        screen up.</p>
+      </div>
+    </details>
 
-<h3>Where is my history stored?</h3>
-<p>Encrypted on your own device, in the app's private folder. Nothing goes to a
-server. You can delete entries individually or all at once.</p>
+    <details class="vouw">
+      <summary>I created a code but the app will not read it back</summary>
+      <div class="inhoud">
+        <p>EAN-2, EAN-5, Telepen and RM4SCC can be created but not scanned back.
+        That is down to the barcode recognition of the operating system, not to
+        the app.</p>
+        <p>ISBN, ITF-14 and GS1-128 <em>are</em> read back, but the app then
+        calls them EAN-13, ITF and Code 128, because technically that is what
+        they are. The app warns you about this when you pick the format.</p>
+      </div>
+    </details>
 
-<h3>Can I get my history back after "delete all"?</h3>
-<p>No. That action also replaces the key, precisely so that nothing can be
-recovered. That is why it asks for confirmation first.</p>
+    <details class="vouw">
+      <summary>Why does the app add a digit to my EAN?</summary>
+      <div class="inhoud">
+        <p>That is the check digit. An EAN-13 consists of twelve digits plus a
+        thirteenth calculated from the other twelve. If you type it yourself, the
+        app verifies it instead of adding one.</p>
+        <p>The same happens with EAN-8, UPC-A, UPC-E, ISBN and ITF-14. More about
+        that on the <a href="symbologies.html">Code formats</a> page.</p>
+      </div>
+    </details>
 
-<h3>The ticket vault asks for my fingerprint every single time</h3>
-<p>That is by design. The vault's key is released only after authentication and
-is not kept in memory afterwards. If the app held on to it, the lock would be no
-more than a screen in front of the door.</p>
+    <details class="vouw">
+      <summary>No code appears even though I am typing</summary>
+      <div class="inhoud">
+        <p>Then the entry is still too short for the chosen format. The app stays
+        quiet about that on purpose, because carrying on typing sorts it out.
+        Under the input field a counter does run along, for instance <em>9 of the
+        12 digits</em>, so you can see how far you are.</p>
+      </div>
+    </details>
 
-<h3>The app says the ticket vault is unavailable</h3>
-<p>Two things have to be in place: a screen lock on the device (PIN, pattern,
-password or fingerprint) and Android 10 or later. If either is missing, the app
-creates no vault — calling something a vault while the door stands open serves
-no purpose.</p>
+    <details class="vouw">
+      <summary>Where is the button to make the code?</summary>
+      <div class="inhoud">
+        <p>There is none. What you type appears as a code straight away. Keeping
+        it is a separate step, with the <em>Add to history</em> button below the
+        code. Without that step every keystroke would leave a row in the
+        history.</p>
+      </div>
+    </details>
 
-<h3>My tickets will not open after a new fingerprint was added</h3>
-<p>When a fingerprint or face scan is added to the device, Android discards the
-vault's key. That is deliberate: otherwise someone who knows your PIN could add
-a finger of their own and reach your tickets. What was in the vault becomes
-unreadable; only a backup brings it back. The app warns you about this before
-you start using the vault.</p>
+    <h2 id="bewaren">History and vault</h2>
 
-<h3>What is in Pro?</h3>
-<p>The ticket vault, bulk scanning with a list to Excel, keeping a code as SVG
-or PDF, a PNG at high resolution, and
-reading a code from a shared PDF. Everything else is free. It is a single
-one-off purchase inside the app; there is no advertising and no subscription.
-The full list is on the <a href="./">home page</a>.</p>
+    <details class="vouw">
+      <summary>Where is my history stored?</summary>
+      <div class="inhoud">
+        <p>Encrypted on your own device, in the app's private folder. Nothing
+        goes to a server. You can delete entries individually or all at once. How
+        the encryption works is on the <a href="security.html">Security</a>
+        page.</p>
+      </div>
+    </details>
 
-<h3>Where do I find help inside the app?</h3>
-<p>Every screen has a question mark at the top right; it takes you to the topic
-about that screen. The help itself is in six chapters, in the order in which you
-do things, and it can be searched: type a word and you get the topics it appears
-in, with the sentence beside it. Tap a hit and you land on the topic, opened
-up.</p>
+    <details class="vouw">
+      <summary>Can I get my history back after 'delete history'?</summary>
+      <div class="inhoud">
+        <p>No. That action also replaces the key, precisely so that nothing can
+        be recovered. That is why it warns you first.</p>
+      </div>
+    </details>
 
-<h3>Can I let the app use the whole screen?</h3>
-<p>Yes. In Settings there is a <em>Full screen</em> switch. It makes Android's
-bars at the top and bottom disappear. Swipe from the edge and they come back for
-a moment; after that they go away by themselves again.</p>
+    <details class="vouw">
+      <summary>The ticket vault asks for my fingerprint every single time</summary>
+      <div class="inhoud">
+        <p>That is by design. The vault's key is released only after the
+        authentication and is not kept in memory afterwards. If the app held on
+        to it, the lock would be no more than a screen in front of the door.</p>
+      </div>
+    </details>
 
-<h3>I lost the password to my backup</h3>
-<p>Then that file can no longer be opened, not even by the app's author. The
-password is not stored anywhere; there is nothing to recover or reset. That is
-exactly what makes the backup worth something.</p>
+    <details class="vouw">
+      <summary>The app says the ticket vault is unavailable</summary>
+      <div class="inhoud">
+        <p>Two things have to be in place: a screen lock on the device (PIN,
+        pattern, password or fingerprint) and Android 10 or later. If either is
+        missing, the app creates no vault. Calling something a vault while the
+        door stands open serves no purpose.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>My tickets will not open after a new fingerprint was added</summary>
+      <div class="inhoud">
+        <p>When a fingerprint or face scan is added to the device, Android
+        discards the vault's key. That is deliberate: otherwise someone who knows
+        your PIN could add a finger of their own and reach your tickets.</p>
+        <p>What was in there becomes unreadable; only a backup brings it back.
+        The app warns you about this before you start using the vault.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Why does searching the history not find my tickets?</summary>
+      <div class="inhoud">
+        <p>Because the vault sits behind your fingerprint, and the app only asks
+        for it when you ask for the vault yourself. If the search field searched
+        the vault as well, every search would ask for your finger. The vault has
+        a magnifying glass of its own, and that only appears once you have opened
+        it.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>I lost the password to my backup</summary>
+      <div class="inhoud">
+        <p>Then that file can no longer be opened, not even by the app's author.
+        The password is not stored anywhere; there is nothing to recover or
+        reset. That is exactly what makes the backup worth something.</p>
+      </div>
+    </details>
+
+    <h2 id="pro">Buying and Pro</h2>
+
+    <details class="vouw">
+      <summary>What is in Pro?</summary>
+      <div class="inhoud">
+        <p>The ticket vault, bulk scanning with a list to Excel, saving as SVG or
+        PDF, a PNG at 2048 pixels, a logo from a file and reading codes from a
+        shared PDF. Everything else is free.</p>
+        <p>It is a single one-off purchase of €4.95 in the app; Google Play shows
+        the amount in your own currency. There is no advertising and no
+        subscription. The full list is on the <a href="pricing.html">Price</a>
+        page.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>I bought Pro but the features are still locked</summary>
+      <div class="inhoud">
+        <p>Tap <em>Restore purchases</em>, below the buy button on the Pro
+        screen. The app then asks the store again what is registered to your
+        account. If that does not work, do send a message; there is no need to
+        put the address of your Google account in it.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>I have a new phone, do I have to pay again?</summary>
+      <div class="inhoud">
+        <p>No. The purchase is tied to your Google account. Install the app with
+        the same account and tap <em>Restore purchases</em>.</p>
+      </div>
+    </details>
+
+    <h2 id="instellen">Settings</h2>
+
+    <details class="vouw">
+      <summary>Can I let the app use the whole screen?</summary>
+      <div class="inhoud">
+        <p>Yes. In Settings there is a <em>Full screen</em> switch. It makes
+        Android's bars at the top and bottom disappear. Swipe from the edge and
+        they come back for a moment; after that they go away by themselves
+        again.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Can the text be larger?</summary>
+      <div class="inhoud">
+        <p>Yes, for the help in the app. At the top of the help screen are three
+        buttons: <em>Smaller text</em>, <em>Larger text</em> and <em>Text size
+        back to normal</em>. That size works separately from the setting of the
+        device, so you can read the help larger without adjusting all your other
+        apps.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Where do I find help inside the app?</summary>
+      <div class="inhoud">
+        <p>Every screen has a question mark at the top right; it takes you to the
+        topic about <em>that</em> screen. The help is in six chapters, in the
+        order in which you do things, and it can be searched.</p>
+        <p>The same explanation is on this site, on the
+        <a href="manual.html">Manual</a> page.</p>
+      </div>
+    </details>
+
+    <h2 id="privacy">Privacy</h2>
+
+    <details class="vouw">
+      <summary>Does the app send anything to the internet?</summary>
+      <div class="inhoud">
+        <p>No. There is no server and no account, and the app itself makes no
+        connection. The internet permission is in the app file, put there by
+        Google's scanning library. The whole story is in the
+        <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+    </details>
+
+    <details class="vouw">
+      <summary>Are photos kept when I scan?</summary>
+      <div class="inhoud">
+        <p>No. The camera is only used to recognise codes. No image is stored and
+        no image leaves the device.</p>
+      </div>
+    </details>
+
+    <div class="verderop">
+      <h2>Read on</h2>
+      <div class="raster">
+        <article class="kaart link">
+          <h3><a href="manual.html">Manual</a></h3>
+          <p>Step by step through the app, in the same order as the help in the
+          app itself.</p>
+          <span class="verder">Read more</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="security.html">Security</a></h3>
+          <p>How the history and the vault are encrypted.</p>
+          <span class="verder">Read more</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="changelog.html">What is new</a></h3>
+          <p>What changed in the latest versions.</p>
+          <span class="verder">Read more</span>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 </main>
 
-<footer>
-  <div class="binnen">
-    <p>Barcodehammer is made by Eric M. Kok - Eric de Magiër. ·
-    <a href="./">About</a> ·
-    <a href="privacy.html">Privacy policy</a> ·
-    <a href="terms.html">Terms of use</a></p>
-    <p>These pages are published openly on GitHub Pages: <a href="https://appsbeheerder.github.io/barcodehammer-app/">appsbeheerder.github.io/barcodehammer-app</a> — readable without installing the app.</p>
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Read and create barcodes and QR codes. Everything on your own device.</p>
+      </div>
+      <div>
+        <h2>The app</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="symbologies.html">Code formats</a></li>
+          <li><a href="pricing.html">Free and Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="manual.html">Manual</a></li>
+          <li><a href="support.html">Frequently asked questions</a></li>
+          <li><a href="changelog.html">What is new</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="press.html">Press kit</a></li>
+          <li><a href="../index.html" hreflang="nl">Nederlands</a> · <a href="../es/index.html" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer is made by Eric M. Kok, Eric de Magiër.</p>
+      <p>These pages are published openly on <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> and can be read without installing the app.</p>
+    </div>
   </div>
 </footer>
+
+<script>
+// Zoeken in de vragen. Draait alleen als javascript aan staat; daarom staat het
+// zoekvak in de html op `hidden` en wordt het hier pas zichtbaar gemaakt. Zonder
+// script mist er dus niets: alle vragen staan er gewoon.
+(function () {
+  var vak = document.getElementById('zoekvak');
+  var veld = document.getElementById('vraagzoek');
+  var uitslag = document.getElementById('zoekuitslag');
+  var vragen = Array.prototype.slice.call(document.querySelectorAll('.vouw'));
+  if (!vak || !veld || vragen.length === 0) return;
+
+  vak.hidden = false;
+
+  // De koppen boven de groepen moeten mee verdwijnen zodra er in die groep niets
+  // overblijft, anders staat er een kop zonder vragen eronder.
+  var koppen = Array.prototype.slice.call(document.querySelectorAll('main h2[id]'));
+
+  function zoek() {
+    var term = veld.value.trim().toLowerCase();
+    var gevonden = 0;
+
+    vragen.forEach(function (vraag) {
+      var tekst = vraag.textContent.toLowerCase();
+      var past = term === '' || tekst.indexOf(term) !== -1;
+      vraag.hidden = !past;
+      if (past) gevonden++;
+      // Bij een zoekterm gaan de treffers open, zodat het antwoord meteen te
+      // lezen is. Bij een leeg veld gaan ze weer dicht.
+      vraag.open = term !== '' && past;
+    });
+
+    koppen.forEach(function (kop) {
+      var iets = false;
+      var volgende = kop.nextElementSibling;
+      while (volgende && volgende.tagName !== 'H2') {
+        if (volgende.classList.contains('vouw') && !volgende.hidden) iets = true;
+        volgende = volgende.nextElementSibling;
+      }
+      kop.hidden = !iets;
+    });
+
+    if (term === '') {
+      uitslag.textContent = '';
+    } else if (gevonden === 0) {
+      uitslag.textContent = 'No question found. Feel free to send a message.';
+    } else if (gevonden === 1) {
+      uitslag.textContent = '1 question found.';
+    } else {
+      uitslag.textContent = gevonden + ' questions found.';
+    }
+  }
+
+  veld.addEventListener('input', zoek);
+})();
+</script>
 
 </body>
 </html>

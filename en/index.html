@@ -3,221 +3,474 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About the app — Barcodehammer</title>
-<meta name="description" content="Barcodehammer reads and creates barcodes and QR codes. Everything happens on your own device.">
+<title>Barcodehammer: read and create barcodes and QR codes</title>
+<meta name="description" content="Barcodehammer reads and creates twenty kinds of barcodes and QR codes. Everything happens on your own device: no account, no advertising, an encrypted history and a ticket vault behind your fingerprint.">
+<meta name="theme-color" content="#00695c">
 <link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/en/index.html">
 <link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/index.html">
 <link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/index.html">
 <link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/index.html">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Barcodehammer: read and create barcodes and QR codes">
+<meta property="og:description" content="Read and create twenty kinds of code. Everything on your own device: no account, no advertising, an encrypted history.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/en/index.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Barcodehammer logo with the words: read and create barcodes and QR codes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://appsbeheerder.github.io/barcodehammer-app/en/#website",
+      "url": "https://appsbeheerder.github.io/barcodehammer-app/en/",
+      "name": "Barcodehammer",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://appsbeheerder.github.io/barcodehammer-app/en/#maker" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://appsbeheerder.github.io/barcodehammer-app/en/#maker",
+      "name": "Eric M. Kok",
+      "alternateName": "Eric de Magiër",
+      "email": "appsbeheerder@lichtgolf.nl"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://appsbeheerder.github.io/barcodehammer-app/en/#app",
+      "name": "Barcodehammer",
+      "alternateName": "Barcodehammer: QR & barcode",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Barcode scanner",
+      "operatingSystem": "Android 10 or newer",
+      "softwareVersion": "1.26.3",
+      "inLanguage": ["nl", "en", "es"],
+      "url": "https://appsbeheerder.github.io/barcodehammer-app/en/",
+      "image": "https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png",
+      "description": "Barcodehammer reads and creates twenty kinds of barcodes and QR codes. Everything happens on the device itself: no account, no advertising, an encrypted history and a ticket vault behind the fingerprint.",
+      "author": { "@id": "https://appsbeheerder.github.io/barcodehammer-app/en/#maker" },
+      "permissions": ["Camera", "Fingerprint or face recognition", "In-app purchase"],
+      "featureList": [
+        "Scanning barcodes and QR codes with the camera",
+        "Creating codes in twenty formats, with check digit",
+        "Encrypted history with description, tags and search",
+        "Ticket vault behind fingerprint, face, PIN or pattern",
+        "Bulk scanning with a count and export to Excel",
+        "Pulling every code out of a shared PDF",
+        "Saving as PNG, SVG and PDF",
+        "Backup with a password you choose yourself"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Barcodehammer",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "description": "The free version is a complete app, not a trial."
+        },
+        {
+          "@type": "Offer",
+          "name": "Barcodehammer Pro",
+          "price": "4.95",
+          "priceCurrency": "EUR",
+          "description": "A one-off purchase inside the app, including VAT, no subscription. Google Play shows the amount in your own currency."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://appsbeheerder.github.io/barcodehammer-app/en/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Barcodehammer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Barcodehammer is an Android app that reads and creates twenty kinds of barcodes and QR codes. The work happens on the device itself: there is no account, no signing in and no server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Barcodehammer need an internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything happens on your own device. The app makes no connection of its own and there is no server. The internet permission is in the app file because Google's scanning library (ML Kit) puts it there itself; what you scan or create does not pass through it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Barcodehammer cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The app is free. Pro is a one-off purchase of €4.95 including VAT, no subscription, and adds the ticket vault, bulk scanning, SVG and PDF export, a higher resolution and searching a shared PDF. Google Play shows the amount in your own currency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which kinds of code does Barcodehammer read and create?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Create and read (13): QR, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF and Codabar. Create only (7): EAN-2, EAN-5, ISBN, GS1-128, ITF-14, Telepen and RM4SCC."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
-<header class="top">
-  <div class="binnen">
-    <div class="merk">
-      <div>
-        <h1>About the app</h1>
-        <p>Barcodehammer: read and create barcodes on your own device</p>
-      </div>
-    </div>
+<a class="overslaan" href="#inhoud">Skip to the content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Main navigation">
+      <a href="features.html">Features</a>
+      <a href="security.html">Security</a>
+      <a href="symbologies.html">Code formats</a>
+      <a href="pricing.html">Price</a>
+      <a href="manual.html">Manual</a>
+      <a href="support.html">Help</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Choose a language">English</summary>
+      <ul>
+        <li><a href="../index.html">Nederlands</a></li>
+        <li><a href="index.html" aria-current="true">English</a></li>
+        <li><a href="../es/index.html" hreflang="es">Español</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
-<nav class="hoofd" aria-label="About the app">
-  <a href="./" aria-current="page">About</a>
-  <a href="privacy.html">Privacy policy</a>
-  <a href="support.html">Support</a>
-  <a href="terms.html">Terms of use</a>
-  <span class="talen">Language: <a href="../index.html">Nederlands</a> · <strong>English</strong> · <a href="../es/index.html">Español</a></span>
-</nav>
+<main id="inhoud">
 
-<main>
+<div class="hero op-donker">
+  <span class="scanlijn" aria-hidden="true"></span>
+  <div class="wrap">
+    <span class="oogmerk">Android · a one-off purchase, no subscription</span>
+    <h1>From the EAN on a carton of milk to the ticket in the vault</h1>
+    <p class="onderkop">Barcodehammer reads and creates twenty kinds of barcodes
+    and QR codes. The work happens on your own device. No account, no signing in,
+    no advertising, and what you scan is stored encrypted.</p>
 
-<div class="kader nadruk">
-  <p><strong>Barcodehammer reads and creates barcodes and QR codes: twenty
-  formats.</strong> Everything happens on your own device: no account and no
-  advertising, and the app makes no connection of its own. What you scan or
-  create stays encrypted on the phone itself, and your tickets sit behind your
-  fingerprint.</p>
+    <div class="knoprij">
+      <!-- Store button. As long as the listing is not public, this is a grey
+           block without a link. To convert it: replace this whole <span> with
+           the <a> that is in README.md in the docs folder. The same block is at
+           the bottom of this page and on pricing.html. -->
+      <span class="knop winkel" aria-disabled="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.9 12 3.6 21.7A1.6 1.6 0 0 1 3 20.4V3.6c0-.5.2-1 .6-1.3Zm11.6 10.8 2.6 2.5-9.6 5.5 7-8Zm0-2.2-7-8 9.6 5.5-2.6 2.5Zm3.9-1.2 2.4 1.4c.9.5.9 1.9 0 2.4l-2.4 1.4L16.4 12l2.7-2.3Z"/></svg>
+        <span><span class="klein">Coming soon on</span>Google Play</span>
+      </span>
+      <a class="knop rand" href="features.html">See what the app does</a>
+    </div>
+
+    <ul class="beloftes">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No account, no signing in</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No advertising, in neither version</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> History encrypted with AES-256</li>
+    </ul>
+  </div>
 </div>
 
-<h2>Why Barcodehammer</h2>
-<ul>
-  <li><strong>Twenty formats.</strong> From the QR on a poster to the EAN on a
-  carton of milk, and from Aztec on a train ticket to ITF-14 on a box. Thirteen
-  of them the app reads back as well. The format is never behind the purchase:
-  all of them can be created in either version.</li>
-  <li><strong>Everything stays here.</strong> No account, no signing in, no
-  server. The app makes no connection of its own, so there is nothing looking
-  over your shoulder either.</li>
-  <li><strong>You find it again.</strong> Everything you scan and create goes
-  into an encrypted history. Give it a description and tags of your own, search
-  through it, and group the list by format, date or tag.</li>
-  <li><strong>Your tickets are locked away.</strong> The ticket vault has a key
-  of its own that is only released after your fingerprint — see below.</li>
-  <li><strong>Help you do not have to hunt for.</strong> Every screen has a
-  question mark leading to the topic about it, and the help can be searched.
-  Every answer starts short; the rest only comes when you ask for it.</li>
-  <li><strong>No advertising, no subscription.</strong> One single purchase for
-  the extras. The free version is a complete app, not a trial.</li>
-</ul>
+<section class="band">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>Six things the app does for you</h2>
+      <p>A scanner is quickly built. What you can do with a code afterwards is
+      what makes the difference.</p>
+    </div>
 
-<h2>The ticket vault — your tickets behind your fingerprint</h2>
-<p>Concert, train, plane: a ticket is a right of entry, and you want it to hand
-the moment you reach the gate. In the ticket vault they sit in one place, apart
-from everything else, behind a lock that opens with your fingerprint, face, PIN
-or pattern. No more hunting through your mail while the queue builds up behind
-you.</p>
-<p>That lock goes all the way to the key. Without authentication there is
-nothing to read — not even for someone who manages to take the file off the
-device. The vault closes again by itself as soon as you leave the app. And
-because everything is on the device, it works just as well at a door where there
-is no signal.</p>
-<p>You can search the vault too, but the magnifying glass only appears once you
-have opened it: searching therefore never asks for your fingerprint of its own
-accord. Every ticket gets a description and tags of its own, just as in the
-history. <em>(Pro)</em></p>
+    <div class="raster">
 
-<h2>A PDF full of tickets, read out in one go</h2>
-<p>Four tickets for the same festival, all in one PDF from the ticket seller.
-Share that file to Barcodehammer: the app draws page after page and searches
-every one of them. You get a single list with everything that was in it, with
-the page number beside each entry, so you know which code came from where.</p>
-<p>You save that list as a text file, share it as text, or put it in the ticket
-vault in one go. You type what the group is called; every ticket gets that name
-as a label and its page number as a description. That way they stay together and
-you can still tell them apart at the door. <em>(Pro)</em></p>
+      <article class="kaart">
+        <div class="pictogram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/></svg></div>
+        <h3>Scanning with the camera</h3>
+        <p>Point and read. Thirteen formats are recognised, by the operating
+        system's own recognition, so there is no connection and no waiting.</p>
+      </article>
 
-<h2>What the app does</h2>
-<ul>
-  <li><strong>Scan</strong> — point the camera at a code and read it.</li>
-  <li><strong>Bulk scanning</strong> — read a series of codes one after
-  another; the camera does not stop and the same code adds to its count. The
-  list goes out as an Excel file. <em>(Pro)</em></li>
-  <li><strong>Create</strong> — pick a format, type the content and the app draws
-  the code.</li>
-  <li><strong>Open</strong> — if a code you read holds something your device can
-  handle, an Open button appears: a web address goes to the browser, a phone
-  number to the dialler, and likewise an email address, a text message or a place
-  on the map. If there is more than one, you pick from a list that names the
-  destination. The app only hands that address on and does not judge where it
-  leads — see the <a href="terms.html">terms of use</a>.</li>
-  <li><strong>History</strong> — everything you scan and create, stored
-  encrypted, removable per entry or all at once. Tap an entry and the code is
-  drawn again. You give it a description and tags of your own, and search on
-  those as well; the list can be grouped by format, date or tag.</li>
-  <li><strong>Ticket vault</strong> — tickets kept apart, behind your
-  fingerprint; see above. <em>(Pro)</em></li>
-  <li><strong>Save and share</strong> — keep a code as PNG, or send it on to
-  another app. The other way round works too: share an image to Barcodehammer
-  and the app looks for a code in it. <em>(SVG, PDF, high resolution and reading
-  a shared PDF: Pro)</em></li>
-  <li><strong>Backup</strong> — history and tickets in a single file, encrypted
-  with a password you choose yourself.</li>
-  <li><strong>Help inside the app</strong> — twenty-four topics in six chapters,
-  in the order in which you do things. Every topic starts with the short answer;
-  the rest only comes when you ask for it. You can search the help and jump to a
-  hit, and every screen has a question mark that takes you to the topic about
-  it.</li>
-</ul>
+      <article class="kaart">
+        <div class="pictogram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg></div>
+        <h3>Creating codes in twenty formats</h3>
+        <p>Pick a format, type the content, and the code is there at once, with no
+        create button. Length, characters and check digit are checked.</p>
+      </article>
 
-<h2>Which kinds of code</h2>
-<p><strong>Read and create</strong> (13): QR, Data Matrix, Aztec, PDF417, EAN-13,
-EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, ITF and Codabar.</p>
-<p><strong>Create only</strong> (7): EAN-2, EAN-5, ISBN, GS1-128, ITF-14,
-Telepen and RM4SCC.</p>
-<p>Which kinds can be read is determined by the operating system's barcode
-recognition; the app cannot add to that list. For a format you cannot scan back,
-the app says so before you create it.</p>
+      <article class="kaart">
+        <div class="pictogram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>A history you find your way back in</h3>
+        <p>Everything you scan or create goes encrypted into a list, with
+        descriptions and tags of your own. You can search it and group it by
+        format, date or tag.</p>
+      </article>
 
-<h2>Check digits</h2>
-<p>For EAN-13, EAN-8, UPC-A, UPC-E, ISBN and ITF-14 the app works out the last
-digit itself if you leave it off, and tells you which digit was added. If you do
-type it, the app verifies it. Length, permitted characters and capacity are
-checked before anything is drawn — so you get an explanation instead of a code
-no scanner can read.</p>
-<p>What a format allows exactly sits behind the <strong>i</strong> beside its
-name in the list: which characters are permitted and how long the content has to
-be. If the format has a fixed length, the app counts along under the input field
-— <em>9 of the 12 digits</em> — so you can see how far you are without needing
-an error message for it.</p>
+      <article class="kaart">
+        <div class="pictogram accent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></div>
+        <h3>The ticket vault <span class="merkje">Pro</span></h3>
+        <p>Concert, train, plane: tickets kept apart, behind a lock that opens
+        with your fingerprint, face, PIN or pattern.</p>
+      </article>
 
-<h2>Free and Pro</h2>
-<p>Barcodehammer is a single app. Most of it is simply free; a one-off purchase
-inside the app adds a few things. <strong>No advertising</strong> — in neither
-version — and no subscription.</p>
+      <article class="kaart">
+        <div class="pictogram accent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+        <h3>Bulk scanning <span class="merkje">Pro</span></h3>
+        <p>The camera does not stop. Every code goes into a list, the same code
+        adds to its count, and the count goes out as an Excel file.</p>
+      </article>
 
-<div class="vergelijk-omhulsel">
-<table class="vergelijk">
-  <caption class="verborgen">What is in the free version and what Pro adds</caption>
-  <thead>
-    <tr><th scope="col">What you can do</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Scanning with the camera</th>
-      <td><span class="ja" aria-label="yes">✓</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">Creating codes, all twenty formats</th>
-      <td><span class="ja" aria-label="yes">✓</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">Encrypted history with description, tags, search and grouping</th>
-      <td><span class="ja" aria-label="yes">✓</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">A logo in the middle of a QR code</th>
-      <td>from the gallery</td>
-      <td>from a file as well: PNG, SVG or PDF</td></tr>
-    <tr><th scope="row">A logo that stays vector in an SVG or PDF</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">Sharing, and the Open button</th>
-      <td><span class="ja" aria-label="yes">✓</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">Reading a code from a shared image</th>
-      <td><span class="ja" aria-label="yes">✓</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">Backup with a password of your own</th>
-      <td><span class="ja" aria-label="yes">✓</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">Keeping a code as PNG</th>
-      <td>512 px</td>
-      <td>2048 px</td></tr>
-    <tr><th scope="row">Keeping a code as SVG or PDF</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">The ticket vault behind your fingerprint</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">Every code out of a PDF of several pages</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-    <tr><th scope="row">Bulk scanning with a count and an Excel file</th>
-      <td><span class="nee" aria-label="no">—</span></td>
-      <td><span class="ja" aria-label="yes">✓</span></td></tr>
-  </tbody>
-</table>
+      <article class="kaart">
+        <div class="pictogram accent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/></svg></div>
+        <h3>A PDF full of tickets <span class="merkje">Pro</span></h3>
+        <p>Share a PDF to the app and every page is searched. You get a single
+        list, with the page number beside each entry.</p>
+      </article>
+
+    </div>
+
+    <div class="knoprij">
+      <a class="knop rand" href="features.html">All the features in one list</a>
+    </div>
+  </div>
+</section>
+
+<section class="band zacht">
+  <div class="wrap">
+    <div class="uitgelicht">
+      <div>
+        <h2>Your tickets behind your fingerprint</h2>
+        <p>A ticket is a right of entry, and you want it to hand the moment you
+        reach the gate. In the ticket vault they sit in one place, apart from
+        everything else, behind a lock that opens with your fingerprint, face, PIN
+        or pattern.</p>
+        <p><strong>That lock goes all the way to the key.</strong> The key to the
+        vault is wrapped by a key in the Android Keystore that can only be used
+        straight after authentication. Without a finger, a face or a PIN there is
+        nothing to read, not even for someone who manages to take the file off the
+        device.</p>
+        <p>The vault closes again by itself as soon as you leave the app. And
+        because everything is on the device, it works just as well at a door where
+        there is no signal.</p>
+        <p><a href="security.html">How the encryption works →</a></p>
+      </div>
+      <div class="vlak-visueel">
+        <div>
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>
+          <p><strong>AES-256-GCM</strong></p>
+          <p>A key of its own per file, a nonce of its own per encryption, and the
+          key in the operating system's secure storage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>Twenty kinds of code</h2>
+      <p>Thirteen formats you can create and scan back; seven can only be created.
+      That difference is fixed by the operating system's recognition, and the app
+      says so before you create such a code.</p>
+    </div>
+
+    <div class="raster twee">
+      <article class="kaart">
+        <h3>Create and read <span class="merkje">13</span></h3>
+        <p>QR, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128,
+        Code 39, Code 93, ITF and Codabar.</p>
+      </article>
+      <article class="kaart">
+        <h3>Create only <span class="merkje">7</span></h3>
+        <p>EAN-2, EAN-5, ISBN, GS1-128, ITF-14, Telepen and RM4SCC.</p>
+      </article>
+    </div>
+
+    <p class="lead" style="margin-top:1.5rem">For six formats the app works out
+    the check digit itself if you leave it off, and verifies it if you do type
+    it.</p>
+
+    <div class="knoprij">
+      <a class="knop rand" href="symbologies.html">All twenty formats, with length and characters</a>
+    </div>
+  </div>
+</section>
+
+<section class="band zacht">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>Free and Pro</h2>
+      <p>One app. Most of it simply works for free; a one-off purchase adds a few
+      things. The line runs along the quality, never along the kind of code. Every
+      code can be created, read and shared in both versions.</p>
+    </div>
+
+    <div class="tabel-omhulsel">
+      <table class="vergelijk">
+        <caption class="verborgen">What is in the free version and what Pro adds</caption>
+        <thead>
+          <tr><th scope="col">What you can do</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Scanning with the camera</th>
+            <td><span class="ja" aria-label="yes">✓</span></td>
+            <td><span class="ja" aria-label="yes">✓</span></td></tr>
+          <tr><th scope="row">Creating codes, all twenty formats</th>
+            <td><span class="ja" aria-label="yes">✓</span></td>
+            <td><span class="ja" aria-label="yes">✓</span></td></tr>
+          <tr><th scope="row">Encrypted history with tags and search</th>
+            <td><span class="ja" aria-label="yes">✓</span></td>
+            <td><span class="ja" aria-label="yes">✓</span></td></tr>
+          <tr><th scope="row">Backup with a password of your own</th>
+            <td><span class="ja" aria-label="yes">✓</span></td>
+            <td><span class="ja" aria-label="yes">✓</span></td></tr>
+          <tr><th scope="row">Saving as PNG</th>
+            <td>512 px</td>
+            <td>2048 px</td></tr>
+          <tr><th scope="row">Saving as SVG or PDF</th>
+            <td><span class="nee" aria-label="no">✗</span></td>
+            <td><span class="ja" aria-label="yes">✓</span></td></tr>
+          <tr><th scope="row">The ticket vault behind your fingerprint</th>
+            <td><span class="nee" aria-label="no">✗</span></td>
+            <td><span class="ja" aria-label="yes">✓</span></td></tr>
+          <tr><th scope="row">Every code out of a shared PDF</th>
+            <td><span class="nee" aria-label="no">✗</span></td>
+            <td><span class="ja" aria-label="yes">✓</span></td></tr>
+          <tr><th scope="row">Bulk scanning with a count and an Excel file</th>
+            <td><span class="nee" aria-label="no">✗</span></td>
+            <td><span class="ja" aria-label="yes">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knoprij">
+      <a class="knop rand" href="pricing.html">The full comparison and the price</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>What does not happen</h2>
+      <p>The easiest part of an app to check is what it does not do. That is why
+      it stands here, and not in small print.</p>
+    </div>
+
+    <div class="raster">
+      <article class="kaart">
+        <h3>No server</h3>
+        <p>There is no account, no signing in and no place where anything ends up.
+        The app makes no connection of its own.</p>
+      </article>
+      <article class="kaart">
+        <h3>No advertising, no trackers</h3>
+        <p>In neither version. There is no analytics software in it and nothing is
+        counted.</p>
+      </article>
+      <article class="kaart">
+        <h3>Honest about the internet permission</h3>
+        <p>The app file holds the internet permission. Barcodehammer does not ask
+        for it; it comes from Google's scanning library. That is not something we
+        keep quiet. <a href="privacy.html">Read why</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band zacht">
+  <div class="wrap">
+    <div class="sectiekop">
+      <h2>What the app does not vouch for</h2>
+    </div>
+    <div class="prose">
+      <p>A code appearing neatly on screen says nothing about what is in it.
+      Whether a web address can be trusted, whether a ticket has already been
+      used, whether that carton of milk is genuine: that stays your call. The app
+      reads what is there and passes it on. It does not judge.</p>
+      <p>The same is said in the app itself, on the help topic <em>What the app
+      does not vouch for</em>, and in chapter 4 of the
+      <a href="terms.html">terms of use</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="oproep">
+    <h2>Barcodehammer is coming to Google Play</h2>
+    <p>The app is finished and is being checked on real devices. As soon as the
+    listing is public, the button will be here.</p>
+    <div class="knoprij op-donker">
+      <!-- See the note beside the same button at the top of this page. -->
+      <span class="knop winkel" aria-disabled="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.9 12 3.6 21.7A1.6 1.6 0 0 1 3 20.4V3.6c0-.5.2-1 .6-1.3Zm11.6 10.8 2.6 2.5-9.6 5.5 7-8Zm0-2.2-7-8 9.6 5.5-2.6 2.5Zm3.9-1.2 2.4 1.4c.9.5.9 1.9 0 2.4l-2.4 1.4L16.4 12l2.7-2.3Z"/></svg>
+        <span><span class="klein">Coming soon on</span>Google Play</span>
+      </span>
+      <a class="knop rand" href="support.html">Ask a question</a>
+    </div>
+  </div>
 </div>
-
-<p>For keeping and sharing, the difference is in the quality, never in the kind
-of code: every format works in both versions. What sits behind the purchase
-stays visible in the app with a padlock beside it, so you know it is there.</p>
-
-<h2>Privacy in one sentence</h2>
-<p>The app asks for the camera, only to read codes — no photos are taken or
-stored — and for the biometric permission, only for the lock on the ticket
-vault. It makes no connection of its own; the internet permission in the app file
-comes from Google's scanning library. See the
-<a href="privacy.html">privacy policy</a>.</p>
 
 </main>
 
-<footer>
-  <div class="binnen">
-    <p>Barcodehammer is made by Eric M. Kok - Eric de Magiër. ·
-    <a href="privacy.html">Privacy policy</a> ·
-    <a href="support.html">Support</a> ·
-    <a href="terms.html">Terms of use</a></p>
-    <p>These pages are published openly on GitHub Pages: <a href="https://appsbeheerder.github.io/barcodehammer-app/">appsbeheerder.github.io/barcodehammer-app</a> — readable without installing the app.</p>
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Read and create barcodes and QR codes. Everything on your own device.</p>
+      </div>
+      <div>
+        <h2>The app</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="symbologies.html">Code formats</a></li>
+          <li><a href="pricing.html">Free and Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="manual.html">Manual</a></li>
+          <li><a href="support.html">Frequently asked questions</a></li>
+          <li><a href="changelog.html">What is new</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="press.html">Press kit</a></li>
+          <li><a href="../index.html" hreflang="nl">Nederlands</a> · <a href="../es/index.html" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer is made by Eric M. Kok, Eric de Magiër.</p>
+      <p>These pages are published openly on <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> and can be read without installing the app.</p>
+    </div>
   </div>
 </footer>
 

@@ -80,6 +80,10 @@ bestand. Gescande of gemaakte inhoud gaat daar niet doorheen.
 
 ## Andere talen
 
-De Engelse en Spaanse versies staan onder /en/ en /es/. Die zijn nog niet voor
-alle pagina's beschikbaar; wat er staat is de startpagina, ondersteuning, het
-privacybeleid en de gebruiksvoorwaarden.
+Elke pagina hierboven bestaat in drie talen. De Engelse versie staat onder /en/
+en de Spaanse onder /es/, met dezelfde bestandsnaam. De Engelse startpagina is
+dus https://appsbeheerder.github.io/barcodehammer-app/en/index.html en de
+Spaanse prijspagina https://appsbeheerder.github.io/barcodehammer-app/es/pricing.html.
+
+De inhoud is in alle drie de talen gelijk. Wijkt een vertaling af van het
+Nederlands, dan geldt het Nederlands.

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security: how Barcodehammer encrypts your data</title>
+<meta name="description" content="The history is encrypted with AES-256-GCM and the key sits in the device's secure storage. The ticket vault only opens after a fingerprint, face, PIN or pattern.">
+<meta name="theme-color" content="#00695c">
+<link rel="canonical" href="https://appsbeheerder.github.io/barcodehammer-app/en/security.html">
+<link rel="alternate" hreflang="nl" href="https://appsbeheerder.github.io/barcodehammer-app/security.html">
+<link rel="alternate" hreflang="en" href="https://appsbeheerder.github.io/barcodehammer-app/en/security.html">
+<link rel="alternate" hreflang="es" href="https://appsbeheerder.github.io/barcodehammer-app/es/security.html">
+<link rel="alternate" hreflang="x-default" href="https://appsbeheerder.github.io/barcodehammer-app/security.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Barcodehammer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Security: how Barcodehammer encrypts your data">
+<meta property="og:description" content="AES-256-GCM, a key in the device's secure storage, and a vault that only opens after authentication.">
+<meta property="og:url" content="https://appsbeheerder.github.io/barcodehammer-app/en/security.html">
+<meta property="og:image" content="https://appsbeheerder.github.io/barcodehammer-app/assets/img/og-barcodehammer.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/barcodehammer.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Barcodehammer", "item": "https://appsbeheerder.github.io/barcodehammer-app/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Security", "item": "https://appsbeheerder.github.io/barcodehammer-app/en/security.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the Barcodehammer history encrypted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The history sits as an encrypted file in the app's private folder, with AES-256-GCM. Every encryption gets a nonce of its own. The key is held in the operating system's secure storage and nowhere else: not in the ordinary settings, not in a log line and not in an export file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I delete everything in Barcodehammer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With Delete history the key is replaced as well. A deleted file can sometimes be recovered from flash memory; without the old key, whatever is left there is unreadable. After that nothing can be brought back, not even by the person who made the app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the lock on the ticket vault work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tickets are in a second encrypted file. Its key is wrapped by a key in the Android Keystore that can only be used straight after authentication with a fingerprint, face, PIN or pattern. Without that authentication there is nothing to read, not even for someone who takes the file off the device. This needs Android 10 or newer and a screen lock."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are my tickets gone after adding a fingerprint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If a fingerprint or face scan is added to the device, Android throws the vault key away. That is deliberate: otherwise anyone who knows the PIN could add a finger of their own and reach the tickets that way. Only a backup brings the tickets back after that."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Barcodehammer send data to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no server and no account. The app makes no connection of its own. The app file does hold the internet permission, put there by Google's scanning library (ML Kit); scanned content does not pass through it."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="overslaan" href="#inhoud">Skip to the content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="merk" href="./">
+      <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+      Barcodehammer
+    </a>
+    <nav class="hoofd" aria-label="Main navigation">
+      <a href="features.html">Features</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="symbologies.html">Code formats</a>
+      <a href="pricing.html">Price</a>
+      <a href="manual.html">Manual</a>
+      <a href="support.html">Help</a>
+    </nav>
+    <details class="talen">
+      <summary aria-label="Choose a language">English</summary>
+      <ul>
+        <li><a href="../security.html">Nederlands</a></li>
+        <li><a href="security.html" aria-current="true">English</a></li>
+        <li><a href="../es/security.html" hreflang="es">Español</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<div class="paginakop">
+  <div class="wrap">
+    <nav class="kruimels" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="./">Barcodehammer</a></li>
+        <li aria-current="page">Security</li>
+      </ol>
+    </nav>
+    <h1>How your data is protected</h1>
+    <p class="onderkop">A scanned code can be a wifi password, a ticket worth
+    three hundred euros or the address of your house. So here is exactly what
+    happens to that data.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap prose">
+
+    <div class="kader">
+      <span class="kop">In short</span>
+      <p>The history is stored encrypted with AES-256-GCM in the app's private
+      folder. The key sits in the operating system's secure storage. Tickets are
+      in a second file whose key is only released after your fingerprint, face,
+      PIN or pattern. There is no server, no account and no place outside your
+      device where anything ends up.</p>
+    </div>
+
+    <h2>Where is what you scan kept?</h2>
+    <p>In a file in the app's private folder, on your own device. Other apps
+    cannot get at it. Nothing goes to a server, because there is no server.</p>
+    <p>That file is encrypted. If someone did get hold of it, with a cable or
+    through a backup of the phone, what they would find in it is unreadable
+    rubbish.</p>
+
+    <h2>How is that encryption done?</h2>
+    <p>With AES-256-GCM. That is the standard that also protects your banking
+    traffic, and it does not just seal things up: it also notices if the file has
+    been tampered with.</p>
+    <p>Two things matter in that, and both are done properly:</p>
+    <ul>
+      <li><strong>The key is kept apart.</strong> Not in the file itself, not in
+      the app's ordinary settings, not in a log line and not in an export file. It
+      sits in the operating system's secure storage, the place meant for it.</li>
+      <li><strong>Every encryption gets a nonce of its own.</strong> A nonce is a
+      number that may be used only once. Reuse breaks AES-GCM completely, so there
+      is a separate test on it that turns red the moment someone changes that line
+      by accident.</li>
+    </ul>
+
+    <h2>What happens if I delete everything?</h2>
+    <p>Then the key is replaced as well. That is not an extra but the heart of the
+    matter: a deleted file can sometimes still be recovered from flash memory.
+    Without the old key, whatever may still be there is unreadable.</p>
+    <p>So nothing can be brought back after that, and the person who made the app
+    cannot help with it either. The app warns you beforehand.</p>
+
+    <h2>How does the lock on the ticket vault work?</h2>
+    <p>Tickets are in a second encrypted file. Its key is wrapped by a key in the
+    Android Keystore, and that one can only be used straight after authentication
+    with your fingerprint, face, PIN or pattern.</p>
+    <p><strong>The bolt reaches the key, not the screen.</strong> That is the
+    difference with an app that only puts a window in front of your data: there
+    the data lies readable on the disk and the lock is no more than a curtain.
+    Here there is nothing to read without authentication, not even for someone who
+    manages to take the file off the device.</p>
+    <p>The key does not linger in memory afterwards. That is why the vault asks
+    for your fingerprint again every time, and closes by itself as soon as the app
+    goes to the background.</p>
+
+    <div class="kader let-op">
+      <span class="kop">Two conditions</span>
+      <p>The vault needs Android 10 or newer and a screen lock on the device. If
+      either of the two is missing, the app builds no vault and says so. Calling
+      something a vault while the door stands open is pointless.</p>
+    </div>
+
+    <h2>Why are my tickets gone after a new fingerprint?</h2>
+    <p>Because Android throws the vault key away as soon as a fingerprint or face
+    scan is added. It is deliberately built that way: otherwise someone who knows
+    your PIN could add a finger of their own and reach your tickets.</p>
+    <p>What was in there is unreadable from then on. Only a backup brings it back.
+    The app warns about this before you start using the vault, and reports it
+    afterwards with a pointer to the backup.</p>
+
+    <h2>How safe is the backup?</h2>
+    <p>The backup is one file with the history and the tickets in it, encrypted
+    with a password you choose yourself. That password is turned into a key with
+    PBKDF2, so that guessing is slow and expensive.</p>
+    <p>Outside the app that file is protected by your password and no longer by
+    your fingerprint. So choose one that means something to you. If you lose it,
+    the file can no longer be opened, by anyone. That is exactly why the backup is
+    worth something.</p>
+
+    <h2>Which permissions does the app ask for?</h2>
+    <div class="tabel-omhulsel">
+      <table>
+        <caption class="verborgen">The permissions Barcodehammer uses and what for</caption>
+        <thead>
+          <tr><th scope="col">Permission</th><th scope="col">What for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Camera</th>
+            <td>Reading codes. No photos are taken or stored.</td>
+          </tr>
+          <tr>
+            <th scope="row">Fingerprint</th>
+            <td>The lock on the ticket vault. Without this permission, Android
+            refuses even the question whether a fingerprint is available.</td>
+          </tr>
+          <tr>
+            <th scope="row">In-app purchase</th>
+            <td>The one-off purchase of Pro, through the Play Store app on your
+            device. No payment detail passes through Barcodehammer.</td>
+          </tr>
+          <tr>
+            <th scope="row">Internet</th>
+            <td>Not used by the app itself. The permission is in the file
+            though; see below.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>So why is there an internet permission in the app after all?</h2>
+    <p>Because Google's scanning library, ML Kit, puts that permission in its own
+    part of the file. Barcodehammer does not ask for it and does not use it. That
+    library can send usage data about itself to Google with it; what you scan or
+    create is not in there.</p>
+    <p>This could easily have been kept quiet. It is stated here on purpose,
+    because anyone who reads the permissions through after being promised
+    "completely offline" feels short-changed. The full story is in the
+    <a href="privacy.html">privacy policy</a>.</p>
+
+    <h2>What the app cannot guarantee</h2>
+    <p>A code appearing neatly on screen says nothing about what is in it. The
+    encryption protects what you keep; it says nothing about whether a scanned web
+    address can be trusted or whether a ticket is still good. The app reads what
+    is there and does not judge. See chapter 4 of the
+    <a href="terms.html">terms of use</a>.</p>
+
+    <div class="verderop">
+      <h2>Read on</h2>
+      <div class="raster">
+        <article class="kaart link">
+          <h3><a href="privacy.html">Privacy policy</a></h3>
+          <p>Which data is collected, and why that comes down to none.</p>
+          <span class="verder">Read more</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="features.html">Features</a></h3>
+          <p>Everything the app does, from scanning to backup.</p>
+          <span class="verder">Read more</span>
+        </article>
+        <article class="kaart link">
+          <h3><a href="support.html">Frequently asked questions</a></h3>
+          <p>Answers to what goes wrong in practice.</p>
+          <span class="verder">Read more</span>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="voetraster">
+      <div class="voetmerk">
+        <a class="merk" href="./">
+          <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+          Barcodehammer
+        </a>
+        <p>Read and create barcodes and QR codes. Everything on your own device.</p>
+      </div>
+      <div>
+        <h2>The app</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="symbologies.html">Code formats</a></li>
+          <li><a href="pricing.html">Free and Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="manual.html">Manual</a></li>
+          <li><a href="support.html">Frequently asked questions</a></li>
+          <li><a href="changelog.html">What is new</a></li>
+          <li><a href="mailto:appsbeheerder@lichtgolf.nl">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="press.html">Press kit</a></li>
+          <li><a href="../index.html" hreflang="nl">Nederlands</a> · <a href="../es/index.html" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="voetregel">
+      <p>Barcodehammer is made by Eric M. Kok, Eric de Magiër.</p>
+      <p>These pages are published openly on <a href="https://appsbeheerder.github.io/barcodehammer-app/">GitHub Pages</a> and can be read without installing the app.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
