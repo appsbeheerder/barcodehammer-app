@@ -25,7 +25,8 @@ lezers. De pagina's hieronder zijn de bron; wijkt iets af, dan geldt de pagina.
 
 ## Wat de app doet
 
-- Scannen met de camera, met de barcodeherkenning van het besturingssysteem
+- Scannen met de camera, met de barcodeherkenning van het besturingssysteem, en
+  een knop bovenin om de zaklamp aan te zetten
 - Codes maken in twintig soorten, met controle op lengte, tekens en
   controlecijfer
 - Een logo midden in een QR-code
