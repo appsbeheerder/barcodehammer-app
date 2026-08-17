@@ -36,7 +36,7 @@ lezers. De pagina's hieronder zijn de bron; wijkt iets af, dan geldt de pagina.
 - Alle codes uit een gedeelde PDF halen (Pro)
 - Opslaan als PNG, en met Pro ook als SVG en PDF
 - Back-up van geschiedenis en tickets in één bestand, met een eigen wachtwoord
-- Uitleg in de app: vierentwintig onderwerpen in zes hoofdstukken
+- Uitleg in de app, per onderwerp en te doorzoeken
 
 ## Codesoorten
 
@@ -72,7 +72,7 @@ bestand. Gescande of gemaakte inhoud gaat daar niet doorheen.
 - [Beveiliging](https://appsbeheerder.github.io/barcodehammer-app/security.html): versleuteling, ticketkluis, back-up en de rechten die de app gebruikt
 - [Codesoorten](https://appsbeheerder.github.io/barcodehammer-app/symbologies.html): alle twintig soorten met toegestane tekens, lengte en controlecijfer
 - [Prijs](https://appsbeheerder.github.io/barcodehammer-app/pricing.html): gratis versus Pro, en vragen over de aankoop
-- [Handleiding](https://appsbeheerder.github.io/barcodehammer-app/manual.html): dezelfde uitleg als in de app, in zes hoofdstukken
+- [Handleiding](https://appsbeheerder.github.io/barcodehammer-app/manual.html): dezelfde uitleg als in de app
 - [Hulp](https://appsbeheerder.github.io/barcodehammer-app/support.html): veelgestelde vragen en contact
 - [Wat er nieuw is](https://appsbeheerder.github.io/barcodehammer-app/changelog.html): versiegeschiedenis
 - [Perskit](https://appsbeheerder.github.io/barcodehammer-app/press.html): beschrijvingen, logo en feiten voor publicaties
