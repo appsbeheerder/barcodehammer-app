@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Vereenvoudigd icoon voor het tabblad, bijgewerkt naar het huidige logo
      (QR-zoekpatronen + streepjescode + scanlijn). Bij 16 bij 16 pixels
-     blijven drie zoekpatronen (ring met kern, zoals in een echte QR-code)
-     en vier strepen over in plaats van zeven. -->
+     blijven drie zoekpatronen (alleen de buitenrand, zonder kern - die
+     smolt bij het testen samen met de strepen tot een vlek) en vier
+     strepen over in plaats van zeven. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img"
      aria-label="Barcodehammer">
   <defs>
@@ -12,15 +13,10 @@
     </linearGradient>
   </defs>
   <rect width="32" height="32" rx="7" fill="url(#v)"/>
-  <g fill="none" stroke="#FFFFFF" stroke-width="1.8">
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.4">
     <rect x="2"  y="2"  width="7" height="7"/>
     <rect x="23" y="2"  width="7" height="7"/>
     <rect x="2"  y="23" width="7" height="7"/>
-  </g>
-  <g fill="#FFFFFF">
-    <rect x="4.5"  y="4.5"  width="2" height="2"/>
-    <rect x="25.5" y="4.5"  width="2" height="2"/>
-    <rect x="4.5"  y="25.5" width="2" height="2"/>
   </g>
   <g fill="#FFFFFF">
     <rect x="10"   y="8" width="2"   height="16" rx="1"/>
