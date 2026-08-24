@@ -323,33 +323,21 @@ nav.hoofd a[aria-current="page"] {
 
 .op-donker .knop.rand:hover { background: rgba(255, 255, 255, 0.12); }
 
-/* De winkelknop. Grijs en zonder link zolang de vermelding niet openbaar is.
-   Omzetten naar een echte knop staat beschreven in README.md in deze map. */
-.knop.winkel {
-  background: var(--bg-zacht);
-  color: var(--tekst-zacht);
-  border-color: var(--rand);
-  cursor: default;
-  padding: 0.7rem 1.3rem;
-  text-align: left;
-  line-height: 1.25;
+/* De winkelknop: de officiele Google Play-badge (assets/img/google-play-badge-*.png). */
+.badge-winkel {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  transition: transform 0.12s ease;
 }
 
-.knop.winkel:hover { transform: none; }
+.badge-winkel:hover { transform: translateY(-1px); }
+.badge-winkel:active { transform: translateY(0); }
 
-.op-donker .knop.winkel {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.85);
-  border-color: rgba(255, 255, 255, 0.28);
-}
-
-.knop.winkel .klein {
+.badge-winkel img {
   display: block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  opacity: 0.75;
+  height: 54px;
+  width: auto;
 }
 
 .knoprij {
