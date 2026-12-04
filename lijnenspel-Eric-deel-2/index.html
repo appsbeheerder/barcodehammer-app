@@ -27,12 +27,12 @@
 
   var canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
   var W, H, dpr, groundY;
-  var clouds = [], bolts = [], rings = [], flash = 0, nextEvent = 1.5;
+  var clouds = [], bolts = [], rings = [], flash = 0, nextEvent = 2;
   var touch = null;
 
   function makeCloud(i, cols, rows) {
     var n = cols;
-    var c = { i: i, ph: [], pts: [], charge: rnd() * 0.5, kick: 0 };
+    var c = { i: i, ph: [], pts: [], charge: rnd() * 0.5, kick: 0, hits: 0, limit: params.has('fragiel') ? 0.8 : 2.5 + rnd() * 1.5, state: 0, st: 0, alpha: 1 };
     for (var k = 0; k < 6; k++) c.ph.push(rnd() * 6.283);
     c.fx = 0.02 + rnd() * 0.03; c.fy = 0.03 + rnd() * 0.04;
     c.cx = ((i % cols) + 0.5 + (rnd() - 0.5) * 0.3 + ((((i / cols) | 0) % 2) ? 0.3 : 0)) / (cols + 0.3); c.cy = (((i / cols) | 0) + 0.5 + (rnd() - 0.5) * 0.3) / rows * 0.95;
@@ -86,10 +86,11 @@
   }
   function discharge(c, t, fx, fy) {
     var m = fx !== undefined ? [fx, fy] : center(c, t);
-    var tx, ty, others = clouds.filter(function (o) { return o !== c; });
+    var tx, ty, others = clouds.filter(function (o) { return o !== c && o.state === 0; });
+    if (!others.length) others = [c];
     if (rnd() < 0.88) {
       others.sort(function (a, b) { var A = center(a, t), B = center(b, t); return Math.hypot(A[0] - m[0], A[1] - m[1]) - Math.hypot(B[0] - m[0], B[1] - m[1]); });
-      var o = others[Math.min(others.length - 1, (rnd() * rnd() * 5) | 0)], om = center(o, t); tx = om[0] + (rnd() - 0.5) * o.rx * W; ty = om[1]; o.charge = Math.min(1, o.charge + 0.3); o.kick = 1;
+      var o = others[Math.min(others.length - 1, (rnd() * rnd() * 5) | 0)], om = center(o, t); tx = om[0] + (rnd() - 0.5) * o.rx * W; ty = om[1]; o.charge = Math.min(1, o.charge + 0.3); o.kick = 1; o.hits += 1;
     } else { tx = m[0] + (rnd() - 0.5) * W * 0.3; ty = groundY; }
     bolts = bolts.concat(bolt(m[0], m[1], tx, ty, 0));
     flash = 0.3; c.charge *= 0.15;
@@ -97,18 +98,27 @@
     c.kick = 1;
   }
   function randomEvent(t) {
-    var c = clouds[(rnd() * clouds.length) | 0], roll = rnd();
+    var alive = clouds.filter(function (q) { return q.state === 0; }); if (!alive.length) return;
+    var c = alive[(rnd() * alive.length) | 0], roll = rnd();
     if (roll < 0.4 || c.charge > 0.9) discharge(c, t);
     else { var m = center(c, t); rings.push({ x: m[0], y: m[1], r: 0, a: 1 }); c.kick = 1; c.charge = Math.min(1, c.charge + 0.3); }
   }
 
+  function burst(c, t) {
+    var m = center(c, t); c.state = 1; c.st = 0; flash = Math.max(flash, 0.2);
+    rings.push({ x: m[0], y: m[1], r: 0, a: 1, src: c });
+    c.pts.forEach(function (p) {
+      var dx = p.x - m[0], dy = p.y - m[1], d = Math.hypot(dx, dy) || 1, v = 160 + rnd() * 380;
+      p.vx += dx / d * v + (rnd() - 0.5) * 120; p.vy += dy / d * v + (rnd() - 0.5) * 120 - 60;
+    });
+  }
   var last = performance.now(), run = true;
   function loop(now) {
     if (!run) return;
     var dt = Math.min(0.033, (now - last) / 1000); last = now; var t = now / 1000;
 
-    if ((nextEvent -= dt) < 0) { randomEvent(t); nextEvent = 0.35 + rnd() * 1.1; }
-    clouds.forEach(function (c) { c.charge = Math.min(1, c.charge + dt * (0.04 + rnd() * 0.01)); c.kick *= Math.exp(-3 * dt); });
+    if ((nextEvent -= dt) < 0) { randomEvent(t); nextEvent = 3 + rnd() * 5; }
+    clouds.forEach(function (c) { c.charge = Math.min(1, c.charge + dt * (0.018 + rnd() * 0.006)); c.kick *= Math.exp(-3 * dt); });
     rings.forEach(function (r) { r.r += dt * 520; r.a -= dt * 1.1; });
     rings = rings.filter(function (r) { return r.a > 0; });
     bolts.forEach(function (b) { b.age += dt; });
@@ -117,15 +127,27 @@
 
     clouds.forEach(function (c) {
       var m = center(c, t);
+      c.st += dt;
+      if (c.state === 0) {
+        c.hits = Math.max(0, c.hits - dt * 0.04);
+        rings.forEach(function (r) {
+          if (r.src === c || (r.hit && r.hit.indexOf(c) >= 0)) return;
+          if (Math.abs(Math.hypot(m[0] - r.x, m[1] - r.y) - r.r) < c.rx * W * 0.8) { (r.hit = r.hit || []).push(c); c.hits += 0.7; c.kick = 1; }
+        });
+        if (c.hits >= c.limit) burst(c, t);
+      } else if (c.state === 1) { c.alpha = Math.max(0, 1 - c.st / 3); if (c.st > 3) { c.state = 2; c.st = 0; c.alpha = 0; c.charge = 0; c.hits = 0; } }
+      else if (c.state === 2) { if (c.st > 2 + (c.limit % 1) * 4) { c.state = 3; c.st = 0; c.pts.forEach(function (p) { p.vx = p.vy = 0; p.x = m[0] + p.ox * c.rx * W; p.y = m[1] + p.oy * c.ry * Math.min(W, groundY) * 2; }); } }
+      else { c.alpha = Math.min(1, c.st / 2.5); if (c.st > 2.5) { c.state = 0; c.alpha = 1; } }
+      var spring = c.state === 1 || c.state === 2 ? 0 : 6;
       c.pts.forEach(function (p) {
         var hx = m[0] + p.ox * c.rx * W + Math.sin(t * 0.7 + p.ph) * 4, hy = m[1] + p.oy * c.ry * Math.min(W, groundY) * 2 + Math.cos(t * 0.6 + p.ph) * 3;
-        var fx = (hx - p.x) * 6, fy = (hy - p.y) * 6;
+        var fx = (hx - p.x) * spring, fy = (hy - p.y) * spring;
         for (var k = 0; k < rings.length; k++) {
           var dx = p.x - rings[k].x, dy = p.y - rings[k].y, d = Math.hypot(dx, dy) || 1, e = Math.abs(d - rings[k].r);
           if (e < 40) { var f = (1 - e / 40) * 2400 * rings[k].a; fx += dx / d * f; fy += dy / d * f; }
         }
         if (touch) { var tx = touch.x - p.x, ty = touch.y - p.y, td = Math.hypot(tx, ty) || 1; if (td < 160) { fx += tx / td * 500 * (1 - td / 160); fy += ty / td * 500 * (1 - td / 160); } }
-        p.vx = (p.vx + fx * dt) * Math.exp(-4 * dt); p.vy = (p.vy + fy * dt) * Math.exp(-4 * dt);
+        var dmp = spring ? 4 : 0.6; p.vx = (p.vx + fx * dt) * Math.exp(-dmp * dt); p.vy = (p.vy + fy * dt) * Math.exp(-dmp * dt);
         p.x += p.vx * dt; p.y += p.vy * dt;
       });
       if (touch) { var dx = touch.x - m[0], dy = touch.y - m[1]; if (dx * dx + dy * dy < (c.rx * W) * (c.rx * W)) c.charge = Math.min(1, c.charge + dt * 0.5); }
@@ -147,6 +169,7 @@
     ctx.globalCompositeOperation = 'lighter';
     var near = Math.min(W, H) * 0.1, near2 = near * near;
     clouds.forEach(function (c) {
+      if (c.alpha < 0.02) return; ctx.globalAlpha = c.alpha;
       var q = c.charge, pts = c.pts;
       // lijnen binnen de wolk: koel blauw bij weinig, oranje bij veel energie
       var col = q > 0.6 ? '255,' + (150 - (q - 0.6) * 150 | 0) + ',30' : '60,200,240';
@@ -163,6 +186,7 @@
         ctx.stroke();
       }
     });
+    ctx.globalAlpha = 1;
     // schokgolven
     rings.forEach(function (r) { ctx.strokeStyle = 'rgba(255,170,60,' + (r.a * 0.6) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 6.2832); ctx.stroke(); });
     // bliksem
@@ -178,12 +202,14 @@
     // stippen
     var rad = Math.max(1.5, Math.min(W, H) / 220);
     clouds.forEach(function (c) {
+      if (c.alpha < 0.02) return; ctx.globalAlpha = c.alpha;
       var mix = Math.max(0, c.charge - 0.5) * 2;
       ctx.fillStyle = mix > 0.3 ? 'rgb(' + (34 + mix * 221 | 0) + ',' + (211 - mix * 40 | 0) + ',' + (238 - mix * 190 | 0) + ')' : '#22d3ee';
       ctx.beginPath();
       c.pts.forEach(function (p) { ctx.moveTo(p.x + rad, p.y); ctx.arc(p.x, p.y, rad, 0, 6.2832); });
       ctx.fill();
     });
+    ctx.globalAlpha = 1;
     if (flash > 0.01) { ctx.fillStyle = 'rgba(200,225,255,' + flash * 0.1 + ')'; ctx.fillRect(0, 0, W, H); }
   }
 
