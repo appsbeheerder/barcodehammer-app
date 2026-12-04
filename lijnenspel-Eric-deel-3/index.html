@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0a24">
+<meta name="robots" content="noindex">
+<title>Lijnenspel Eric deel 3</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0a24;overflow:hidden;overscroll-behavior:none;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none}
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(11,10,36,.72);color:#dff;text-align:center;padding:24px;z-index:2}
+  #start h1{margin:0 0 6px;font-size:1.5rem;font-weight:600;letter-spacing:.02em}
+  #start p{margin:0 0 10px;opacity:.75;max-width:22em;line-height:1.4}
+  button{font:inherit;border:1px solid #22d3ee;background:rgba(34,211,238,.12);color:#dff;border-radius:999px;padding:12px 26px;min-width:15em;cursor:pointer}
+  button.alt{border-color:rgba(255,255,255,.3);background:transparent;opacity:.8}
+  #mute{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:3;min-width:0;padding:8px 14px;display:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Horizontale golvende lijnen die door willekeurige energiepunten met elkaar interfereren"></canvas>
+<div id="start">
+  <h1>Lijnenspel deel 3</h1>
+  <p>Golvende lijnen, willekeurige energie en een soundscape. Tik op het scherm om zelf golven te maken.</p>
+  <button id="go">Start met geluid</button>
+  <button id="nogo" class="alt">Start zonder geluid</button>
+</div>
+<button id="mute" aria-label="Geluid aan of uit">Geluid uit</button>
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  var seed = params.has('seed') ? (parseInt(params.get('seed'), 10) >>> 0) : (Math.random() * 4294967296) >>> 0;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  var rnd = mulberry32(seed);
+
+  var canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  var W, H, dpr, rows, gap, step, cols, baseY0;
+  var sources = [], nextEvent = 1, touchSrc = null, energy = 0;
+  var BG = '#0b0a24';
+
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    rows = Math.max(26, Math.min(64, Math.round(H / 15)));
+    baseY0 = H * 0.1; gap = (H * 0.84) / (rows - 1);
+    step = Math.max(3, W / 170); cols = Math.ceil(W / step) + 1;
+  }
+
+  // ---------- energiebronnen ----------
+  // Elke bron zendt cirkelvormige golven uit. De uitwijking van een lijn is de som van alle bronnen (interferentie).
+  function addSource(x, y, opts) {
+    opts = opts || {};
+    var s = {
+      x: x, y: y, t0: now(), amp: opts.amp || (0.5 + rnd() * 0.8),
+      lam: W * (0.05 + rnd() * 0.08), cont: !!opts.cont,
+      life: opts.cont ? 7 + rnd() * 6 : 3.5 + rnd() * 2,
+      vx: opts.cont ? (rnd() - 0.5) * W * 0.05 : 0, voice: null
+    };
+    if (sources.length >= 10) sources.shift().dead = true;
+    sources.push(s);
+    if (audio.on) audio.onSource(s);
+    return s;
+  }
+  function now() { return performance.now() / 1000; }
+  function randomEvent() {
+    var cont = rnd() < 0.4;
+    addSource(rnd() * W, baseY0 + rnd() * H * 0.84, { cont: cont, amp: cont ? 0.4 + rnd() * 0.5 : 0.6 + rnd() * 0.9 });
+  }
+
+  // ---------- geluid ----------
+  var audio = {
+    on: false, ctx: null, master: null, enabled: false,
+    // mineur-pentatonisch, hoog op het scherm = hoge toon
+    scale: [110, 130.81, 146.83, 164.81, 196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25],
+    start: function () {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      var c = this.ctx = new AC();
+      var master = this.master = c.createGain(); master.gain.value = 0;
+      var comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 6;
+      var an = this.an = c.createAnalyser(); an.fftSize = 512;
+      master.connect(comp); comp.connect(an); an.connect(c.destination);
+      if (params.has('test')) window.__an = an;
+      // ruimte: terugkoppelende vertraging met gedempte hoge tonen
+      var send = this.send = c.createGain(); send.gain.value = 0.55;
+      var dl = c.createDelay(2); dl.delayTime.value = 0.43; var fb = c.createGain(); fb.gain.value = 0.46;
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800;
+      send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
+      // bromtoon: grondtoon en kwint, trage filterbeweging
+      var dFilter = this.dFilter = c.createBiquadFilter(); dFilter.type = 'lowpass'; dFilter.frequency.value = 220; dFilter.Q.value = 2;
+      var dGain = c.createGain(); dGain.gain.value = 0.16; dFilter.connect(dGain); dGain.connect(master); dGain.connect(send);
+      [[55, 0], [55.4, 0], [82.4, 0], [110.3, 0]].forEach(function (f, i) {
+        var o = c.createOscillator(); o.type = i === 2 ? 'sine' : 'triangle'; o.frequency.value = f[0];
+        var g = c.createGain(); g.gain.value = i === 3 ? 0.25 : 0.5; o.connect(g); g.connect(dFilter); o.start();
+      });
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.045; lg.gain.value = 120; lfo.connect(lg); lg.connect(dFilter.frequency); lfo.start();
+      // wind: gefilterde ruis, volgt de energie op het scherm
+      var len = c.sampleRate * 3, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), b = 0;
+      for (var i = 0; i < len; i++) { b = b * 0.985 + (Math.random() * 2 - 1) * 0.1; d[i] = b; }
+      var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true;
+      var nf = this.nFilter = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 500; nf.Q.value = 0.8;
+      var ng = this.nGain = c.createGain(); ng.gain.value = 0.0; ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start();
+      master.gain.setTargetAtTime(0.9, c.currentTime, 1.5);
+      this.on = true; this.enabled = true; return true;
+    },
+    pitch: function (y) { var i = Math.round((1 - (y - baseY0) / (H * 0.84)) * (this.scale.length - 1)); return this.scale[Math.max(0, Math.min(this.scale.length - 1, i))]; },
+    pan: function (x) { return Math.max(-0.9, Math.min(0.9, (x / W) * 2 - 1)); },
+    voice: function (freq, x, vol, dur, type) {
+      var c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : null;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq * 1.01, t); o.frequency.exponentialRampToValueAtTime(freq, t + 0.12);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      o.connect(g); if (p) { p.pan.value = this.pan(x); g.connect(p); p.connect(this.master); p.connect(this.send); } else { g.connect(this.master); g.connect(this.send); }
+      o.start(t); o.stop(t + dur + 0.1);
+    },
+    onSource: function (s) {
+      if (!this.enabled) return;
+      var f = this.pitch(s.y), vol = Math.min(0.28, 0.1 * s.amp);
+      this.voice(f, s.x, vol, 3.5);
+      this.voice(f * 2.0, s.x, vol * 0.25, 1.8);                   // zachte boventoon
+      if (s.cont) {                                                 // aanhoudende toon voor bewegende bron
+        var c = this.ctx, o = c.createOscillator(), g = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : null, t = c.currentTime;
+        o.type = 'sine'; o.frequency.value = f * 0.5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.9, t + 1.5);
+        o.connect(g); if (p) { g.connect(p); p.connect(this.master); p.connect(this.send); } else { g.connect(this.master); }
+        o.start(t); s.voice = { o: o, g: g, p: p };
+      }
+    },
+    endVoice: function (s) {
+      if (!s.voice) return; var c = this.ctx, t = c.currentTime, v = s.voice; s.voice = null;
+      v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.8); v.o.stop(t + 4);
+    },
+    update: function (e) {
+      if (!this.on) return; var t = this.ctx.currentTime, k = Math.min(1, e / 3);
+      this.nGain.gain.setTargetAtTime(this.enabled ? 0.03 + 0.1 * k : 0, t, 0.4);
+      this.nFilter.frequency.setTargetAtTime(350 + 1400 * k, t, 0.4);
+      this.dFilter.Q.setTargetAtTime(1.5 + 3 * k, t, 0.5);
+      sources.forEach(function (s) { if (s.voice && s.voice.p) s.voice.p.pan.setTargetAtTime(audio.pan(s.x), t, 0.1); });
+    },
+    toggle: function () {
+      this.enabled = !this.enabled;
+      this.master.gain.setTargetAtTime(this.enabled ? 0.9 : 0, this.ctx.currentTime, 0.2);
+      return this.enabled;
+    }
+  };
+
+  // ---------- tekenen ----------
+  var C = 0.55; // golfsnelheid (breedtes per seconde)
+  function disp(x, y, t) {
+    var sum = 0;
+    for (var k = 0; k < sources.length; k++) {
+      var s = sources[k], a = t - s.t0; if (a < 0) continue;
+      var dx = x - s.x, dy = y - s.y, d = Math.sqrt(dx * dx + dy * dy), R = C * W * a, e = d - R;
+      var fade = s.cont ? Math.min(1, a / 1.2) * Math.min(1, (s.life - a) / 1.5) : Math.exp(-a / 1.8);
+      if (fade <= 0.001) continue;
+      var env = s.cont ? (e < 0 ? Math.exp(e / (s.lam * 7)) : Math.exp(-(e * e) / (s.lam * s.lam * 0.5))) : Math.exp(-(e * e) / (s.lam * s.lam * 3.2));
+      sum += s.amp * fade * env * Math.sin(e / s.lam * 6.2832) / Math.sqrt(1 + d / (W * 0.18));
+    }
+    return sum;
+  }
+
+  var last = now();
+  function loop() {
+    var t = now(), dt = Math.min(0.05, t - last); last = t;
+    if ((nextEvent -= dt) < 0) { randomEvent(); nextEvent = 1.4 + rnd() * 3.6; }
+    if (touchSrc) { touchSrc.t0 = t - 0.3; }
+    var e = 0;
+    for (var i = sources.length - 1; i >= 0; i--) {
+      var s = sources[i], a = t - s.t0;
+      s.x += s.vx * dt; if (s.x < 0 || s.x > W) s.vx = -s.vx;
+      if (a > s.life && s !== touchSrc) { audio.endVoice(s); sources.splice(i, 1); }
+      else e += s.amp * (s.cont ? 0.5 : Math.exp(-a / 1.8));
+    }
+    energy += (e - energy) * Math.min(1, dt * 2); audio.update(energy);
+    draw(t);
+    requestAnimationFrame(loop);
+  }
+
+  function draw(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+    var scale = gap * 6, lw = Math.max(1, W / 330);
+    ctx.lineJoin = 'round';
+    for (var r = 0; r < rows; r++) {
+      var by = baseY0 + r * gap, xs = [], ys = [], ms = [];
+      for (var c = 0; c < cols; c++) {
+        var x = c * step, swell = Math.sin(x * 0.012 + t * 0.4 + r * 0.35) * gap * 0.12;
+        var d = disp(x, by, t); xs.push(x); ys.push(by + swell - d * scale); ms.push(Math.abs(d));
+      }
+      // verborgen-lijn: vul onder de lijn zodat de achterste lijnen doorgesneden worden
+      ctx.fillStyle = BG; ctx.beginPath(); ctx.moveTo(0, ys[0]);
+      for (var i = 1; i < cols; i++) ctx.lineTo(xs[i], ys[i]);
+      ctx.lineTo(W, ys[cols - 1] + gap * 3); ctx.lineTo(0, ys[0] + gap * 3); ctx.closePath(); ctx.fill();
+      // lijn in drie kleurtrappen: rustig cyaan -> warm oranje bij veel energie
+      var buckets = [[], [], []];
+      for (i = 1; i < cols; i++) { var m = (ms[i] + ms[i - 1]) * 0.5, b = m < 0.12 ? 0 : (m < 0.35 ? 1 : 2); buckets[b].push(i); }
+      var cols3 = ['rgba(34,211,238,0.55)', 'rgba(150,200,200,0.85)', 'rgba(255,150,30,0.95)'];
+      for (var q = 0; q < 3; q++) {
+        var bl = buckets[q]; if (!bl.length) continue;
+        ctx.strokeStyle = cols3[q]; ctx.lineWidth = lw * (q === 2 ? 1.5 : 1); ctx.beginPath();
+        for (var n = 0; n < bl.length; n++) { var j = bl[n]; ctx.moveTo(xs[j - 1], ys[j - 1]); ctx.lineTo(xs[j], ys[j]); }
+        ctx.stroke();
+      }
+    }
+  }
+
+  // ---------- bediening ----------
+  function pos(e) { return { x: e.clientX, y: e.clientY }; }
+  canvas.addEventListener('pointerdown', function (e) {
+    var p = pos(e); canvas.setPointerCapture(e.pointerId);
+    touchSrc = addSource(p.x, p.y, { cont: true, amp: 0.9 }); touchSrc.life = 9999; touchSrc.vx = 0;
+  });
+  canvas.addEventListener('pointermove', function (e) { if (touchSrc) { var p = pos(e); touchSrc.x = p.x; touchSrc.y = p.y; } });
+  ['pointerup', 'pointercancel'].forEach(function (n) {
+    canvas.addEventListener(n, function () { if (touchSrc) { touchSrc.life = (now() - touchSrc.t0) + 2; touchSrc = null; } });
+  });
+
+  var startEl = document.getElementById('start'), muteEl = document.getElementById('mute');
+  document.getElementById('go').addEventListener('click', function () {
+    var ok = false; try { ok = audio.start(); } catch (e) { ok = false; }
+    if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+    startEl.style.display = 'none'; muteEl.style.display = ok ? 'block' : 'none'; muteEl.textContent = 'Geluid uit';
+  });
+  document.getElementById('nogo').addEventListener('click', function () { startEl.style.display = 'none'; });
+  muteEl.addEventListener('click', function () { muteEl.textContent = audio.toggle() ? 'Geluid uit' : 'Geluid aan'; });
+
+  function keepAwake() { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); }
+  document.addEventListener('visibilitychange', function () {
+    if (!audio.ctx) return;
+    if (document.hidden) audio.ctx.suspend(); else { audio.ctx.resume(); keepAwake(); }
+  });
+  window.addEventListener('resize', build);
+  build(); keepAwake(); randomEvent(); randomEvent(); randomEvent(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
