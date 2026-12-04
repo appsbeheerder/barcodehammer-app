@@ -190,13 +190,15 @@
       ctx.fillStyle = BG; ctx.beginPath(); ctx.moveTo(0, ys[0]);
       for (var i = 1; i < cols; i++) ctx.lineTo(xs[i], ys[i]);
       ctx.lineTo(W, ys[cols - 1] + gap * 3); ctx.lineTo(0, ys[0] + gap * 3); ctx.closePath(); ctx.fill();
-      // lijn in drie kleurtrappen: rustig cyaan -> warm oranje bij veel energie
-      var buckets = [[], [], []];
-      for (i = 1; i < cols; i++) { var m = (ms[i] + ms[i - 1]) * 0.5, b = m < 0.12 ? 0 : (m < 0.35 ? 1 : 2); buckets[b].push(i); }
-      var cols3 = ['rgba(34,211,238,0.55)', 'rgba(150,200,200,0.85)', 'rgba(255,150,30,0.95)'];
-      for (var q = 0; q < 3; q++) {
+      // kleur: elke lijn heeft een eigen tint (verloop dat langzaam meedraait);
+      // hoe sterker de golf, hoe meer de tint opschuift naar warme kleuren en hoe lichter de lijn
+      var TH = [0.05, 0.12, 0.22, 0.35, 0.55], buckets = [[], [], [], [], [], []];
+      for (i = 1; i < cols; i++) { var m = (ms[i] + ms[i - 1]) * 0.5, b = 0; while (b < 5 && m > TH[b]) b++; buckets[b].push(i); }
+      var hue = (190 + (r / rows) * 170 + t * 7) % 360;
+      for (var q = 0; q < 6; q++) {
         var bl = buckets[q]; if (!bl.length) continue;
-        ctx.strokeStyle = cols3[q]; ctx.lineWidth = lw * (q === 2 ? 1.5 : 1); ctx.beginPath();
+        ctx.strokeStyle = 'hsla(' + ((hue - q * 32 + 720) % 360 | 0) + ',' + (72 + q * 5) + '%,' + (52 + q * 6) + '%,' + (0.55 + q * 0.08) + ')';
+        ctx.lineWidth = lw * (1 + q * 0.18); ctx.beginPath();
         for (var n = 0; n < bl.length; n++) { var j = bl[n]; ctx.moveTo(xs[j - 1], ys[j - 1]); ctx.lineTo(xs[j], ys[j]); }
         ctx.stroke();
       }
