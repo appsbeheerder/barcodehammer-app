@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0f2c">
+<meta name="robots" content="noindex">
+<title>Lijnenspel Eric deel 2</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0f2c;overflow:hidden;overscroll-behavior:none}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Wolken van stippen en lijnen met willekeurige bliksem en energiegolven"></canvas>
+<script>
+(function () {
+  'use strict';
+  // Wolken van stippen laden zich op met energie. Op willekeurige momenten volgt een
+  // ontlading: bliksem naar een andere wolk of de grond, of een schokgolf.
+  // ?seed=5 geeft een herhaalbare run.
+  var params = new URLSearchParams(location.search);
+  var seed = params.has('seed') ? (parseInt(params.get('seed'), 10) >>> 0) : (Math.random() * 4294967296) >>> 0;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  var rnd = mulberry32(seed);
+  function gauss() { return (rnd() + rnd() + rnd() + rnd() - 2) / 2; }
+
+  var canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  var W, H, dpr, groundY;
+  var clouds = [], bolts = [], rings = [], flash = 0, nextEvent = 1.5;
+  var touch = null;
+
+  function makeCloud(i, n) {
+    var c = { i: i, ph: [], pts: [], charge: rnd() * 0.5, kick: 0 };
+    for (var k = 0; k < 6; k++) c.ph.push(rnd() * 6.283);
+    c.fx = 0.02 + rnd() * 0.03; c.fy = 0.03 + rnd() * 0.04;
+    c.cx = (i + 0.5) / n; c.cy = 0.2 + rnd() * 0.35;
+    c.rx = 0.15 + rnd() * 0.05; c.ry = 0.05 + rnd() * 0.03;
+    var count = Math.round(90 * (W * H > 400000 ? 1.4 : 1));
+    for (var p = 0; p < count; p++) {
+      var a = rnd() * 6.283, r = Math.sqrt(rnd());
+      // wolkvorm: platte onderkant, bollen bovenop
+      var ox = Math.cos(a) * r, oy = Math.sin(a) * r;
+      if (oy > 0.3) oy = 0.3 + (oy - 0.3) * 0.25;
+      c.pts.push({ ox: ox + gauss() * 0.08, oy: oy + gauss() * 0.08, ph: rnd() * 6.283, x: 0, y: 0, vx: 0, vy: 0 });
+    }
+    return c;
+  }
+  function center(c, t) {
+    return [
+      (c.cx + 0.06 * Math.sin(t * c.fx * 6.283 + c.ph[0]) + 0.03 * Math.sin(t * c.fx * 17 + c.ph[1])) * W,
+      (c.cy + 0.05 * Math.sin(t * c.fy * 6.283 + c.ph[2])) * groundY
+    ];
+  }
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight; groundY = H * 0.9;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    var n = W > H ? 4 : 3;
+    clouds = []; for (var i = 0; i < n; i++) clouds.push(makeCloud(i, n));
+    var t = performance.now() / 1000;
+    clouds.forEach(function (c) { var m = center(c, t); c.pts.forEach(function (p) { p.x = m[0] + p.ox * c.rx * W; p.y = m[1] + p.oy * c.ry * Math.min(W, groundY) * 2; }); });
+  }
+
+  // --- bliksem: midpoint displacement met vertakkingen
+  function bolt(x1, y1, x2, y2, depth) {
+    var pts = [[x1, y1], [x2, y2]], disp = Math.hypot(x2 - x1, y2 - y1) * 0.22;
+    for (var it = 0; it < 6; it++) {
+      var np = [pts[0]];
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i];
+        var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+        var o = (rnd() - 0.5) * disp;
+        np.push([mx - dy / len * o, my + dx / len * o], b);
+      }
+      pts = np; disp *= 0.55;
+    }
+    var out = [{ pts: pts, w: depth ? 1.2 : 2.8, life: 0.45, age: 0 }];
+    if (!depth) for (var k = 0; k < 3; k++) {
+      var s = pts[(pts.length * (0.2 + rnd() * 0.6)) | 0];
+      var ex = s[0] + (rnd() - 0.5) * W * 0.3, ey = Math.min(groundY, s[1] + rnd() * H * 0.25);
+      out = out.concat(bolt(s[0], s[1], ex, ey, 1));
+    }
+    return out;
+  }
+  function discharge(c, t, fx, fy) {
+    var m = fx !== undefined ? [fx, fy] : center(c, t);
+    var tx, ty, others = clouds.filter(function (o) { return o !== c && o.charge < c.charge; });
+    if (others.length && rnd() < 0.55) { var o = others[(rnd() * others.length) | 0], om = center(o, t); tx = om[0]; ty = om[1]; o.charge = Math.min(1, o.charge + 0.35); }
+    else { tx = m[0] + (rnd() - 0.5) * W * 0.3; ty = groundY; }
+    bolts = bolts.concat(bolt(m[0], m[1], tx, ty, 0));
+    flash = 1; c.charge *= 0.15;
+    rings.push({ x: m[0], y: m[1], r: 0, a: 1 });
+    c.kick = 1;
+  }
+  function randomEvent(t) {
+    var c = clouds[(rnd() * clouds.length) | 0], roll = rnd();
+    if (roll < 0.65 || c.charge > 0.8) discharge(c, t);
+    else { var m = center(c, t); rings.push({ x: m[0], y: m[1], r: 0, a: 1 }); c.kick = 1; c.charge = Math.min(1, c.charge + 0.3); }
+  }
+
+  var last = performance.now(), run = true;
+  function loop(now) {
+    if (!run) return;
+    var dt = Math.min(0.033, (now - last) / 1000); last = now; var t = now / 1000;
+
+    if ((nextEvent -= dt) < 0) { randomEvent(t); nextEvent = 1.2 + rnd() * 3.2; }
+    clouds.forEach(function (c) { c.charge = Math.min(1, c.charge + dt * (0.04 + rnd() * 0.01)); c.kick *= Math.exp(-3 * dt); });
+    rings.forEach(function (r) { r.r += dt * 520; r.a -= dt * 1.1; });
+    rings = rings.filter(function (r) { return r.a > 0; });
+    bolts.forEach(function (b) { b.age += dt; });
+    bolts = bolts.filter(function (b) { return b.age < b.life; });
+    flash = Math.max(0, flash - dt * 3.2);
+
+    clouds.forEach(function (c) {
+      var m = center(c, t);
+      c.pts.forEach(function (p) {
+        var hx = m[0] + p.ox * c.rx * W + Math.sin(t * 0.7 + p.ph) * 4, hy = m[1] + p.oy * c.ry * Math.min(W, groundY) * 2 + Math.cos(t * 0.6 + p.ph) * 3;
+        var fx = (hx - p.x) * 6, fy = (hy - p.y) * 6;
+        for (var k = 0; k < rings.length; k++) {
+          var dx = p.x - rings[k].x, dy = p.y - rings[k].y, d = Math.hypot(dx, dy) || 1, e = Math.abs(d - rings[k].r);
+          if (e < 40) { var f = (1 - e / 40) * 2400 * rings[k].a; fx += dx / d * f; fy += dy / d * f; }
+        }
+        if (touch) { var tx = touch.x - p.x, ty = touch.y - p.y, td = Math.hypot(tx, ty) || 1; if (td < 160) { fx += tx / td * 500 * (1 - td / 160); fy += ty / td * 500 * (1 - td / 160); } }
+        p.vx = (p.vx + fx * dt) * Math.exp(-4 * dt); p.vy = (p.vy + fy * dt) * Math.exp(-4 * dt);
+        p.x += p.vx * dt; p.y += p.vy * dt;
+      });
+      if (touch) { var dx = touch.x - m[0], dy = touch.y - m[1]; if (dx * dx + dy * dy < (c.rx * W) * (c.rx * W)) c.charge = Math.min(1, c.charge + dt * 0.5); }
+    });
+    if (touch && touch.fire) { touch.fire = false; var best = null, bd = 1e9; clouds.forEach(function (c) { var m = center(c, t), d = Math.hypot(m[0] - touch.x, m[1] - touch.y); if (d < bd) { bd = d; best = c; } }); if (best) discharge(best, t); }
+
+    draw(t);
+    requestAnimationFrame(loop);
+  }
+
+  function draw(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var g = ctx.createLinearGradient(0, 0, 0, groundY);
+    var f = flash * 40 | 0;
+    g.addColorStop(0, 'rgb(' + (10 + f) + ',' + (15 + f) + ',' + (44 + f * 1.5 | 0) + ')'); g.addColorStop(1, 'rgb(' + (28 + f) + ',' + (20 + f) + ',' + (70 + f) + ')');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, groundY);
+    ctx.fillStyle = '#04030a'; ctx.fillRect(0, groundY, W, H - groundY);
+
+    ctx.globalCompositeOperation = 'lighter';
+    var near = Math.min(W, H) * 0.1, near2 = near * near;
+    clouds.forEach(function (c) {
+      var q = c.charge, pts = c.pts;
+      // lijnen binnen de wolk: koel blauw bij weinig, oranje bij veel energie
+      var col = q > 0.6 ? '255,' + (150 - (q - 0.6) * 150 | 0) + ',30' : '60,200,240';
+      ctx.strokeStyle = 'rgba(' + col + ',' + (0.12 + q * 0.18 + c.kick * 0.25) + ')'; ctx.lineWidth = 0.8 + c.kick; ctx.beginPath();
+      for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) {
+        var dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+        if (dx * dx + dy * dy < near2) { ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); }
+      }
+      ctx.stroke();
+      // energielijnen: opgeladen stippen verbinden met de wolkkern
+      if (q > 0.35) {
+        var m = center(c, t); ctx.strokeStyle = 'rgba(255,140,20,' + ((q - 0.35) * 0.35) + ')'; ctx.lineWidth = 0.7; ctx.beginPath();
+        for (var k = 0; k < pts.length; k += 3) { ctx.moveTo(m[0], m[1]); ctx.lineTo(pts[k].x, pts[k].y); }
+        ctx.stroke();
+      }
+    });
+    // schokgolven
+    rings.forEach(function (r) { ctx.strokeStyle = 'rgba(255,170,60,' + (r.a * 0.6) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 6.2832); ctx.stroke(); });
+    // bliksem
+    bolts.forEach(function (b) {
+      var a = 1 - b.age / b.life; ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(255,150,30,' + (a * 0.5) + ')'; ctx.lineWidth = b.w * 5;
+      ctx.beginPath(); b.pts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke();
+      ctx.strokeStyle = 'rgba(220,250,255,' + a + ')'; ctx.lineWidth = b.w;
+      ctx.beginPath(); b.pts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+
+    // stippen
+    var rad = Math.max(1.5, Math.min(W, H) / 220);
+    clouds.forEach(function (c) {
+      var mix = Math.max(0, c.charge - 0.5) * 2;
+      ctx.fillStyle = mix > 0.3 ? 'rgb(' + (34 + mix * 221 | 0) + ',' + (211 - mix * 40 | 0) + ',' + (238 - mix * 190 | 0) + ')' : '#22d3ee';
+      ctx.beginPath();
+      c.pts.forEach(function (p) { ctx.moveTo(p.x + rad, p.y); ctx.arc(p.x, p.y, rad, 0, 6.2832); });
+      ctx.fill();
+    });
+    if (flash > 0.01) { ctx.fillStyle = 'rgba(200,225,255,' + flash * 0.22 + ')'; ctx.fillRect(0, 0, W, H); }
+  }
+
+  function pos(e) { return { x: e.clientX, y: Math.min(e.clientY, groundY), fire: false }; }
+  canvas.addEventListener('pointerdown', function (e) { touch = pos(e); touch.fire = true; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', function (e) { if (touch) { var f = touch.fire; touch = pos(e); touch.fire = f; } });
+  ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { touch = null; }); });
+
+  function keepAwake() { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); }
+  document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) { last = performance.now(); keepAwake(); requestAnimationFrame(loop); } });
+  window.addEventListener('resize', build);
+  build(); keepAwake(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
