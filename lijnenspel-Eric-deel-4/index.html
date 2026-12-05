@@ -35,7 +35,7 @@
   var rnd = mulberry32(seed);
 
   var canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
-  var W, H, dpr, floorY, dots = [], N = 0, quality = 1, rad = 2;
+  var W, H, dpr, floorY, dots = [], N = 0, quality = 1, rad = 2, gcols = 1, spacing = 10;
   var sources = [], sparks = [], pointers = {}, nextEvent = 0.8, energy = 0, swipeLevel = 0;
   function now() { return performance.now() / 1000; }
 
@@ -45,7 +45,7 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     var target = Math.round(Math.min(2600, (W * floorY) / 190) * quality), aspect = W / floorY;
     var rows = Math.max(8, Math.round(Math.sqrt(target / aspect))), cols = Math.max(8, Math.round(rows * aspect));
-    N = cols * rows; dots = new Array(N);
+    N = cols * rows; gcols = cols; spacing = W / cols; dots = new Array(N);
     var sx = W / cols, sy = floorY / rows;
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++)
       dots[r * cols + c] = { hx: (c + 0.5) * sx, hy: (r + 0.5) * sy, x: (c + 0.5) * sx, y: (r + 0.5) * sy, f: 0, ph: rnd() * 6.283 };
@@ -53,9 +53,11 @@
   }
 
   // ---------- energiebronnen ----------
+  var KINDS = ['ring', 'plane', 'spiral', 'star', 'swirl', 'lattice'];
   function addSource(x, y, o) {
     o = o || {};
-    var s = { x: x, y: y, t0: now(), amp: o.amp || 0.6 + rnd() * 0.8, lam: W * (0.05 + rnd() * 0.07), cont: !!o.cont,
+    var kind = o.kind || KINDS[(rnd() * KINDS.length) | 0], ang = o.angle !== undefined ? o.angle : rnd() * 6.283;
+    var s = { kind: kind, ux: Math.cos(ang), uy: Math.sin(ang), arms: (rnd() < 0.5 ? -1 : 1) * (2 + ((rnd() * 3) | 0)), petals: 4 + ((rnd() * 5) | 0), spin: (rnd() - 0.5) * 0.8, x: x, y: y, t0: now(), amp: o.amp || 0.6 + rnd() * 0.8, lam: W * (0.05 + rnd() * 0.07), cont: !!o.cont,
       life: o.life || (o.cont ? 7 + rnd() * 6 : 3 + rnd() * 2), vx: o.cont ? (rnd() - 0.5) * W * 0.05 : 0, voice: null };
     if (sources.length >= 14) { var old = sources.shift(); audio.endVoice(old); }
     sources.push(s); return s;
@@ -144,18 +146,44 @@
   };
 
   // ---------- veld: som van golven van alle bronnen ----------
-  var C = 0.5;
-  var AMP;
+  var C = 0.5, AMP;
+  // Elk patroon geeft een scalaire waarde v (voor kleur) en een richting waarlangs de stip verschuift.
+  // De verschuivingen van alle bronnen worden opgeteld, zodat de patronen met elkaar interfereren.
   function field(d, t) {
     var fx = 0, fy = 0, f = 0;
     for (var k = 0; k < sources.length; k++) {
       var s = sources[k], a = t - s.t0; if (a < 0) continue;
-      var dx = d.hx - s.x, dy = d.hy - s.y, dist = Math.sqrt(dx * dx + dy * dy) || 1, R = C * W * a, e = dist - R;
+      var dx = d.hx - s.x, dy = d.hy - s.y, dist = Math.sqrt(dx * dx + dy * dy) || 1, R = C * W * a;
       var fade = s.cont ? Math.min(1, a / 1.2) * Math.min(1, (s.life - a) / 1.5) : Math.exp(-a / 1.6);
       if (fade <= 0.001) continue;
-      var env = s.cont ? (e < 0 ? Math.exp(e / (s.lam * 7)) : Math.exp(-(e * e) / (s.lam * s.lam * 0.5))) : Math.exp(-(e * e) / (s.lam * s.lam * 3));
-      var v = s.amp * fade * env * Math.sin(e / s.lam * 6.2832) / Math.sqrt(1 + dist / (W * 0.18));
-      f += v; fx += dx / dist * v; fy += dy / dist * v;   // radiale verplaatsing: vectoren tellen op = interferentie
+      var e, v, vx, vy, lam = s.lam, decay = 1 / Math.sqrt(1 + dist / (W * 0.18)), env;
+      switch (s.kind) {
+        case 'plane':   // vlakke golffronten, dwars verschuivend
+          var pr = dx * s.ux + dy * s.uy, q = -dx * s.uy + dy * s.ux; e = pr - R;
+          env = (s.cont ? (e < 0 ? Math.exp(e / (lam * 7)) : Math.exp(-(e * e) / (lam * lam * 0.5))) : Math.exp(-(e * e) / (lam * lam * 3))) * Math.exp(-(q * q) / (W * W * 0.12));
+          v = s.amp * fade * env * Math.sin(e / lam * 6.2832); vx = -s.uy * v; vy = s.ux * v; break;
+        case 'spiral': {   // spiraalarmen: fase draait mee met de hoek
+          e = dist - R; var th = Math.atan2(dy, dx);
+          env = s.cont ? (e < 0 ? Math.exp(e / (lam * 7)) : Math.exp(-(e * e) / (lam * lam * 0.5))) : Math.exp(-(e * e) / (lam * lam * 6));
+          v = s.amp * fade * env * decay * Math.sin(e / lam * 6.2832 + s.arms * th - t * s.spin * 3);
+          vx = (dx * 0.5 - dy * 0.87) / dist * v; vy = (dy * 0.5 + dx * 0.87) / dist * v; break; }
+        case 'star': {     // bloemblad-/sterpatroon: golf met hoekmodulatie
+          e = dist - R; var th2 = Math.atan2(dy, dx);
+          env = s.cont ? (e < 0 ? Math.exp(e / (lam * 7)) : Math.exp(-(e * e) / (lam * lam * 0.5))) : Math.exp(-(e * e) / (lam * lam * 6));
+          v = s.amp * fade * env * decay * Math.sin(e / lam * 6.2832) * Math.cos(s.petals * th2 + t * s.spin);
+          vx = dx / dist * v; vy = dy / dist * v; break; }
+        case 'swirl':      // wervel: tangentiele verplaatsing
+          e = dist - R; env = s.cont ? (e < 0 ? Math.exp(e / (lam * 7)) : Math.exp(-(e * e) / (lam * lam * 0.5))) : Math.exp(-(e * e) / (lam * lam * 6));
+          v = s.amp * fade * env * decay * Math.sin(e / lam * 6.2832 * 0.7); vx = -dy / dist * v * 1.4; vy = dx / dist * v * 1.4; break;
+        case 'lattice': {  // ruitpatroon: staande golf in twee richtingen
+          e = dist - R; env = e < 0 ? Math.exp(e / (lam * (s.cont ? 8 : 3))) : Math.exp(-(e * e) / (lam * lam * 0.6));
+          var cx = Math.sin(dx / lam * 6.2832 * 0.8 + t * s.spin), cy = Math.sin(dy / lam * 6.2832 * 0.8 - t * s.spin);
+          v = s.amp * fade * env * cx * cy * 1.6; vx = v * 0.7; vy = v * 0.7; break; }
+        default:        // 'ring': cirkelgolf, radiaal
+          e = dist - R; env = s.cont ? (e < 0 ? Math.exp(e / (lam * 7)) : Math.exp(-(e * e) / (lam * lam * 0.5))) : Math.exp(-(e * e) / (lam * lam * 3));
+          v = s.amp * fade * env * decay * Math.sin(e / lam * 6.2832); vx = dx / dist * v; vy = dy / dist * v;
+      }
+      f += v; fx += vx; fy += vy;
     }
     d.f = f; d.tx = d.hx + fx * AMP; d.ty = d.hy + fy * AMP;
   }
@@ -183,44 +211,55 @@
   var frames = 0, fpsT = now();
 
   // ---------- tekenen ----------
-  var HB = 12;
+  // ton-sur-ton: één tint (die heel langzaam verschuift); alleen lichtheid en verzadiging verschillen per stip
+  var LB = 8, HUE0 = rnd() * 6.283;
   function draw(t) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var g = ctx.createLinearGradient(0, 0, 0, floorY); g.addColorStop(0, '#2a1457'); g.addColorStop(1, '#170d3a');
+    var base = 215 + 70 * Math.sin(t * 0.045 + HUE0);   // groenblauw - blauw - violet, zodat de rode lijnen afsteken
+    var g = ctx.createLinearGradient(0, 0, 0, floorY);
+    g.addColorStop(0, 'hsl(' + base + ',45%,17%)'); g.addColorStop(1, 'hsl(' + base + ',50%,9%)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, floorY); ctx.fillStyle = '#04030a'; ctx.fillRect(0, floorY, W, H - floorY);
-    var tier = [[], []], bucketsL = [], i, b;
-    for (b = 0; b < HB; b++) { tier[0].push([]); tier[1].push([]); bucketsL.push([]); }
-    for (var n = 0; n < N; n++) {
-      var d = dots[n], hue = (t * 22 + d.f * 130 + d.hx / W * 110 + d.hy / floorY * 70 + d.ph * 1.5) % 360; if (hue < 0) hue += 360;
-      b = (hue / (360 / HB)) | 0; var big = Math.abs(d.f) > 0.25 ? 1 : 0;
-      tier[big][b].push(d);
-      if (Math.abs(d.f) > 0.08) bucketsL[b].push(d);
+    var tier = [[], []], b, i, n, d;
+    for (b = 0; b < LB; b++) { tier[0].push([]); tier[1].push([]); }
+    for (n = 0; n < N; n++) {
+      d = dots[n];
+      var q = 0.5 + d.f * 0.9 + Math.sin(d.hx * 0.011 + d.hy * 0.014 + t * 0.35) * 0.1;
+      b = Math.max(0, Math.min(LB - 1, (q * LB) | 0)); tier[Math.abs(d.f) > 0.25 ? 1 : 0][b].push(d);
     }
-    // rekbundels van thuispositie naar stip
-    ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 0.8;
-    for (b = 0; b < HB; b++) {
-      var L = bucketsL[b]; if (!L.length) continue;
-      ctx.strokeStyle = 'hsla(' + (b * 30 + 15) + ',90%,60%,0.3)'; ctx.beginPath();
-      for (i = 0; i < L.length; i++) { ctx.moveTo(L[i].hx, L[i].hy); ctx.lineTo(L[i].x, L[i].y); }
-      ctx.stroke();
+    // dunne rode lijnen: stip aan thuispositie en aan zijn buren (zoals deel 1)
+    ctx.lineWidth = 0.6;
+    ctx.strokeStyle = 'rgba(240,50,50,0.38)'; ctx.beginPath();
+    var lim = spacing * 2.6, lim2 = lim * lim;
+    for (n = 0; n < N; n++) {
+      d = dots[n]; if (Math.abs(d.f) < 0.06) continue;
+      var nb = [n + 1, n + gcols];
+      for (var z = 0; z < 2; z++) {
+        var m = nb[z]; if (m >= N || (z === 0 && (n % gcols) === gcols - 1)) continue;
+        var o = dots[m]; if (Math.abs(o.f) < 0.06) continue;
+        var ex = d.x - o.x, ey = d.y - o.y; if (ex * ex + ey * ey < lim2) { ctx.moveTo(d.x, d.y); ctx.lineTo(o.x, o.y); }
+      }
     }
-    ctx.globalCompositeOperation = 'source-over';
-    for (var T = 0; T < 2; T++) for (b = 0; b < HB; b++) {
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(240,50,50,0.72)'; ctx.beginPath();
+    for (n = 0; n < N; n++) { d = dots[n]; if (Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy) > 0.8) { ctx.moveTo(d.hx, d.hy); ctx.lineTo(d.x, d.y); } }
+    ctx.stroke();
+    // stippen
+    for (var T = 0; T < 2; T++) for (b = 0; b < LB; b++) {
       var arr = tier[T][b]; if (!arr.length) continue;
-      var r = rad * (T ? 1.55 : 1); ctx.fillStyle = 'hsl(' + (b * 30 + 15) + ',88%,' + (T ? 68 : 58) + '%)'; ctx.beginPath();
+      var r = rad * (T ? 1.5 : 1);
+      ctx.fillStyle = 'hsl(' + ((base + (b - LB / 2) * 3.5 + 360) % 360 | 0) + ',' + (55 + b * 4) + '%,' + (30 + b * 7) + '%)'; ctx.beginPath();
       for (i = 0; i < arr.length; i++) { ctx.moveTo(arr[i].x + r, arr[i].y); ctx.arc(arr[i].x, arr[i].y, r, 0, 6.2832); }
       ctx.fill();
     }
-    // vonken van aanraking
+    // vonken van aanraking, in dezelfde tint
     ctx.globalCompositeOperation = 'lighter';
-    for (i = 0; i < sparks.length; i++) { var sp = sparks[i], a = Math.max(0, sp.life / sp.max); ctx.fillStyle = 'hsla(' + sp.hue + ',95%,65%,' + a + ')'; ctx.beginPath(); ctx.arc(sp.x, sp.y, 1.5 + 2.5 * a, 0, 6.2832); ctx.fill(); }
+    for (i = 0; i < sparks.length; i++) { var sp = sparks[i], a = Math.max(0, sp.life / sp.max); ctx.fillStyle = 'hsla(' + (base | 0) + ',70%,62%,' + a + ')'; ctx.beginPath(); ctx.arc(sp.x, sp.y, 1.5 + 2.5 * a, 0, 6.2832); ctx.fill(); }
     ctx.globalCompositeOperation = 'source-over';
     // spiegeling in de vloer
     ctx.save(); ctx.beginPath(); ctx.rect(0, floorY, W, H - floorY); ctx.clip(); ctx.globalAlpha = 0.28;
-    for (b = 0; b < HB; b++) {
-      var m0 = tier[0][b], m1 = tier[1][b]; if (!m0.length && !m1.length) continue;
-      ctx.fillStyle = 'hsl(' + (b * 30 + 15) + ',88%,58%)'; ctx.beginPath();
-      [m0, m1].forEach(function (arr) { for (var j = 0; j < arr.length; j++) { var my = floorY + (floorY - arr[j].y) * 0.5; if (my > H) continue; ctx.moveTo(arr[j].x + rad, my); ctx.arc(arr[j].x, my, rad, 0, 6.2832); } });
+    for (b = 0; b < LB; b++) {
+      ctx.fillStyle = 'hsl(' + ((base + (b - LB / 2) * 3.5 + 360) % 360 | 0) + ',' + (55 + b * 4) + '%,' + (30 + b * 7) + '%)'; ctx.beginPath();
+      [tier[0][b], tier[1][b]].forEach(function (arr) { for (var j = 0; j < arr.length; j++) { var my = floorY + (floorY - arr[j].y) * 0.5; if (my > H) continue; ctx.moveTo(arr[j].x + rad, my); ctx.arc(arr[j].x, my, rad, 0, 6.2832); } });
       ctx.fill();
     }
     ctx.restore();
@@ -236,7 +275,7 @@
     var p = pos(e), t = now(); canvas.setPointerCapture(e.pointerId);
     pointers[e.pointerId] = { x: p.x, y: p.y, lx: p.x, ly: p.y, lt: t, ln: 0 };
     addSource(p.x, p.y, { amp: 1.5, life: 3.5 }); swipeLevel = Math.max(swipeLevel, 0.5);
-    spark(p.x, p.y, 28, hueAt(p.x, p.y, t), 2.2);
+    spark(p.x, p.y, 28, 0, 2.2);
     if (audio.on) { audio.thump(p.x, 0.32); audio.pluck(audio.pitch(p.y), p.x, 0.22, 3.2, 0.3); audio.pluck(audio.pitch(p.y, 2), p.x, 0.1, 2, 0.15); }
   });
   canvas.addEventListener('pointermove', function (e) {
@@ -245,8 +284,8 @@
     swipeLevel = Math.max(swipeLevel, Math.min(1, dist / dtt / 1400));
     if (dist > Math.min(W, H) * 0.06) {                       // vegen: golf per stukje weg
       var speed = Math.min(1.5, dist / dtt / 900);
-      addSource(p.x, p.y, { amp: 0.6 + speed * 0.7, life: 2.4 });
-      spark(p.x, p.y, 5, hueAt(p.x, p.y, t), 1 + speed);
+      addSource(p.x, p.y, { amp: 0.6 + speed * 0.7, life: 2.4, kind: (rnd() < 0.55 ? 'plane' : KINDS[(rnd() * KINDS.length) | 0]), angle: Math.atan2(dy, dx) });
+      spark(p.x, p.y, 5, 0, 1 + speed);
       if (audio.on && t - q.ln > 0.08) { q.ln = t; audio.pluck(audio.pitch(p.y), p.x, 0.09 + speed * 0.1, 1.2 + (1 - speed) * 1.6, 0.15 + speed * 0.5); }
       q.lx = p.x; q.ly = p.y; q.lt = t;
     }
