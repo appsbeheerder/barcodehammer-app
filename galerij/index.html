@@ -52,6 +52,13 @@
   .meta b{font-weight:500;color:var(--cyan)}
   .enter{display:inline-block;margin-top:22px;color:var(--ink);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ember);padding-bottom:4px;transition:letter-spacing .4s,color .4s}
   .work:hover .enter,.work:focus-visible .enter{letter-spacing:.3em;color:var(--ember)}
+  .artist{max-width:1100px;margin:0 auto;padding:72px 24px 56px;display:grid;gap:22px;grid-template-columns:1fr;border-top:1px solid rgba(255,255,255,.06)}
+  .artist .k{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);margin:0}
+  .artist h2{margin:0;font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(1.9rem,5vw,3rem);line-height:1.1}
+  .artist p{margin:0;color:var(--dim);font-family:var(--serif);font-size:1.12rem;line-height:1.8;max-width:34em}
+  .artist a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ember);padding-bottom:2px}
+  .artist a:hover{color:var(--ember)}
+  @media (min-width:820px){.artist{grid-template-columns:minmax(260px,380px) 1fr;gap:72px;align-items:start}}
   footer{max-width:1100px;margin:0 auto;padding:40px 24px max(56px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.06);color:var(--faint);font-size:.88rem;font-family:var(--serif);font-style:italic}
   footer p{margin:0 0 6px;max-width:40em}
   @media (prefers-reduced-motion:reduce){.work{opacity:1;transform:none;transition:none}.frame,.frame img,.enter{transition:none}html{scroll-behavior:auto}}
@@ -125,6 +132,14 @@
     </div>
   </a>
 </main>
+
+<section class="artist" id="kunstenaar">
+  <div><p class="k">De kunstenaar</p><h2>Eric M. Kok<br>&mdash; Eric de Magi&euml;r</h2></div>
+  <div>
+    <p>Eric maakt velden waarin toeval, beweging en geluid met elkaar praten. Hij bouwt ze zo dat ze nooit twee keer hetzelfde verlopen, en dat jij er met een tik of een veeg van je vinger deel van wordt: je kijkt niet alleen, je beroert het veld.</p>
+    <p style="margin-top:18px">Vragen of een gesprek over de installaties? Schrijf naar <a href="mailto:appsbeheerder@lichtgolf.nl">appsbeheerder@lichtgolf.nl</a>.</p>
+  </div>
+</section>
 
 <footer>
   <p>Alle vijf de installaties hebben geluid. Het begint pas nadat je tikt op &ldquo;Start met geluid&rdquo;, en je kunt het altijd weer stil maken.</p>
