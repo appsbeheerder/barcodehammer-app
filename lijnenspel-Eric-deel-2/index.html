@@ -214,9 +214,9 @@
         var len = dur * (0.3 + rnd() * 0.5), v = vol * (i === 0 ? 1 : 0.35 + rnd() * 0.6), s = c.createBufferSource();
         s.buffer = this.noiseBuf; s.loop = true; s.loopEnd = this.noiseLen / c.sampleRate;
         var f = c.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(380 + rnd() * 250, t + at); f.frequency.exponentialRampToValueAtTime(260, t + at + len);
-        var g = c.createGain(); g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(v, t + at + 0.12 + rnd() * 0.25); g.gain.exponentialRampToValueAtTime(0.002, t + at + len * 0.85); g.gain.linearRampToValueAtTime(0, t + at + len + 0.4);
-        s.connect(f); f.connect(g); this.route(g, x + (rnd() - 0.5) * W * 0.4, 0.5); s.start(t + at, rnd() * 1.5); s.stop(t + at + len + 0.6);
-        at += len * (0.35 + rnd() * 0.4);
+        var g = c.createGain(); g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(v, t + at + 0.12 + rnd() * 0.25); g.gain.linearRampToValueAtTime(v * 0.45, t + at + len * 0.5); g.gain.linearRampToValueAtTime(v * 0.1, t + at + len * 0.9); g.gain.linearRampToValueAtTime(0, t + at + len + 0.6);   // lineair: blijft hoorbaar tot het eind, geen gat
+        s.connect(f); f.connect(g); this.route(g, x + (rnd() - 0.5) * W * 0.4, 0.5); s.start(t + at, rnd() * 1.5); s.stop(t + at + len + 0.8);
+        at += len * (0.3 + rnd() * 0.3);
       }
     },
     crack: function (x, vol, d0) {
@@ -234,7 +234,7 @@
     ring: function (m, k) { if (!this.on) return; this.whoosh(150, 520, 1.8, 0.1 * (k || 1), m[0], 0, 0.5); this.thunder(m[0], 0.12 * (k || 1), 1.6, 0.1); },
     hit: function (m) { if (!this.on) return; this.thunder(m[0], 0.12, 1.1, 0); this.whoosh(500, 1400, 0.6, 0.025, m[0], 0, 0.3); },
     burst: function (m) {
-      if (!this.on) return; this.crack(m[0], 0.07); this.thunder(m[0], 0.26, 5.5, 0.08); this.thunder(m[0] + (rnd() - 0.5) * W * 0.6, 0.09, 6, 3 + rnd() * 2); this.thunder(m[0] + (rnd() - 0.5) * W * 0.6, 0.05, 6, 7 + rnd() * 3); this.whoosh(1800, 250, 2.4, 0.05, m[0], 0.05, 0.2);
+      if (!this.on) return; this.crack(m[0], 0.07); this.thunder(m[0], 0.26, 5.5, 0.08); this.thunder(m[0] + (rnd() - 0.5) * W * 0.6, 0.1, 5, 2 + rnd()); this.thunder(m[0] + (rnd() - 0.5) * W * 0.6, 0.07, 5, 4.5 + rnd() * 1.5); this.thunder(m[0] + (rnd() - 0.5) * W * 0.6, 0.05, 6, 7.5 + rnd() * 2); this.whoosh(1800, 250, 2.4, 0.05, m[0], 0.05, 0.2);
     },
     birth: function (m) { if (!this.on) return; this.whoosh(250, 800, 3, 0.05, m[0], 0, 0.7); },
     update: function (t) {

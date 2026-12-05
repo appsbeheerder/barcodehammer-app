@@ -79,6 +79,12 @@ Verzoek: *rustig vibrato, behalve als alles uit elkaar spat.*
    windbed dat ca. 10 s langzaam wegtrekt (`afterHeat`, tijdconstante ~10 s; wind-
    basis iets hoger, 0,003). Piek 0,29 bij `?fragiel=1`, 0,9 % onder 100 Hz.
    Hoe natuurlijk het klinkt moet op een telefoon beoordeeld worden.
+6. **Feedback: vlak voor het einde van de explosie een stuk zonder geluid.** Oorzaak:
+   de donderrollen hadden een exponentiële uitloop die het grootste deel van de tijd
+   onhoorbaar zacht was. Nu lineaire uitloop (45 % op halve lengte, 10 % op 90 %, dan
+   naar 0), rollen overlappen meer en er komen drie verre rollen (na ca. 2–3, 4,5–6
+   en 7,5–9,5 s). Gemeten over 40 s met `?fragiel=1` (RMS per 250 ms): geen enkel
+   moment stil; het laagste niveau tijdens uiteenspatten is ca. 2× de rust-achtergrond.
 
 ### Metingen (headless Chromium, Playwright)
 Deel 2, `?seed=5` en `?fragiel=1`: geen scriptfouten, geen clipping,
