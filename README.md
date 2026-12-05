@@ -15,6 +15,11 @@ Live op <https://appsbeheerder.github.io/barcodehammer-app/>.
 Statische HTML, geen buildstap. `.nojekyll` zorgt dat GitHub Pages de bestanden
 ongewijzigd serveert.
 
+## Lijnenspel Eric
+
+Vijf interactieve installaties met geluid en een galerij: zie [LIJNENSPEL.md](LIJNENSPEL.md)
+(werking, ontwerpregels voor het geluid en de geschiedenis van de aanpassingen).
+
 ## Herkomst
 
 Deze repository bevat **alleen de website**. De broncode van de app staat in een
