@@ -10,7 +10,7 @@ HTML/JS, geen buildstap, elk deel is één bestand `index.html`.
 | 3 | `lijnenspel-Eric-deel-3/` | Gegolfde horizontale lijnen met interferentie | soundscape |
 | 4 | `lijnenspel-Eric-deel-4/` | Verkleurende stippen, patronen, dunne rode lijnen | soundscape, reageert op aanraken/vegen |
 | 5 | `lijnenspel-Eric-deel-5/` | Stippen die uitvergroten en vervagen, kosmisch | kosmische soundscape |
-| – | `galerij/` | Overzichtspagina met thumbnails (`deel-N.jpg`) | – |
+| – | `galerij/` | “Interactieve kunst installaties”: donkere kunstgalerij met opening (stippenveld dat naar een lichtpunt wordt gezogen, volgt vinger/muis) en vijf werken aan de wand met beschrijvende teksten | – |
 
 ## URL-parameters
 
