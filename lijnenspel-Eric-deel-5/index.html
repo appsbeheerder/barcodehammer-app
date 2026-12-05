@@ -36,6 +36,7 @@
   function now() { return performance.now() / 1000; }
 
   var canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  var cosC = document.createElement('canvas'), cos = cosC.getContext('2d');
   var bgC = document.createElement('canvas'), bg = bgC.getContext('2d');
   var mkC = document.createElement('canvas'), mk = mkC.getContext('2d');
   var W, H, dpr, BS = 0.5, dots = [], N = 0, gcols = 1, rad = 2, quality = 1;
@@ -46,8 +47,8 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    bgC.width = mkC.width = Math.max(2, Math.round(W * BS)); bgC.height = mkC.height = Math.max(2, Math.round(H * BS));
-    var target = Math.round(Math.min(2400, (W * H) / 200) * quality), aspect = W / H;
+    cosC.width = bgC.width = mkC.width = Math.max(2, Math.round(W * BS)); cosC.height = bgC.height = mkC.height = Math.max(2, Math.round(H * BS));
+    var target = Math.round(Math.min(1800, (W * H) / 240) * quality), aspect = W / H;
     var rows = Math.max(8, Math.round(Math.sqrt(target / aspect))), cols = Math.max(8, Math.round(rows * aspect));
     N = cols * rows; gcols = cols; dots = new Array(N);
     var sx = W / cols, sy = H / rows;
@@ -87,7 +88,7 @@
     scale: [110, 123.47, 138.59, 164.81, 185, 220, 246.94, 277.18, 329.63, 369.99, 440, 493.88, 554.37, 659.25, 739.99, 880],
     start: function () {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-      var c = this.ctx = new AC(), master = this.master = c.createGain(); master.gain.value = 0;
+      var c = this.ctx = new AC({ latencyHint: 'playback' }), master = this.master = c.createGain(); master.gain.value = 0;
       var comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 24; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.35;
       var outG = c.createGain(); outG.gain.value = 0.7;
       var an = c.createAnalyser(); an.fftSize = 512; if (params.has('test')) window.__an = an;
@@ -167,15 +168,15 @@
     },
     twinkle: function () {
       if (!this.enabled) return; var f = this.scale[8 + ((rnd() * 8) | 0)] * (rnd() < 0.4 ? 2 : 1), x = rnd() * W;
-      this.tone('sine', f, f, 0, 0.01, 2.4, 0.035, x, 1); this.tone('sine', f * 2.76, f * 2.76, 0, 0.005, 0.9, 0.01, x, 1);
+      this.tone('sine', f, f, 0, 0.03, 2.4, 0.035, x, 1); this.tone('sine', f * 2.76, f * 2.76, 0, 0.03, 0.9, 0.01, x, 1);
     },
     boom: function (x, y) {
-      if (!this.enabled) return; this.tone('sine', 190, 105, 0, 0.01, 1.4, 0.16, x, 0.5); this.whoosh(150, 900, 1.2, 0.07, x);
+      if (!this.enabled) return; this.tone('sine', 190, 105, 0, 0.03, 1.4, 0.16, x, 0.5); this.whoosh(150, 900, 1.2, 0.07, x);
     },
     ping: function (x, y, speed) {
       if (!this.enabled) return; var f = this.pitch(y);
-      this.tone('sine', f, f, 0, 0.005, 2.2 + (1 - speed) * 1.5, 0.07 + speed * 0.07, x, 1);
-      this.tone('sine', f * 2.76, f * 2.76, 0, 0.003, 0.7, 0.02 + speed * 0.04, x, 1);
+      this.tone('sine', f, f, 0, 0.02, 2.2 + (1 - speed) * 1.5, 0.07 + speed * 0.07, x, 1);
+      this.tone('sine', f * 2.76, f * 2.76, 0, 0.025, 0.7, 0.02 + speed * 0.04, x, 1);
     },
     voiceStart: function (x, y) {
       if (!this.on) return null; var c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain(), v = c.createOscillator(), vg = c.createGain();
@@ -201,7 +202,7 @@
   // ---------- achtergrond: bewegend heelal (op halve resolutie) ----------
   function baseHue(t) { return 240 + 55 * Math.sin(t * 0.04 + HUE0); }
   function drawCosmos(t) {
-    var h = baseHue(t), b = bg;
+    var h = baseHue(t), b = cos;
     b.setTransform(BS, 0, 0, BS, 0, 0); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1;
     var g = b.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'hsl(' + h + ',60%,6%)'); g.addColorStop(1, 'hsl(' + (h + 40) + ',65%,9%)');
     b.fillStyle = g; b.fillRect(0, 0, W, H);
@@ -217,30 +218,36 @@
     var gx = W * (0.5 + 0.08 * Math.sin(t * 0.03)), gy = H * (0.46 + 0.05 * Math.cos(t * 0.027)), R = Math.min(W, H) * 0.62, tilt = 0.55 + 0.2 * Math.sin(t * 0.02), cs = Math.cos(tilt), sn = Math.sin(tilt);
     var core = b.createRadialGradient(gx, gy, 0, gx, gy, R * 0.28); core.addColorStop(0, 'hsla(' + (h + 150) + ',80%,82%,0.5)'); core.addColorStop(1, 'hsla(' + h + ',70%,50%,0)');
     b.fillStyle = core; b.fillRect(gx - R * 0.3, gy - R * 0.3, R * 0.6, R * 0.6);
-    for (i = 0; i < galaxy.length; i++) {
-      var p = galaxy[i], th = p.th + t * (0.35 / (0.25 + p.r)) * 0.18, ex = Math.cos(th) * p.r * R, ey = Math.sin(th) * p.r * R * 0.5;
-      var x = gx + ex * cs - ey * sn, y = gy + ex * sn + ey * cs;
-      b.fillStyle = 'hsla(' + (h + 120 + p.w * 80) + ',70%,' + (68 + p.w * 25) + '%,' + (p.a * (0.6 + 0.4 * Math.sin(t * 2 + i))) + ')';
-      b.fillRect(x, y, p.s, p.s);
+    for (var gk = 0; gk < 6; gk++) {
+      b.fillStyle = 'hsla(' + (h + 120 + gk * 14) + ',70%,' + (68 + gk * 4) + '%,' + (0.5 + 0.35 * Math.sin(t * 1.7 + gk * 1.3)) + ')'; b.beginPath();
+      for (i = gk; i < galaxy.length; i += 6) {
+        var p = galaxy[i], th = p.th + t * (0.35 / (0.25 + p.r)) * 0.18, ex = Math.cos(th) * p.r * R, ey = Math.sin(th) * p.r * R * 0.5;
+        b.rect(gx + ex * cs - ey * sn, gy + ex * sn + ey * cs, p.s, p.s);
+      }
+      b.fill();
     }
-    // sterren met schittering
-    for (i = 0; i < stars.length; i++) {
-      var s = stars[i]; s.x -= s.v * 0.016; if (s.x < -2) { s.x = W + 2; s.y = rnd() * H; }
-      b.fillStyle = 'rgba(235,240,255,' + (0.35 + 0.65 * Math.abs(Math.sin(t * s.tw + s.ph))) + ')'; b.fillRect(s.x, s.y, s.s, s.s);
+    for (var sk = 0; sk < 5; sk++) {
+      b.fillStyle = 'rgba(235,240,255,' + (0.35 + 0.65 * Math.abs(Math.sin(t * (1 + sk * 0.7) + sk))) + ')'; b.beginPath();
+      for (i = sk; i < stars.length; i += 5) {
+        var st2 = stars[i]; st2.x -= st2.v * cdt; if (st2.x < -2) { st2.x = W + 2; st2.y = rnd() * H; }
+        b.rect(st2.x, st2.y, st2.s, st2.s);
+      }
+      b.fill();
     }
     // vallende sterren
-    if (rnd() < 0.006) shooters.push({ x: rnd() * W, y: rnd() * H * 0.6, vx: -(220 + rnd() * 240), vy: 90 + rnd() * 120, life: 0.9 });
+    if (rnd() < 0.006 * cdt / 0.016) shooters.push({ x: rnd() * W, y: rnd() * H * 0.6, vx: -(220 + rnd() * 240), vy: 90 + rnd() * 120, life: 0.9 });
     for (i = shooters.length - 1; i >= 0; i--) {
-      var q = shooters[i]; q.x += q.vx * 0.016; q.y += q.vy * 0.016; q.life -= 0.016; if (q.life <= 0) { shooters.splice(i, 1); continue; }
+      var q = shooters[i]; q.x += q.vx * cdt; q.y += q.vy * cdt; q.life -= cdt; if (q.life <= 0) { shooters.splice(i, 1); continue; }
       b.strokeStyle = 'rgba(255,255,255,' + q.life + ')'; b.lineWidth = 1.6; b.beginPath(); b.moveTo(q.x, q.y); b.lineTo(q.x - q.vx * 0.09, q.y - q.vy * 0.09); b.stroke();
     }
     b.globalCompositeOperation = 'source-over';
   }
 
   // ---------- hoofdlus ----------
-  var last = now(), frames = 0, fpsT = now();
+  var last = now(), frames = 0, fpsT = now(), cdt = 0.03, lastCos = 0, cosTick = 0;
   function loop() {
-    var t = now(), dt = Math.min(0.05, t - last); last = t;
+    var t = now(); if (t - last < 0.028) { requestAnimationFrame(loop); return; }
+    var dt = Math.min(0.05, t - last); last = t;
     if ((nextEvent -= dt) < 0 && events.filter(function (e) { return e.big; }).length < 3) { randomEvent(); nextEvent = 3.5 + rnd() * 4.5; }
     if ((nextTwinkle -= dt) < 0) { audio.on && audio.twinkle(); nextTwinkle = 2 + rnd() * 4; }
     swipeLevel *= Math.exp(-dt * 3); var act = 0;
@@ -272,14 +279,17 @@
       d.x = d.hx + tx + d.ox; d.y = d.hy + ty + d.oy;
     }
     draw(t, st); requestAnimationFrame(loop);
-    frames++; if (t - fpsT > 3) { var fps = frames / (t - fpsT); frames = 0; fpsT = t; if (fps < 38 && quality > 0.35) { quality *= 0.8; build(); } }
+    frames++; if (t - fpsT > 3) { var fps = frames / (t - fpsT); frames = 0; fpsT = t; if (fps < 24 && quality > 0.35) { quality *= 0.8; build(); } }
   }
 
   var LV = 8, TI = 3;
   function draw(t, st) {
     var h = baseHue(t), i, n, d;
     // achtergrond alleen zichtbaar waar de cirkels de stippen laten vervagen
-    drawCosmos(t);
+    cosTick++; var active = st.length > 0 || swipeLevel > 0.05;
+    var refresh = active ? true : cosTick % 5 === 0;
+    if (refresh) { cdt = Math.min(0.2, t - lastCos); lastCos = t; drawCosmos(t); }
+    if (active || refresh) {
     mk.setTransform(BS, 0, 0, BS, 0, 0); mk.globalCompositeOperation = 'source-over'; mk.clearRect(0, 0, W, H);
     mk.fillStyle = 'rgba(255,255,255,0.05)'; mk.fillRect(0, 0, W, H);
     for (i = 0; i < st.length; i++) {
@@ -287,7 +297,9 @@
       g.addColorStop(0, 'rgba(255,255,255,' + s.s + ')'); g.addColorStop(0.55, 'rgba(255,255,255,' + s.s + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
       mk.fillStyle = g; mk.fillRect(s.x - s.R, s.y - s.R, s.R * 2, s.R * 2);
     }
-    bg.setTransform(1, 0, 0, 1, 0, 0); bg.globalCompositeOperation = 'destination-in'; bg.drawImage(mkC, 0, 0); bg.globalCompositeOperation = 'source-over';
+    bg.setTransform(1, 0, 0, 1, 0, 0); bg.globalCompositeOperation = 'source-over'; bg.clearRect(0, 0, bgC.width, bgC.height); bg.drawImage(cosC, 0, 0);
+    bg.globalCompositeOperation = 'destination-in'; bg.drawImage(mkC, 0, 0); bg.globalCompositeOperation = 'source-over';
+    }
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#05030f'; ctx.fillRect(0, 0, W, H);
     ctx.imageSmoothingEnabled = true; ctx.drawImage(bgC, 0, 0, W, H);
