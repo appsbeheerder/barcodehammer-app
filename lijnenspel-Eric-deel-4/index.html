@@ -73,28 +73,32 @@
     scale: [130.81, 146.83, 164.81, 196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99],
     start: function () {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-      var c = this.ctx = new AC(), master = this.master = c.createGain(); master.gain.value = 0;
-      var comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 6;
+      var c = this.ctx = new AC({ latencyHint: 'playback' }), master = this.master = c.createGain(); master.gain.value = 0;
+      var comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 24; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.35;
       var an = c.createAnalyser(); an.fftSize = 512; if (params.has('test')) window.__an = an;
-      master.connect(comp); comp.connect(an); an.connect(c.destination);
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90; hp.Q.value = 0.6;   // niets onder 90 Hz naar de luidspreker
+      var outG = c.createGain(); outG.gain.value = 1.0;
+      master.connect(hp); hp.connect(comp); comp.connect(outG); outG.connect(an); an.connect(c.destination);
       var send = this.send = c.createGain(); send.gain.value = 0.5;
       var dl = c.createDelay(2); dl.delayTime.value = 0.38; var fb = c.createGain(); fb.gain.value = 0.48;
       var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
       send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
       // zachte bromtoon op C met kwint en octaaf
-      var df = this.dFilter = c.createBiquadFilter(); df.type = 'lowpass'; df.frequency.value = 260; df.Q.value = 2;
-      var dg = c.createGain(); dg.gain.value = 0.15; df.connect(dg); dg.connect(master); dg.connect(send);
-      [[65.41, 'triangle', 0.5], [65.9, 'triangle', 0.5], [98.0, 'sine', 0.35], [130.8, 'sine', 0.22]].forEach(function (p) {
+      var df = this.dFilter = c.createBiquadFilter(); df.type = 'lowpass'; df.frequency.value = 700; df.Q.value = 1.2;
+      var dg = c.createGain(); dg.gain.value = 0.1; df.connect(dg); dg.connect(master); dg.connect(send);
+      [[130.81, 'triangle', 0.5], [131.3, 'triangle', 0.5], [196.0, 'sine', 0.35], [261.6, 'sine', 0.22]].forEach(function (p) {
         var o = c.createOscillator(); o.type = p[1]; o.frequency.value = p[0]; var g = c.createGain(); g.gain.value = p[2]; o.connect(g); g.connect(df); o.start();
       });
-      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.05; lg.gain.value = 130; lfo.connect(lg); lg.connect(df.frequency); lfo.start();
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.05; lg.gain.value = 380; lfo.connect(lg); lg.connect(df.frequency); lfo.start();
       // ruis: volgt energie en veegsnelheid
       var len = c.sampleRate * 3, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), b = 0;
       for (var i = 0; i < len; i++) { b = b * 0.985 + (Math.random() * 2 - 1) * 0.1; d[i] = b; }
-      var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true;
+      var xf = Math.floor(c.sampleRate * 0.6);      // einde en begin in elkaar over laten lopen, zodat de lus niet tikt
+      for (var z = 0; z < xf; z++) { var w = z / xf; d[len - xf + z] = d[len - xf + z] * Math.cos(w * 1.5708) + d[z] * Math.sin(w * 1.5708); }
+      var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true; ns.loopEnd = (len - xf) / c.sampleRate;
       var nf = this.nFilter = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 600; nf.Q.value = 1.2;
       var ng = this.nGain = c.createGain(); ng.gain.value = 0; ns.connect(nf); nf.connect(ng); ng.connect(master); ng.connect(send); ns.start();
-      master.gain.setTargetAtTime(0.9, c.currentTime, 1.5);
+      master.gain.setTargetAtTime(0.6, c.currentTime, 1.5);
       this.on = true; this.enabled = true; return true;
     },
     pitch: function (y, offset) {
@@ -110,7 +114,7 @@
     // pluk: heldere klank bij snelle vegen, rond bij langzame
     pluck: function (f, x, vol, dur, bright) {
       if (!this.enabled) return; var c = this.ctx, t = c.currentTime;
-      var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
       var o1 = c.createOscillator(); o1.type = 'sine'; o1.frequency.setValueAtTime(f * 1.012, t); o1.frequency.exponentialRampToValueAtTime(f, t + 0.1);
       var o2 = c.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2.001;
       var g2 = c.createGain(); g2.gain.setValueAtTime(vol * bright, t); g2.gain.exponentialRampToValueAtTime(0.0005, t + dur * 0.35);
@@ -119,15 +123,15 @@
     },
     thump: function (x, vol) {
       if (!this.enabled) return; var c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.35);
-      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.connect(g); this.out(g, x); o.start(t); o.stop(t + 0.6);
+      o.type = 'sine'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(105, t + 0.35);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.5, t + 0.03); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.connect(g); this.out(g, x); o.start(t); o.stop(t + 0.6);
     },
     onRandom: function (s) {
       if (!this.enabled) return; var f = this.pitch(s.y), vol = Math.min(0.26, 0.1 * s.amp);
       this.pluck(f, s.x, vol, 3.8, 0.25); this.pluck(f * 1.5, s.x, vol * 0.4, 2.4, 0.1);
       if (s.cont) {
         var c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
-        o.type = 'sine'; o.frequency.value = f * 0.5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.8, t + 1.6);
+        o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.8, t + 1.6);
         o.connect(g); var p = this.out(g, s.x); o.start(t); s.voice = { o: o, g: g, p: p };
       }
     },
@@ -136,13 +140,13 @@
       v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.8); v.o.stop(t + 4);
     },
     update: function (e, sw) {
-      if (!this.on) return; var t = this.ctx.currentTime, k = Math.min(1, e / 3);
+      if (!this.on) return; var t = this.ctx.currentTime, k = Math.min(1, e / 3); if (t - (this.lu || 0) < 0.1) return; this.lu = t;
       this.nGain.gain.setTargetAtTime(this.enabled ? 0.025 + 0.08 * k + 0.16 * sw : 0, t, 0.15);
       this.nFilter.frequency.setTargetAtTime(400 + 1200 * k + 2600 * sw, t, 0.15);
       this.dFilter.Q.setTargetAtTime(1.5 + 3 * k, t, 0.5);
       sources.forEach(function (s) { if (s.voice && s.voice.p) s.voice.p.pan.setTargetAtTime(audio.pan(s.x), t, 0.1); });
     },
-    toggle: function () { this.enabled = !this.enabled; this.master.gain.setTargetAtTime(this.enabled ? 0.9 : 0, this.ctx.currentTime, 0.2); return this.enabled; }
+    toggle: function () { this.enabled = !this.enabled; this.master.gain.setTargetAtTime(this.enabled ? 0.6 : 0, this.ctx.currentTime, 0.2); return this.enabled; }
   };
 
   // ---------- veld: som van golven van alle bronnen ----------
@@ -190,7 +194,8 @@
 
   var last = now();
   function loop() {
-    var t = now(), dt = Math.min(0.05, t - last); last = t;
+    var t = now(); if (t - last < 0.028) { requestAnimationFrame(loop); return; }
+    var dt = Math.min(0.05, t - last); last = t;
     if ((nextEvent -= dt) < 0) { randomEvent(); nextEvent = 1.4 + rnd() * 3.4; }
     var e = 0;
     for (var i = sources.length - 1; i >= 0; i--) {
@@ -206,7 +211,7 @@
     }
     for (var q = sparks.length - 1; q >= 0; q--) { var sp = sparks[q]; sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.vy += 60 * dt; sp.life -= dt; if (sp.life <= 0) sparks.splice(q, 1); }
     draw(t); requestAnimationFrame(loop);
-    frames++; if (t - fpsT > 3) { var fps = frames / (t - fpsT); frames = 0; fpsT = t; if (fps < 38 && quality > 0.35) { quality *= 0.8; build(); } }
+    frames++; if (t - fpsT > 3) { var fps = frames / (t - fpsT); frames = 0; fpsT = t; if (fps < 24 && quality > 0.35) { quality *= 0.8; build(); } }
   }
   var frames = 0, fpsT = now();
 

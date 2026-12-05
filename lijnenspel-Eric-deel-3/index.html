@@ -43,9 +43,9 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    rows = Math.max(26, Math.min(64, Math.round(H / 15)));
+    rows = Math.max(24, Math.min(54, Math.round(H / 17)));
     baseY0 = H * 0.1; gap = (H * 0.84) / (rows - 1);
-    step = Math.max(3, W / 170); cols = Math.ceil(W / step) + 1;
+    step = Math.max(3.5, W / 115); cols = Math.ceil(W / step) + 1;
   }
 
   // ---------- energiebronnen ----------
@@ -76,11 +76,13 @@
     scale: [110, 130.81, 146.83, 164.81, 196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25],
     start: function () {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-      var c = this.ctx = new AC();
+      var c = this.ctx = new AC({ latencyHint: 'playback' });
       var master = this.master = c.createGain(); master.gain.value = 0;
-      var comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 6;
+      var comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 24; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.35;
       var an = this.an = c.createAnalyser(); an.fftSize = 512;
-      master.connect(comp); comp.connect(an); an.connect(c.destination);
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90; hp.Q.value = 0.6;   // niets onder 90 Hz naar de luidspreker
+      var outG = c.createGain(); outG.gain.value = 1.0;
+      master.connect(hp); hp.connect(comp); comp.connect(outG); outG.connect(an); an.connect(c.destination);
       if (params.has('test')) window.__an = an;
       // ruimte: terugkoppelende vertraging met gedempte hoge tonen
       var send = this.send = c.createGain(); send.gain.value = 0.55;
@@ -88,20 +90,22 @@
       var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800;
       send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
       // bromtoon: grondtoon en kwint, trage filterbeweging
-      var dFilter = this.dFilter = c.createBiquadFilter(); dFilter.type = 'lowpass'; dFilter.frequency.value = 220; dFilter.Q.value = 2;
-      var dGain = c.createGain(); dGain.gain.value = 0.16; dFilter.connect(dGain); dGain.connect(master); dGain.connect(send);
-      [[55, 0], [55.4, 0], [82.4, 0], [110.3, 0]].forEach(function (f, i) {
+      var dFilter = this.dFilter = c.createBiquadFilter(); dFilter.type = 'lowpass'; dFilter.frequency.value = 700; dFilter.Q.value = 1.2;
+      var dGain = c.createGain(); dGain.gain.value = 0.1; dFilter.connect(dGain); dGain.connect(master); dGain.connect(send);
+      [[110, 0], [110.4, 0], [164.81, 0], [220.6, 0]].forEach(function (f, i) {
         var o = c.createOscillator(); o.type = i === 2 ? 'sine' : 'triangle'; o.frequency.value = f[0];
         var g = c.createGain(); g.gain.value = i === 3 ? 0.25 : 0.5; o.connect(g); g.connect(dFilter); o.start();
       });
-      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.045; lg.gain.value = 120; lfo.connect(lg); lg.connect(dFilter.frequency); lfo.start();
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.045; lg.gain.value = 380; lfo.connect(lg); lg.connect(dFilter.frequency); lfo.start();
       // wind: gefilterde ruis, volgt de energie op het scherm
       var len = c.sampleRate * 3, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), b = 0;
       for (var i = 0; i < len; i++) { b = b * 0.985 + (Math.random() * 2 - 1) * 0.1; d[i] = b; }
-      var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true;
+      var xf = Math.floor(c.sampleRate * 0.6);      // einde en begin in elkaar over laten lopen, zodat de lus niet tikt
+      for (var z = 0; z < xf; z++) { var w = z / xf; d[len - xf + z] = d[len - xf + z] * Math.cos(w * 1.5708) + d[z] * Math.sin(w * 1.5708); }
+      var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true; ns.loopEnd = (len - xf) / c.sampleRate;
       var nf = this.nFilter = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 500; nf.Q.value = 0.8;
       var ng = this.nGain = c.createGain(); ng.gain.value = 0.0; ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start();
-      master.gain.setTargetAtTime(0.9, c.currentTime, 1.5);
+      master.gain.setTargetAtTime(0.6, c.currentTime, 1.5);
       this.on = true; this.enabled = true; return true;
     },
     pitch: function (y) { var i = Math.round((1 - (y - baseY0) / (H * 0.84)) * (this.scale.length - 1)); return this.scale[Math.max(0, Math.min(this.scale.length - 1, i))]; },
@@ -109,7 +113,7 @@
     voice: function (freq, x, vol, dur, type) {
       var c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : null;
       o.type = type || 'sine'; o.frequency.setValueAtTime(freq * 1.01, t); o.frequency.exponentialRampToValueAtTime(freq, t + 0.12);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
       o.connect(g); if (p) { p.pan.value = this.pan(x); g.connect(p); p.connect(this.master); p.connect(this.send); } else { g.connect(this.master); g.connect(this.send); }
       o.start(t); o.stop(t + dur + 0.1);
     },
@@ -120,7 +124,7 @@
       this.voice(f * 2.0, s.x, vol * 0.25, 1.8);                   // zachte boventoon
       if (s.cont) {                                                 // aanhoudende toon voor bewegende bron
         var c = this.ctx, o = c.createOscillator(), g = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : null, t = c.currentTime;
-        o.type = 'sine'; o.frequency.value = f * 0.5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.9, t + 1.5);
+        o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.9, t + 1.5);
         o.connect(g); if (p) { g.connect(p); p.connect(this.master); p.connect(this.send); } else { g.connect(this.master); }
         o.start(t); s.voice = { o: o, g: g, p: p };
       }
@@ -130,7 +134,7 @@
       v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.8); v.o.stop(t + 4);
     },
     update: function (e) {
-      if (!this.on) return; var t = this.ctx.currentTime, k = Math.min(1, e / 3);
+      if (!this.on) return; var t = this.ctx.currentTime, k = Math.min(1, e / 3); if (t - (this.lu || 0) < 0.1) return; this.lu = t;
       this.nGain.gain.setTargetAtTime(this.enabled ? 0.03 + 0.1 * k : 0, t, 0.4);
       this.nFilter.frequency.setTargetAtTime(350 + 1400 * k, t, 0.4);
       this.dFilter.Q.setTargetAtTime(1.5 + 3 * k, t, 0.5);
@@ -138,7 +142,7 @@
     },
     toggle: function () {
       this.enabled = !this.enabled;
-      this.master.gain.setTargetAtTime(this.enabled ? 0.9 : 0, this.ctx.currentTime, 0.2);
+      this.master.gain.setTargetAtTime(this.enabled ? 0.6 : 0, this.ctx.currentTime, 0.2);
       return this.enabled;
     }
   };
@@ -150,6 +154,7 @@
     for (var k = 0; k < sources.length; k++) {
       var s = sources[k], a = t - s.t0; if (a < 0) continue;
       var dx = x - s.x, dy = y - s.y, d = Math.sqrt(dx * dx + dy * dy), R = C * W * a, e = d - R;
+      if (!s.cont && (e > s.lam * 4.5 || e < -s.lam * 4.5)) continue;   // puls heeft hier geen merkbare invloed
       var fade = s.cont ? Math.min(1, a / 1.2) * Math.min(1, (s.life - a) / 1.5) : Math.exp(-a / 1.8);
       if (fade <= 0.001) continue;
       var env = s.cont ? (e < 0 ? Math.exp(e / (s.lam * 7)) : Math.exp(-(e * e) / (s.lam * s.lam * 0.5))) : Math.exp(-(e * e) / (s.lam * s.lam * 3.2));
@@ -160,7 +165,8 @@
 
   var last = now();
   function loop() {
-    var t = now(), dt = Math.min(0.05, t - last); last = t;
+    var t = now(); if (t - last < 0.028) { requestAnimationFrame(loop); return; }
+    var dt = Math.min(0.05, t - last); last = t;
     if ((nextEvent -= dt) < 0) { randomEvent(); nextEvent = 1.4 + rnd() * 3.6; }
     if (touchSrc) { touchSrc.t0 = t - 0.3; }
     var e = 0;
