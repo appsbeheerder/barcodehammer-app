@@ -53,6 +53,13 @@ kleur en stereopositie de positie volgen. Er blijft alleen een vaste dronebrom
 stemtoon verandert nog van toonhoogte. Piek 0,31, geen clipping, 0 % onder 100 Hz
 (headless Chromium).
 
+Windvolume (deel 1): `energy` = 0,4 × spanning + 0,3 × aantal oranje lijnen (÷ 300,
+max 1) + 0,2 × kracht van de aantrekkingspunten + veegsnelheid, max 1. Volume =
+0,003 + energy × (0,012 + 0,05 × vlaag) + 0,06 × vegen; de filterfrequentie stijgt
+mee en wisselt met de vlagen (zelfde vlagenformule als deel 2). Veel patroon op het
+scherm = hoorbaar meer wind, een rustig scherm = bijna stil. Piek 0,31, geen
+clipping.
+
 ### Deel 2 — geschiedenis van de soundscape
 Verzoek: *rustig vibrato, behalve als alles uit elkaar spat.*
 

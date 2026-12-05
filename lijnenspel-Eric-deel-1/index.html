@@ -274,8 +274,11 @@
       if (!this.on) return; var ct = this.ctx.currentTime; if (ct - this.lu < 0.1) return; var dtt = ct - this.lu; this.lu = ct;
       var k = tension, sw = Math.min(1, swipeLevel);
       wells.forEach(function (w) { if (w.voice) { var p = wellPos(w, t); audio.voiceSet(w.voice, p[0], p[1], 0.075 * Math.min(1, w.str / 0.9), 0.3); } });
-      this.nGain.gain.setTargetAtTime(this.enabled ? 0.01 + 0.07 * k + 0.12 * sw : 0, ct, 0.3);
-      this.nFilter.frequency.setTargetAtTime(400 + 1300 * k + 2200 * sw, ct, 0.3);
+      var ws = 0; wells.forEach(function (w) { ws += Math.min(1, w.str / 0.9); });
+      var energy = Math.min(1, 0.4 * k + 0.3 * Math.min(1, linkCount / 300) + 0.2 * Math.min(1, ws / 2) + sw);   // patronen op het scherm
+      var gs = Math.sin(ct * 0.23) + 0.7 * Math.sin(ct * 0.61 + 1.7) + 0.5 * Math.sin(ct * 1.43 + 0.4), gust = Math.pow(Math.max(0, (gs + 0.6) / 2.2), 2.2);
+      this.nGain.gain.setTargetAtTime(this.enabled ? 0.003 + energy * (0.012 + 0.05 * gust) + 0.06 * sw : 0, ct, 0.7);
+      this.nFilter.frequency.setTargetAtTime(300 + 600 * gust * energy + 1000 * energy + 1800 * sw, ct, 0.7);
       this.dFilter.frequency.setTargetAtTime(500 + 1100 * k, ct, 0.5);
     },
     toggle: function () { this.enabled = !this.enabled; this.master.gain.setTargetAtTime(this.enabled ? 0.6 : 0, this.ctx.currentTime, 0.2); return this.enabled; }
