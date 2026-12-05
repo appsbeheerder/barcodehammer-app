@@ -228,9 +228,6 @@
       var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true; ns.loopEnd = (len - xf) / c.sampleRate;
       var nf = this.nFilter = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 500; nf.Q.value = 1;
       var ng = this.nGain = c.createGain(); ng.gain.value = 0.01; ns.connect(nf); nf.connect(ng); ng.connect(master); ng.connect(send); ns.start();
-      // spanningstoon: stijgt als het net verder wordt uitgerekt
-      var so = this.strainO = c.createOscillator(), sg = this.strainG = c.createGain(); so.type = 'sine'; so.frequency.value = 196; sg.gain.value = 0;
-      so.connect(sg); sg.connect(master); sg.connect(send); so.start();
       master.gain.setTargetAtTime(0.6, c.currentTime, 1.5);
       this.on = true; this.enabled = true;
       wells.forEach(function (w) { audio.wellStart(w, performance.now() / 1000); });
@@ -268,12 +265,9 @@
     },
     wellStart: function (w, t) {
       if (!this.on) return; var p = wellPos(w, t); w.voice = this.voiceNew(p[0], p[1]);
-      if (this.enabled) { var f = this.pitch(p[1]); this.tone('sine', f * 2, f * 2, 0.03, 2.8, 0.07, p[0], 1); this.tone('sine', f * 2 * 2.76, f * 2 * 2.76, 0.03, 0.8, 0.012, p[0], 1); }
     },
     wellEnd: function (w) {
       if (!this.on || !w.voice) return; this.voiceEnd(w.voice); w.voice = null;
-      var p = wellPos(w, performance.now() / 1000), f = this.pitch(p[1]);
-      if (this.enabled) this.tone('triangle', f * 1.5, f * 0.75, 0.03, 1.4, 0.05 * Math.min(1, w.max), p[0], 0.9);   // veer die terugveert
     },
     update: function (t) {
       if (!this.on) return; var ct = this.ctx.currentTime; if (ct - this.lu < 0.1) return; var dtt = ct - this.lu; this.lu = ct;
@@ -282,11 +276,6 @@
       this.nGain.gain.setTargetAtTime(this.enabled ? 0.01 + 0.07 * k + 0.12 * sw : 0, ct, 0.3);
       this.nFilter.frequency.setTargetAtTime(400 + 1300 * k + 2200 * sw, ct, 0.3);
       this.dFilter.frequency.setTargetAtTime(500 + 1100 * k, ct, 0.5);
-      this.strainO.frequency.setTargetAtTime(196 * (1 + k * 0.7), ct, 0.4);
-      this.strainG.gain.setTargetAtTime(this.enabled ? 0.045 * k : 0, ct, 0.4);
-      // glinsteringen: meer oranje lijnen, meer sterretjes (maximaal ~5 per seconde)
-      this.sparkT += dtt * Math.min(5, linkCount / 140);
-      if (this.sparkT > 1 && this.enabled) { this.sparkT = 0; var f = this.scale[7 + ((rnd() * 8) | 0)] * (rnd() < 0.3 ? 2 : 1); this.tone('sine', f, f, 0.03, 1.5, 0.025, rnd() * W, 1); }
     },
     toggle: function () { this.enabled = !this.enabled; this.master.gain.setTargetAtTime(this.enabled ? 0.6 : 0, this.ctx.currentTime, 0.2); return this.enabled; }
   };
@@ -311,8 +300,7 @@
   var tv = {};
   canvas.addEventListener('pointerdown', function (e) {
     var p = pos(e); touches[e.pointerId] = p; canvas.setPointerCapture(e.pointerId);
-    if (audio.on) { var v = audio.voiceNew(p.x, p.y); tv[e.pointerId] = { v: v, lx: p.x, ly: p.y, lt: performance.now() / 1000, ln: 0 }; audio.voiceSet(v, p.x, p.y, 0.08, 0.1);
-      if (audio.enabled) { var f = audio.pitch(p.y); audio.tone('sine', f * 2, f * 2, 0.03, 2.4, 0.08, p.x, 1); } }
+    if (audio.on) { var v = audio.voiceNew(p.x, p.y); tv[e.pointerId] = { v: v, lx: p.x, ly: p.y, lt: performance.now() / 1000, ln: 0 }; audio.voiceSet(v, p.x, p.y, 0.08, 0.1); }
     swipeLevel = Math.max(swipeLevel, 0.4);
   });
   canvas.addEventListener('pointermove', function (e) {
@@ -321,7 +309,6 @@
     if (q) {
       var dist = Math.hypot(p.x - q.lx, p.y - q.ly), dtt = Math.max(0.001, tt - q.lt);
       if (dtt > 0.03) { swipeLevel = Math.max(swipeLevel, Math.min(1, dist / dtt / 1400)); audio.voiceSet(q.v, p.x, p.y, 0.05 + 0.05 * Math.min(1, dist / dtt / 900), 0.1);
-        if (dist > Math.min(W, H) * 0.06 && tt - q.ln > 0.14 && audio.enabled) { q.ln = tt; var f = audio.pitch(p.y); audio.tone('sine', f, f, 0.02, 1.6, 0.06, p.x, 1); }
         q.lx = p.x; q.ly = p.y; q.lt = tt; }
     } else { swipeLevel = Math.max(swipeLevel, 0.1); }
   });

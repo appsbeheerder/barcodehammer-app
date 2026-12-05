@@ -42,8 +42,12 @@ Deze maatregelen zijn doorgevoerd in deel 5 en daarna in deel 1, 3 en 4.
 
 ### Deel 1
 Soundscape die meebeweegt met de gebeurtenissen op het scherm: stemmen volgen de
-punten, aantrekkingspunten (“wells”) klinken aan en af, toonhoogte en stereopositie
-volgen de positie.
+punten, toonhoogte en stereopositie volgen de positie, ruis en drone volgen de
+spanning en veegsnelheid.
+Op verzoek zijn de losse **tonen** verwijderd: klokjes bij het verschijnen en
+verdwijnen van aantrekkingspunten, tonen bij aanraken en vegen, de glinsterende
+sterretjes en de stijgende spanningstoon. Dronebrom, ruis en de stemmen die de punten
+volgen blijven. Piek 0,65, geen clipping, 0 % onder 100 Hz (headless Chromium).
 
 ### Deel 2 — geschiedenis van de soundscape
 Verzoek: *rustig vibrato, behalve als alles uit elkaar spat.*
