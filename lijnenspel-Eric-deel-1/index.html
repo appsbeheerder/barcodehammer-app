@@ -9,10 +9,23 @@
 <style>
   html,body{margin:0;height:100%;background:#120a2e;overflow:hidden;overscroll-behavior:none}
   canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none}
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(18,10,46,.72);color:#eef;text-align:center;padding:24px;z-index:2;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  #start h1{margin:0 0 6px;font-size:1.5rem;font-weight:600;letter-spacing:.02em}
+  #start p{margin:0 0 10px;opacity:.78;max-width:22em;line-height:1.4}
+  button{font:inherit;border:1px solid #22d3ee;background:rgba(34,211,238,.12);color:#eef;border-radius:999px;padding:12px 26px;min-width:15em;cursor:pointer}
+  button.alt{border-color:rgba(255,255,255,.3);background:transparent;opacity:.8}
+  #mute{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:3;min-width:0;padding:8px 14px;display:none;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Willekeurig bewegende stippen met aantrekkingspunten"></canvas>
+<div id="start">
+  <h1>Lijnenspel deel 1</h1>
+  <p>Stippen die door aantrekkingspunten worden uitgerekt, met een soundscape die meebeweegt met alles wat er op het scherm gebeurt. Tik of veeg om zelf punten te maken.</p>
+  <button id="go">Start met geluid</button>
+  <button id="nogo" class="alt">Start zonder geluid</button>
+</div>
+<button id="mute" aria-label="Geluid aan of uit">Geluid uit</button>
 <script>
 (function () {
   'use strict';
@@ -29,6 +42,7 @@
   var wells = [];
   var touches = {};
   var quality = 1;           // schaalt aantal stippen mee met de framerate
+  var tension = 0, linkCount = 0, swipeLevel = 0;
   var CYAN = '#22d3ee', ORANGE = '255,140,20';
 
   // --- aantrekkingspunten op willekeurige banen (som van sinussen met willekeurige fases)
@@ -73,13 +87,13 @@
     // wells beheren: laten verschijnen en verdwijnen
     for (var k = wells.length - 1; k >= 0; k--) {
       var age = t - wells[k].t0;
-      if (age > wells[k].life) wells.splice(k, 1);
+      if (age > wells[k].life) { audio.wellEnd(wells[k]); wells.splice(k, 1); }
       else {
         var u = age / wells[k].life;
         wells[k].str = wells[k].max * Math.sin(Math.PI * Math.min(1, u)) ;
       }
     }
-    if (wells.length < 3 && rnd() < dt * 0.35) wells.push(makeWell());
+    if (wells.length < 3 && rnd() < dt * 0.35) { var nw = makeWell(); wells.push(nw); audio.wellStart(nw, t); }
 
     var pts = [];
     for (var i = 0; i < wells.length; i++) { var p = wellPos(wells[i], t); pts.push([p[0], p[1], wells[i].str, 1]); }
@@ -87,6 +101,7 @@
 
     var R = Math.min(W, floorY) * 0.55, R2 = R * R;
     var spring = 7, damp = Math.exp(-3.2 * dt);
+    var strained = 0;
     for (var n = 0; n < N; n++) {
       var d = dots[n], fx = (d.hx - d.x) * spring, fy = (d.hy - d.y) * spring;
       for (var j = 0; j < pts.length; j++) {
@@ -101,7 +116,10 @@
       if (d.y > floorY - 3) { d.y = floorY - 3; d.vy *= -0.3; }
       var disp = Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy);
       d.a += ((disp > 10 ? 1 : 0) - d.a) * Math.min(1, dt * 6);
+      if (d.a > 0.5) strained++;
     }
+    tension += (Math.min(1, strained / N * 4) - tension) * Math.min(1, dt * 2);   // hoe meer stippen uitgerekt, hoe groter de spanning
+    swipeLevel *= Math.exp(-dt * 3);
   }
 
   var grid = new Map();
@@ -145,6 +163,7 @@
         }
       }
     });
+    linkCount = (buckets[0].length + buckets[1].length + buckets[2].length + buckets[3].length) / 4;
     var alphas = [0.18, 0.35, 0.6, 0.9], widths = [0.7, 0.9, 1.2, 1.6];
     for (var k = 0; k < 4; k++) {
       var s = buckets[k]; if (!s.length) continue;
@@ -174,30 +193,154 @@
     ctx.fill(); ctx.restore();
   }
 
+  // ---------- geluid: reageert op wat er op het scherm gebeurt ----------
+  // - elk aantrekkingspunt is een stem: toon volgt de hoogte, links/rechts volgt de plek, volume volgt de sterkte
+  // - geboorte van een punt: zachte klok; verdwijnen: dalende veertoon
+  // - spanning (aandeel uitgerekte stippen): helderder bromtoon, meer ruis, stijgende spanningstoon
+  // - aantal oranje lijnen: glinsteringen
+  // - vinger: eigen stem die meebeweegt, vegen geeft ruiszwiep en tonen
+  var audio = {
+    on: false, enabled: false, ctx: null, active: 0, lu: 0, sparkT: 0,
+    scale: [110, 130.81, 146.83, 164.81, 196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99],
+    start: function () {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      var c = this.ctx = new AC({ latencyHint: 'playback' }), master = this.master = c.createGain(); master.gain.value = 0;
+      var comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 24; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.35;
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90; hp.Q.value = 0.6;     // niets onder 90 Hz naar de luidspreker
+      var outG = c.createGain(); outG.gain.value = 1.0; var an = c.createAnalyser(); an.fftSize = 512; if (params.has('test')) window.__an = an;
+      master.connect(hp); hp.connect(comp); comp.connect(outG); outG.connect(an); an.connect(c.destination);
+      var send = this.send = c.createGain(); send.gain.value = 0.5;
+      var dl = c.createDelay(2); dl.delayTime.value = 0.4; var fb = c.createGain(); fb.gain.value = 0.46;
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2000;
+      send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
+      // bromtoon: A in het middenbereik, helderder bij meer spanning
+      var df = this.dFilter = c.createBiquadFilter(); df.type = 'lowpass'; df.frequency.value = 600; df.Q.value = 1.2;
+      var dg = c.createGain(); dg.gain.value = 0.09; df.connect(dg); dg.connect(master); dg.connect(send);
+      [[110, 'sine', 0.7], [110.4, 'sine', 0.5], [164.81, 'triangle', 0.35], [165.3, 'triangle', 0.3], [220, 'sine', 0.3]].forEach(function (q) {
+        var o = c.createOscillator(); o.type = q[1]; o.frequency.value = q[0]; var g = c.createGain(); g.gain.value = q[2]; o.connect(g); g.connect(df); o.start();
+      });
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.05; lg.gain.value = 250; lfo.connect(lg); lg.connect(df.frequency); lfo.start();
+      // ruis (naadloze lus): volgt spanning en veegsnelheid
+      var len = c.sampleRate * 3, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), b = 0;
+      for (var i = 0; i < len; i++) { b = b * 0.985 + (Math.random() * 2 - 1) * 0.1; d[i] = b; }
+      var xf = Math.floor(c.sampleRate * 0.6);
+      for (var z = 0; z < xf; z++) { var w = z / xf; d[len - xf + z] = d[len - xf + z] * Math.cos(w * 1.5708) + d[z] * Math.sin(w * 1.5708); }
+      var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true; ns.loopEnd = (len - xf) / c.sampleRate;
+      var nf = this.nFilter = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 500; nf.Q.value = 1;
+      var ng = this.nGain = c.createGain(); ng.gain.value = 0.01; ns.connect(nf); nf.connect(ng); ng.connect(master); ng.connect(send); ns.start();
+      // spanningstoon: stijgt als het net verder wordt uitgerekt
+      var so = this.strainO = c.createOscillator(), sg = this.strainG = c.createGain(); so.type = 'sine'; so.frequency.value = 196; sg.gain.value = 0;
+      so.connect(sg); sg.connect(master); sg.connect(send); so.start();
+      master.gain.setTargetAtTime(0.6, c.currentTime, 1.5);
+      this.on = true; this.enabled = true;
+      wells.forEach(function (w) { audio.wellStart(w, performance.now() / 1000); });
+      return true;
+    },
+    pitch: function (y) { var i = Math.round((1 - y / floorY) * (this.scale.length - 1)); return this.scale[Math.max(0, Math.min(this.scale.length - 1, i))]; },
+    pan: function (x) { return Math.max(-0.9, Math.min(0.9, (x / W) * 2 - 1)); },
+    route: function (g, x, wet) {
+      var c = this.ctx, p = c.createStereoPanner ? c.createStereoPanner() : null, tail = p || g;
+      if (p) { p.pan.value = this.pan(x); g.connect(p); }
+      tail.connect(this.master); var w = c.createGain(); w.gain.value = wet === undefined ? 0.8 : wet; tail.connect(w); w.connect(this.send); return p;
+    },
+    tone: function (type, f0, f1, att, dur, vol, x, wet) {
+      if (this.active > 24 && vol < 0.2) return;
+      var c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(0.0003, t + dur);
+      o.connect(g); this.route(g, x, wet); o.start(t); o.stop(t + dur + 0.1);
+      this.active++; var self = this; o.onended = function () { self.active--; try { g.disconnect(); } catch (e) {} };
+    },
+    // een stem per aantrekkingspunt (of vinger): twee oscillatoren, toon/plek/volume volgen het punt
+    voiceNew: function (x, y) {
+      var c = this.ctx, t = c.currentTime, o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
+      o1.type = 'sine'; o2.type = 'triangle'; var f = this.pitch(y); o1.frequency.value = f; o2.frequency.value = f * 2.003; g2.gain.value = 0.3;
+      g.gain.setValueAtTime(0, t); o1.connect(g); o2.connect(g2); g2.connect(g); var p = this.route(g, x, 0.9); o1.start(); o2.start();
+      return { o1: o1, o2: o2, g: g, p: p, lm: 0 };
+    },
+    voiceSet: function (v, x, y, vol, tc) {
+      if (!v) return; var t = this.ctx.currentTime, f = this.pitch(y);
+      v.o1.frequency.setTargetAtTime(f, t, 0.25); v.o2.frequency.setTargetAtTime(f * 2.003, t, 0.25);
+      if (v.p) v.p.pan.setTargetAtTime(this.pan(x), t, 0.15); v.g.gain.setTargetAtTime(this.enabled ? vol : 0, t, tc || 0.3);
+    },
+    voiceEnd: function (v) {
+      if (!v) return; var t = this.ctx.currentTime; v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.45); v.o1.stop(t + 3); v.o2.stop(t + 3);
+    },
+    wellStart: function (w, t) {
+      if (!this.on) return; var p = wellPos(w, t); w.voice = this.voiceNew(p[0], p[1]);
+      if (this.enabled) { var f = this.pitch(p[1]); this.tone('sine', f * 2, f * 2, 0.03, 2.8, 0.07, p[0], 1); this.tone('sine', f * 2 * 2.76, f * 2 * 2.76, 0.03, 0.8, 0.012, p[0], 1); }
+    },
+    wellEnd: function (w) {
+      if (!this.on || !w.voice) return; this.voiceEnd(w.voice); w.voice = null;
+      var p = wellPos(w, performance.now() / 1000), f = this.pitch(p[1]);
+      if (this.enabled) this.tone('triangle', f * 1.5, f * 0.75, 0.03, 1.4, 0.05 * Math.min(1, w.max), p[0], 0.9);   // veer die terugveert
+    },
+    update: function (t) {
+      if (!this.on) return; var ct = this.ctx.currentTime; if (ct - this.lu < 0.1) return; var dtt = ct - this.lu; this.lu = ct;
+      var k = tension, sw = Math.min(1, swipeLevel);
+      wells.forEach(function (w) { if (w.voice) { var p = wellPos(w, t); audio.voiceSet(w.voice, p[0], p[1], 0.075 * Math.min(1, w.str / 0.9), 0.3); } });
+      this.nGain.gain.setTargetAtTime(this.enabled ? 0.01 + 0.07 * k + 0.12 * sw : 0, ct, 0.3);
+      this.nFilter.frequency.setTargetAtTime(400 + 1300 * k + 2200 * sw, ct, 0.3);
+      this.dFilter.frequency.setTargetAtTime(500 + 1100 * k, ct, 0.5);
+      this.strainO.frequency.setTargetAtTime(196 * (1 + k * 0.7), ct, 0.4);
+      this.strainG.gain.setTargetAtTime(this.enabled ? 0.045 * k : 0, ct, 0.4);
+      // glinsteringen: meer oranje lijnen, meer sterretjes (maximaal ~5 per seconde)
+      this.sparkT += dtt * Math.min(5, linkCount / 140);
+      if (this.sparkT > 1 && this.enabled) { this.sparkT = 0; var f = this.scale[7 + ((rnd() * 8) | 0)] * (rnd() < 0.3 ? 2 : 1); this.tone('sine', f, f, 0.03, 1.5, 0.025, rnd() * W, 1); }
+    },
+    toggle: function () { this.enabled = !this.enabled; this.master.gain.setTargetAtTime(this.enabled ? 0.6 : 0, this.ctx.currentTime, 0.2); return this.enabled; }
+  };
+
   // --- lus + framerate-bewaking
   var last = performance.now(), acc = 0, frames = 0, running = true;
   function loop(now) {
     if (!running) return;
-    var dt = Math.min(0.033, (now - last) / 1000); last = now;
-    step(dt, now / 1000); draw();
+    if (now - last < 28) { requestAnimationFrame(loop); return; }
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    step(dt, now / 1000); audio.update(now / 1000); draw();
     acc += dt; frames++;
     if (acc > 3) {
       var fps = frames / acc; acc = 0; frames = 0;
-      if (fps < 40 && quality > 0.35) { quality *= 0.8; build(); }
+      if (fps < 24 && quality > 0.35) { quality *= 0.8; build(); }
     }
     requestAnimationFrame(loop);
   }
 
   // --- aanraking: een vinger is een extra aantrekkingspunt
   function pos(e) { return { x: e.clientX, y: Math.min(e.clientY, floorY) }; }
-  canvas.addEventListener('pointerdown', function (e) { touches[e.pointerId] = pos(e); canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', function (e) { if (touches[e.pointerId]) touches[e.pointerId] = pos(e); });
-  ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function (e) { delete touches[e.pointerId]; }); });
+  var tv = {};
+  canvas.addEventListener('pointerdown', function (e) {
+    var p = pos(e); touches[e.pointerId] = p; canvas.setPointerCapture(e.pointerId);
+    if (audio.on) { var v = audio.voiceNew(p.x, p.y); tv[e.pointerId] = { v: v, lx: p.x, ly: p.y, lt: performance.now() / 1000, ln: 0 }; audio.voiceSet(v, p.x, p.y, 0.08, 0.1);
+      if (audio.enabled) { var f = audio.pitch(p.y); audio.tone('sine', f * 2, f * 2, 0.03, 2.4, 0.08, p.x, 1); } }
+    swipeLevel = Math.max(swipeLevel, 0.4);
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!touches[e.pointerId]) return; var p = pos(e); touches[e.pointerId] = p;
+    var q = tv[e.pointerId], tt = performance.now() / 1000;
+    if (q) {
+      var dist = Math.hypot(p.x - q.lx, p.y - q.ly), dtt = Math.max(0.001, tt - q.lt);
+      if (dtt > 0.03) { swipeLevel = Math.max(swipeLevel, Math.min(1, dist / dtt / 1400)); audio.voiceSet(q.v, p.x, p.y, 0.05 + 0.05 * Math.min(1, dist / dtt / 900), 0.1);
+        if (dist > Math.min(W, H) * 0.06 && tt - q.ln > 0.14 && audio.enabled) { q.ln = tt; var f = audio.pitch(p.y); audio.tone('sine', f, f, 0.02, 1.6, 0.06, p.x, 1); }
+        q.lx = p.x; q.ly = p.y; q.lt = tt; }
+    } else { swipeLevel = Math.max(swipeLevel, 0.1); }
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function (e) { delete touches[e.pointerId]; if (tv[e.pointerId]) { audio.voiceEnd(tv[e.pointerId].v); delete tv[e.pointerId]; } }); });
+
+  var startEl = document.getElementById('start'), muteEl = document.getElementById('mute');
+  document.getElementById('go').addEventListener('click', function () {
+    var ok = false; try { ok = audio.start(); } catch (err) { ok = false; }
+    if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+    startEl.style.display = 'none'; muteEl.style.display = ok ? 'block' : 'none'; muteEl.textContent = 'Geluid uit';
+  });
+  document.getElementById('nogo').addEventListener('click', function () { startEl.style.display = 'none'; });
+  muteEl.addEventListener('click', function () { muteEl.textContent = audio.toggle() ? 'Geluid uit' : 'Geluid aan'; });
 
   // scherm aan houden waar mogelijk
   function keepAwake() { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); }
   document.addEventListener('visibilitychange', function () {
     running = !document.hidden;
+    if (audio.ctx) { if (running) audio.ctx.resume(); else audio.ctx.suspend(); }
     if (running) { last = performance.now(); keepAwake(); requestAnimationFrame(loop); }
   });
   window.addEventListener('resize', build);
