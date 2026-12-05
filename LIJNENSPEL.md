@@ -93,6 +93,12 @@ Verzoek: *rustig vibrato, behalve als alles uit elkaar spat.*
    naar 0), rollen overlappen meer en er komen drie verre rollen (na ca. 2–3, 4,5–6
    en 7,5–9,5 s). Gemeten over 40 s met `?fragiel=1` (RMS per 250 ms): geen enkel
    moment stil; het laagste niveau tijdens uiteenspatten is ca. 2× de rust-achtergrond.
+7. **Windvolume volgt de zichtbare energie (deel 2).** `energy` = 0,55 × gemiddelde
+   lading + 0,3 × aantal bliksems (max 3) + 0,2 × aantal schokgolven (max 2) +
+   1,2 × flits + uiteenspat-heftigheid, begrensd op 1. Windvolume = 0,002 +
+   energy × (0,008 + 0,035 × vlaag) + nawerking; de filterfrequentie stijgt mee.
+   Bij rust is de wind bijna weg, bij bliksem, schokgolven en uiteenspatten wordt hij
+   duidelijk luider.
 
 ### Metingen (headless Chromium, Playwright)
 Deel 2, `?seed=5` en `?fragiel=1`: geen scriptfouten, geen clipping,

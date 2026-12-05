@@ -245,9 +245,10 @@
       var chaos = Math.min(1, Math.max(burstHeat, burstFrac * 1.5));               // 0 = rustig, 1 = alles spat uit elkaar
       this.vib1.gain.setTargetAtTime(10 * (1 - Math.min(1, chaos * 1.5)), ct, 0.3);  // rustig vibrato verdwijnt bij uit elkaar spatten
       this.vib2.gain.setTargetAtTime(95 * chaos, ct, 0.2);                           // wilde trilling neemt het over
+      var energy = Math.min(1, 0.55 * charge + 0.3 * Math.min(1, bolts.length / 3) + 0.2 * Math.min(1, rings.length / 2) + 1.2 * flash + chaos);   // zichtbare energie
       var gs = Math.sin(ct * 0.23) + 0.7 * Math.sin(ct * 0.61 + 1.7) + 0.5 * Math.sin(ct * 1.43 + 0.4), gust = Math.pow(Math.max(0, (gs + 0.6) / 2.2), 2.2);   // lange windstiltes en felle vlagen
-      this.nGain.gain.setTargetAtTime(this.enabled ? 0.003 + 0.028 * gust + 0.008 * charge + 0.025 * chaos + 0.02 * Math.min(1, afterHeat) : 0, ct, 0.8);
-      this.nFilter.frequency.setTargetAtTime(250 + 900 * gust + 500 * charge + 900 * chaos + 500 * Math.min(1, afterHeat), ct, 0.8);
+      this.nGain.gain.setTargetAtTime(this.enabled ? 0.002 + energy * (0.008 + 0.035 * gust) + 0.02 * Math.min(1, afterHeat) : 0, ct, 0.8);
+      this.nFilter.frequency.setTargetAtTime(250 + 500 * gust * energy + 900 * energy + 500 * Math.min(1, afterHeat), ct, 0.8);
       this.dFilter.frequency.setTargetAtTime(500 + 700 * charge, ct, 0.5);
       if (ct - this.lv < 0.2) return; this.lv = ct;                                  // wolkstemmen: 5x per seconde
       for (i = 0; i < n; i++) {
