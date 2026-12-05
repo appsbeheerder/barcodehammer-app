@@ -144,7 +144,7 @@
       var outG = c.createGain(); outG.gain.value = 1.0; var an = c.createAnalyser(); an.fftSize = 512; if (params.has('test')) window.__an = an;
       master.connect(hp); hp.connect(comp); comp.connect(outG); outG.connect(an); an.connect(c.destination);
       var send = this.send = c.createGain(); send.gain.value = 0.5;
-      var dl = c.createDelay(2); dl.delayTime.value = 0.42; var fb = c.createGain(); fb.gain.value = 0.47;
+      var dl = c.createDelay(2); dl.delayTime.value = 0.42; var fb = c.createGain(); fb.gain.value = 0.4;
       var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1900;
       send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
       // gedeeld vibrato: rustig (4,6 Hz, kleine diepte) en een wilde trilling die alleen bij uit elkaar spatten meedoet
@@ -189,8 +189,8 @@
       if (!this.on || !this.enabled) return;
       var c = this.ctx, t = c.currentTime + (d0 || 0), s = c.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true; s.loopEnd = this.noiseLen / c.sampleRate;
       var f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
-      var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * (peak || 0.45)); g.gain.linearRampToValueAtTime(0, t + dur);
-      s.connect(f); f.connect(g); this.route(g, x, 0.9); s.start(t, rnd() * 1.5); s.stop(t + dur + 0.1);
+      var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * (peak || 0.45)); g.gain.linearRampToValueAtTime(vol * 0.15, t + dur * 0.85); g.gain.linearRampToValueAtTime(0, t + dur + 0.3);
+      s.connect(f); f.connect(g); this.route(g, x, 0.9); s.start(t, rnd() * 1.5); s.stop(t + dur + 0.5);
     },
     // wolkstemmen
     makeVoices: function () {
@@ -213,17 +213,17 @@
       for (var i = 0; i < n; i++) {                                                           // meerdere rollen na elkaar, ongelijk van sterkte
         var len = dur * (0.3 + rnd() * 0.5), v = vol * (i === 0 ? 1 : 0.35 + rnd() * 0.6), s = c.createBufferSource();
         s.buffer = this.noiseBuf; s.loop = true; s.loopEnd = this.noiseLen / c.sampleRate;
-        var f = c.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(380 + rnd() * 250, t + at); f.frequency.exponentialRampToValueAtTime(200, t + at + len);
-        var g = c.createGain(); g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(v, t + at + 0.12 + rnd() * 0.25); g.gain.exponentialRampToValueAtTime(0.0005, t + at + len);
-        s.connect(f); f.connect(g); this.route(g, x + (rnd() - 0.5) * W * 0.4, 0.5); s.start(t + at, rnd() * 1.5); s.stop(t + at + len + 0.1);
+        var f = c.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(380 + rnd() * 250, t + at); f.frequency.exponentialRampToValueAtTime(260, t + at + len);
+        var g = c.createGain(); g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(v, t + at + 0.12 + rnd() * 0.25); g.gain.exponentialRampToValueAtTime(0.002, t + at + len * 0.85); g.gain.linearRampToValueAtTime(0, t + at + len + 0.4);
+        s.connect(f); f.connect(g); this.route(g, x + (rnd() - 0.5) * W * 0.4, 0.5); s.start(t + at, rnd() * 1.5); s.stop(t + at + len + 0.6);
         at += len * (0.35 + rnd() * 0.4);
       }
     },
     crack: function (x, vol, d0) {
       if (!this.on || !this.enabled) return; var c = this.ctx, t = c.currentTime + (d0 || 0), s = c.createBufferSource(); s.buffer = this.noiseBuf;
       var f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.5; f.frequency.setValueAtTime(1800 + rnd() * 700, t); f.frequency.exponentialRampToValueAtTime(500, t + 0.35);
-      var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.045); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.45);
-      s.connect(f); f.connect(g); this.route(g, x, 0.4); s.start(t, rnd() * 1.5); s.stop(t + 0.5);
+      var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.045); g.gain.exponentialRampToValueAtTime(0.002, t + 0.35); g.gain.linearRampToValueAtTime(0, t + 0.7);
+      s.connect(f); f.connect(g); this.route(g, x, 0.4); s.start(t, rnd() * 1.5); s.stop(t + 0.9);
     },
     zap: function (m, tgt, tx, ty) {
       if (!this.on) return; var d = Math.hypot(m[0] - tx, m[1] - ty) / H;                       // verder weg = later en dieper
