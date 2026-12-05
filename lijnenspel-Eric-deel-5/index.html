@@ -88,12 +88,13 @@
     start: function () {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
       var c = this.ctx = new AC(), master = this.master = c.createGain(); master.gain.value = 0;
-      var comp = c.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 5;
+      var comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 24; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.35;
+      var outG = c.createGain(); outG.gain.value = 0.7;
       var an = c.createAnalyser(); an.fftSize = 512; if (params.has('test')) window.__an = an;
-      master.connect(comp); comp.connect(an); an.connect(c.destination);
+      master.connect(comp); comp.connect(outG); outG.connect(an); an.connect(c.destination);
       // lange galm: gegenereerde ruimte-impuls van ongeveer 5 seconden
-      var len = Math.floor(c.sampleRate * 5), ir = c.createBuffer(2, len, c.sampleRate);
-      for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+      var len = Math.floor(c.sampleRate * 3.2), ir = c.createBuffer(2, len, c.sampleRate);
+      for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch), lp1 = 0; for (var i = 0; i < len; i++) { lp1 += ((Math.random() * 2 - 1) - lp1) * 0.35; d[i] = lp1 * Math.pow(1 - i / len, 2.8); } }
       var conv = c.createConvolver(); conv.buffer = ir;
       var send = this.send = c.createGain(); send.gain.value = 1;
       var wet = c.createGain(); wet.gain.value = 0.85; send.connect(conv); conv.connect(wet); wet.connect(master);
@@ -107,19 +108,22 @@
       // glasachtige hoge tonen die zacht zwellen en wegzakken, elk met eigen traagheid
       [[440, 0.041], [659.25, 0.067], [880.5, 0.053], [1318.5, 0.029]].forEach(function (p, i) {
         var o = c.createOscillator(); o.type = 'sine'; o.frequency.value = p[0];
-        var g = c.createGain(); g.gain.value = 0.0; var base = c.createConstantSource ? null : null;
+        var g = c.createGain();
         var l = c.createOscillator(), lgn = c.createGain(); l.frequency.value = p[1]; lgn.gain.value = 0.012 / (i + 1); l.connect(lgn); lgn.connect(g.gain);
-        var off = c.createGain(); off.gain.value = 0.012 / (i + 1); g.gain.value = 0.013 / (i + 1);
+        g.gain.value = 0.013 / (i + 1);
         o.connect(g); g.connect(send); o.start(); l.start();
       });
       // ruimteruis: laag en zacht, wordt sterker met beweging
       var nl = c.sampleRate * 4, nb = c.createBuffer(1, nl, c.sampleRate), nd = nb.getChannelData(0), b = 0;
       for (var q = 0; q < nl; q++) { b = b * 0.99 + (Math.random() * 2 - 1) * 0.08; nd[q] = b; }
-      var ns = c.createBufferSource(); ns.buffer = nb; ns.loop = true;
+      var xf = Math.floor(c.sampleRate * 0.6);                       // einde en begin in elkaar over laten lopen, zodat de lus niet tikt
+      for (var z = 0; z < xf; z++) { var w = z / xf; nd[nl - xf + z] = nd[nl - xf + z] * Math.cos(w * 1.5708) + nd[z] * Math.sin(w * 1.5708); }
+      this.noiseLen = nl - xf; 
+      var ns = c.createBufferSource(); ns.buffer = nb; ns.loop = true; ns.loopEnd = this.noiseLen / c.sampleRate;
       var nf = this.nFilter = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 450; nf.Q.value = 0.7;
       var ng = this.nGain = c.createGain(); ng.gain.value = 0.02; ns.connect(nf); nf.connect(ng); ng.connect(master); ng.connect(send); ns.start();
       this.noiseBuf = nb;
-      master.gain.setTargetAtTime(0.85, c.currentTime, 2);
+      master.gain.setTargetAtTime(0.6, c.currentTime, 2);
       this.on = true; this.enabled = true; return true;
     },
     pitch: function (y, off) { var i = Math.round((1 - y / H) * (this.scale.length - 1)) + (off || 0); return this.scale[Math.max(0, Math.min(this.scale.length - 1, i))]; },
@@ -129,17 +133,20 @@
       if (p) { p.pan.value = this.pan(x); g.connect(p); }
       tail.connect(this.master); var w = c.createGain(); w.gain.value = wetAmt === undefined ? 0.8 : wetAmt; tail.connect(w); w.connect(this.send); return p;
     },
+    active: 0,
     tone: function (type, f0, f1, t0, att, dur, vol, x, wetAmt) {
+      if (this.active > 24 && vol < 0.2) return;
       var c = this.ctx, t = c.currentTime + t0, o = c.createOscillator(), g = c.createGain();
       o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8);
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(0.0003, t + dur);
       o.connect(g); this.route(g, x, wetAmt); o.start(t); o.stop(t + dur + 0.1);
+      this.active++; var self = this; o.onended = function () { self.active--; try { g.disconnect(); } catch (e) {} };
     },
     whoosh: function (f0, f1, dur, vol, x) {
-      var c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true;
+      var c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true; s.loopEnd = this.noiseLen / c.sampleRate;
       var f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.8; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
       var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.45); g.gain.linearRampToValueAtTime(0, t + dur);
-      s.connect(f); f.connect(g); this.route(g, x, 0.9); s.start(t, rnd() * 2); s.stop(t + dur + 0.1);
+      s.connect(f); f.connect(g); this.route(g, x, 0.9); s.start(t, rnd() * 1.5); s.stop(t + dur + 0.1);
     },
     // cirkel opent: stijgende veeg, zwellend akkoord en ruisgolf
     open: function (x, y, size) {
@@ -172,7 +179,7 @@
       g.gain.setValueAtTime(0, t); o.connect(g); var p = this.route(g, x, 1); o.start(); v.start(); return { o: o, v: v, g: g, p: p };
     },
     voiceMove: function (vc, x, y, level) {
-      if (!vc || !this.on) return; var t = this.ctx.currentTime;
+      if (!vc || !this.on) return; var t = this.ctx.currentTime; if (t - (vc.lm || 0) < 0.035) return; vc.lm = t;
       vc.o.frequency.setTargetAtTime(this.pitch(y), t, 0.08); if (vc.p) vc.p.pan.setTargetAtTime(this.pan(x), t, 0.05);
       vc.g.gain.setTargetAtTime(this.enabled ? 0.03 + 0.07 * level : 0, t, 0.1);
     },
@@ -180,11 +187,11 @@
       if (!vc || !this.on) return; var t = this.ctx.currentTime; vc.g.gain.cancelScheduledValues(t); vc.g.gain.setTargetAtTime(0, t, 0.5); vc.o.stop(t + 3); vc.v.stop(t + 3);
     },
     update: function (act, sw) {
-      if (!this.on) return; var t = this.ctx.currentTime;
+      if (!this.on) return; var t = this.ctx.currentTime; if (t - (this.lu || 0) < 0.1) return; this.lu = t;
       this.nGain.gain.setTargetAtTime(this.enabled ? 0.018 + 0.03 * act + 0.12 * sw : 0, t, 0.25);
       this.nFilter.frequency.setTargetAtTime(350 + 700 * act + 2400 * sw, t, 0.25);
     },
-    toggle: function () { this.enabled = !this.enabled; this.master.gain.setTargetAtTime(this.enabled ? 0.85 : 0, this.ctx.currentTime, 0.2); return this.enabled; }
+    toggle: function () { this.enabled = !this.enabled; this.master.gain.setTargetAtTime(this.enabled ? 0.6 : 0, this.ctx.currentTime, 0.2); return this.enabled; }
   };
 
   // ---------- achtergrond: bewegend heelal (op halve resolutie) ----------
@@ -316,7 +323,7 @@
     trail.push({ x: p.x, y: p.y, t: t }); if (trail.length > 60) trail.shift();
     if (dist > Math.min(W, H) * 0.045) {    // vegen: kleine cirkels onthullen het heelal langs de vingerbaan
       addEvent(p.x, p.y, { R: 0.1 + speed * 0.05, rise: 0.5, hold: 0.3, fall: 1.9, big: false });
-      if (audio.on && t - q.ln > 0.09) { q.ln = t; audio.ping(p.x, p.y, Math.min(1, speed)); }
+      if (audio.on && t - q.ln > 0.12) { q.ln = t; audio.ping(p.x, p.y, Math.min(1, speed)); }
       q.lx = p.x; q.ly = p.y; q.lt = t;
     }
     audio.voiceMove(q.voice, p.x, p.y, Math.min(1, swipeLevel));
