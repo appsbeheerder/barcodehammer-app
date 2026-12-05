@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#170d3a">
+<meta name="robots" content="noindex">
+<title>Lijnenspel Eric deel 4</title>
+<style>
+  html,body{margin:0;height:100%;background:#170d3a;overflow:hidden;overscroll-behavior:none;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none}
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(23,13,58,.72);color:#eef;text-align:center;padding:24px;z-index:2}
+  #start h1{margin:0 0 6px;font-size:1.5rem;font-weight:600;letter-spacing:.02em}
+  #start p{margin:0 0 10px;opacity:.78;max-width:22em;line-height:1.4}
+  button{font:inherit;border:1px solid #22d3ee;background:rgba(34,211,238,.12);color:#eef;border-radius:999px;padding:12px 26px;min-width:15em;cursor:pointer}
+  button.alt{border-color:rgba(255,255,255,.3);background:transparent;opacity:.8}
+  #mute{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:3;min-width:0;padding:8px 14px;display:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Verkleurende stippen die door willekeurige energiegolven bewegen en met elkaar interfereren"></canvas>
+<div id="start">
+  <h1>Lijnenspel deel 4</h1>
+  <p>Verkleurende stippen, golvende energie en een soundscape. Tik of veeg over het scherm om zelf golven, kleur en klank te maken.</p>
+  <button id="go">Start met geluid</button>
+  <button id="nogo" class="alt">Start zonder geluid</button>
+</div>
+<button id="mute" aria-label="Geluid aan of uit">Geluid uit</button>
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  var seed = params.has('seed') ? (parseInt(params.get('seed'), 10) >>> 0) : (Math.random() * 4294967296) >>> 0;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  var rnd = mulberry32(seed);
+
+  var canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  var W, H, dpr, floorY, dots = [], N = 0, quality = 1, rad = 2;
+  var sources = [], sparks = [], pointers = {}, nextEvent = 0.8, energy = 0, swipeLevel = 0;
+  function now() { return performance.now() / 1000; }
+
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight; floorY = H * 0.9;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    var target = Math.round(Math.min(2600, (W * floorY) / 190) * quality), aspect = W / floorY;
+    var rows = Math.max(8, Math.round(Math.sqrt(target / aspect))), cols = Math.max(8, Math.round(rows * aspect));
+    N = cols * rows; dots = new Array(N);
+    var sx = W / cols, sy = floorY / rows;
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++)
+      dots[r * cols + c] = { hx: (c + 0.5) * sx, hy: (r + 0.5) * sy, x: (c + 0.5) * sx, y: (r + 0.5) * sy, f: 0, ph: rnd() * 6.283 };
+    rad = Math.max(1.6, Math.min(W, floorY) / 190);
+  }
+
+  // ---------- energiebronnen ----------
+  function addSource(x, y, o) {
+    o = o || {};
+    var s = { x: x, y: y, t0: now(), amp: o.amp || 0.6 + rnd() * 0.8, lam: W * (0.05 + rnd() * 0.07), cont: !!o.cont,
+      life: o.life || (o.cont ? 7 + rnd() * 6 : 3 + rnd() * 2), vx: o.cont ? (rnd() - 0.5) * W * 0.05 : 0, voice: null };
+    if (sources.length >= 14) { var old = sources.shift(); audio.endVoice(old); }
+    sources.push(s); return s;
+  }
+  function randomEvent() {
+    var cont = rnd() < 0.35, s = addSource(rnd() * W, rnd() * floorY, { cont: cont, amp: cont ? 0.5 + rnd() * 0.5 : 0.7 + rnd() * 0.9 });
+    if (audio.on) audio.onRandom(s);
+  }
+
+  // ---------- geluid ----------
+  var audio = {
+    on: false, enabled: false, ctx: null,
+    scale: [130.81, 146.83, 164.81, 196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99],
+    start: function () {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      var c = this.ctx = new AC(), master = this.master = c.createGain(); master.gain.value = 0;
+      var comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 6;
+      var an = c.createAnalyser(); an.fftSize = 512; if (params.has('test')) window.__an = an;
+      master.connect(comp); comp.connect(an); an.connect(c.destination);
+      var send = this.send = c.createGain(); send.gain.value = 0.5;
+      var dl = c.createDelay(2); dl.delayTime.value = 0.38; var fb = c.createGain(); fb.gain.value = 0.48;
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+      send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
+      // zachte bromtoon op C met kwint en octaaf
+      var df = this.dFilter = c.createBiquadFilter(); df.type = 'lowpass'; df.frequency.value = 260; df.Q.value = 2;
+      var dg = c.createGain(); dg.gain.value = 0.15; df.connect(dg); dg.connect(master); dg.connect(send);
+      [[65.41, 'triangle', 0.5], [65.9, 'triangle', 0.5], [98.0, 'sine', 0.35], [130.8, 'sine', 0.22]].forEach(function (p) {
+        var o = c.createOscillator(); o.type = p[1]; o.frequency.value = p[0]; var g = c.createGain(); g.gain.value = p[2]; o.connect(g); g.connect(df); o.start();
+      });
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.05; lg.gain.value = 130; lfo.connect(lg); lg.connect(df.frequency); lfo.start();
+      // ruis: volgt energie en veegsnelheid
+      var len = c.sampleRate * 3, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), b = 0;
+      for (var i = 0; i < len; i++) { b = b * 0.985 + (Math.random() * 2 - 1) * 0.1; d[i] = b; }
+      var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true;
+      var nf = this.nFilter = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 600; nf.Q.value = 1.2;
+      var ng = this.nGain = c.createGain(); ng.gain.value = 0; ns.connect(nf); nf.connect(ng); ng.connect(master); ng.connect(send); ns.start();
+      master.gain.setTargetAtTime(0.9, c.currentTime, 1.5);
+      this.on = true; this.enabled = true; return true;
+    },
+    pitch: function (y, offset) {
+      var i = Math.round((1 - y / floorY) * (this.scale.length - 1)) + (offset || 0);
+      return this.scale[Math.max(0, Math.min(this.scale.length - 1, i))];
+    },
+    pan: function (x) { return Math.max(-0.9, Math.min(0.9, (x / W) * 2 - 1)); },
+    out: function (g, x) {
+      var c = this.ctx, p = c.createStereoPanner ? c.createStereoPanner() : null;
+      if (p) { p.pan.value = this.pan(x); g.connect(p); p.connect(this.master); p.connect(this.send); } else { g.connect(this.master); g.connect(this.send); }
+      return p;
+    },
+    // pluk: heldere klank bij snelle vegen, rond bij langzame
+    pluck: function (f, x, vol, dur, bright) {
+      if (!this.enabled) return; var c = this.ctx, t = c.currentTime;
+      var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      var o1 = c.createOscillator(); o1.type = 'sine'; o1.frequency.setValueAtTime(f * 1.012, t); o1.frequency.exponentialRampToValueAtTime(f, t + 0.1);
+      var o2 = c.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2.001;
+      var g2 = c.createGain(); g2.gain.setValueAtTime(vol * bright, t); g2.gain.exponentialRampToValueAtTime(0.0005, t + dur * 0.35);
+      o1.connect(g); o2.connect(g2); g2.connect(g); this.out(g, x);
+      o1.start(t); o2.start(t); o1.stop(t + dur + 0.1); o2.stop(t + dur + 0.1);
+    },
+    thump: function (x, vol) {
+      if (!this.enabled) return; var c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.35);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.connect(g); this.out(g, x); o.start(t); o.stop(t + 0.6);
+    },
+    onRandom: function (s) {
+      if (!this.enabled) return; var f = this.pitch(s.y), vol = Math.min(0.26, 0.1 * s.amp);
+      this.pluck(f, s.x, vol, 3.8, 0.25); this.pluck(f * 1.5, s.x, vol * 0.4, 2.4, 0.1);
+      if (s.cont) {
+        var c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.value = f * 0.5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 0.8, t + 1.6);
+        o.connect(g); var p = this.out(g, s.x); o.start(t); s.voice = { o: o, g: g, p: p };
+      }
+    },
+    endVoice: function (s) {
+      if (!s.voice || !this.on) return; var t = this.ctx.currentTime, v = s.voice; s.voice = null;
+      v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.8); v.o.stop(t + 4);
+    },
+    update: function (e, sw) {
+      if (!this.on) return; var t = this.ctx.currentTime, k = Math.min(1, e / 3);
+      this.nGain.gain.setTargetAtTime(this.enabled ? 0.025 + 0.08 * k + 0.16 * sw : 0, t, 0.15);
+      this.nFilter.frequency.setTargetAtTime(400 + 1200 * k + 2600 * sw, t, 0.15);
+      this.dFilter.Q.setTargetAtTime(1.5 + 3 * k, t, 0.5);
+      sources.forEach(function (s) { if (s.voice && s.voice.p) s.voice.p.pan.setTargetAtTime(audio.pan(s.x), t, 0.1); });
+    },
+    toggle: function () { this.enabled = !this.enabled; this.master.gain.setTargetAtTime(this.enabled ? 0.9 : 0, this.ctx.currentTime, 0.2); return this.enabled; }
+  };
+
+  // ---------- veld: som van golven van alle bronnen ----------
+  var C = 0.5;
+  var AMP;
+  function field(d, t) {
+    var fx = 0, fy = 0, f = 0;
+    for (var k = 0; k < sources.length; k++) {
+      var s = sources[k], a = t - s.t0; if (a < 0) continue;
+      var dx = d.hx - s.x, dy = d.hy - s.y, dist = Math.sqrt(dx * dx + dy * dy) || 1, R = C * W * a, e = dist - R;
+      var fade = s.cont ? Math.min(1, a / 1.2) * Math.min(1, (s.life - a) / 1.5) : Math.exp(-a / 1.6);
+      if (fade <= 0.001) continue;
+      var env = s.cont ? (e < 0 ? Math.exp(e / (s.lam * 7)) : Math.exp(-(e * e) / (s.lam * s.lam * 0.5))) : Math.exp(-(e * e) / (s.lam * s.lam * 3));
+      var v = s.amp * fade * env * Math.sin(e / s.lam * 6.2832) / Math.sqrt(1 + dist / (W * 0.18));
+      f += v; fx += dx / dist * v; fy += dy / dist * v;   // radiale verplaatsing: vectoren tellen op = interferentie
+    }
+    d.f = f; d.tx = d.hx + fx * AMP; d.ty = d.hy + fy * AMP;
+  }
+
+  var last = now();
+  function loop() {
+    var t = now(), dt = Math.min(0.05, t - last); last = t;
+    if ((nextEvent -= dt) < 0) { randomEvent(); nextEvent = 1.4 + rnd() * 3.4; }
+    var e = 0;
+    for (var i = sources.length - 1; i >= 0; i--) {
+      var s = sources[i], a = t - s.t0; s.x += s.vx * dt; if (s.x < 0 || s.x > W) s.vx = -s.vx;
+      if (a > s.life) { audio.endVoice(s); sources.splice(i, 1); } else e += s.amp * (s.cont ? 0.5 : Math.exp(-a / 1.6));
+    }
+    energy += (e - energy) * Math.min(1, dt * 2); swipeLevel *= Math.exp(-dt * 3.5);
+    audio.update(energy, Math.min(1, swipeLevel));
+    AMP = Math.min(W, floorY) * 0.07;
+    for (var n = 0; n < N; n++) {
+      var d = dots[n]; field(d, t);
+      var k = Math.min(1, dt * 16); d.x += (d.tx - d.x) * k; d.y += (Math.min(floorY - 2, d.ty) - d.y) * k;
+    }
+    for (var q = sparks.length - 1; q >= 0; q--) { var sp = sparks[q]; sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.vy += 60 * dt; sp.life -= dt; if (sp.life <= 0) sparks.splice(q, 1); }
+    draw(t); requestAnimationFrame(loop);
+    frames++; if (t - fpsT > 3) { var fps = frames / (t - fpsT); frames = 0; fpsT = t; if (fps < 38 && quality > 0.35) { quality *= 0.8; build(); } }
+  }
+  var frames = 0, fpsT = now();
+
+  // ---------- tekenen ----------
+  var HB = 12;
+  function draw(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var g = ctx.createLinearGradient(0, 0, 0, floorY); g.addColorStop(0, '#2a1457'); g.addColorStop(1, '#170d3a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, floorY); ctx.fillStyle = '#04030a'; ctx.fillRect(0, floorY, W, H - floorY);
+    var tier = [[], []], bucketsL = [], i, b;
+    for (b = 0; b < HB; b++) { tier[0].push([]); tier[1].push([]); bucketsL.push([]); }
+    for (var n = 0; n < N; n++) {
+      var d = dots[n], hue = (t * 22 + d.f * 130 + d.hx / W * 110 + d.hy / floorY * 70 + d.ph * 1.5) % 360; if (hue < 0) hue += 360;
+      b = (hue / (360 / HB)) | 0; var big = Math.abs(d.f) > 0.25 ? 1 : 0;
+      tier[big][b].push(d);
+      if (Math.abs(d.f) > 0.08) bucketsL[b].push(d);
+    }
+    // rekbundels van thuispositie naar stip
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 0.8;
+    for (b = 0; b < HB; b++) {
+      var L = bucketsL[b]; if (!L.length) continue;
+      ctx.strokeStyle = 'hsla(' + (b * 30 + 15) + ',90%,60%,0.3)'; ctx.beginPath();
+      for (i = 0; i < L.length; i++) { ctx.moveTo(L[i].hx, L[i].hy); ctx.lineTo(L[i].x, L[i].y); }
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    for (var T = 0; T < 2; T++) for (b = 0; b < HB; b++) {
+      var arr = tier[T][b]; if (!arr.length) continue;
+      var r = rad * (T ? 1.55 : 1); ctx.fillStyle = 'hsl(' + (b * 30 + 15) + ',88%,' + (T ? 68 : 58) + '%)'; ctx.beginPath();
+      for (i = 0; i < arr.length; i++) { ctx.moveTo(arr[i].x + r, arr[i].y); ctx.arc(arr[i].x, arr[i].y, r, 0, 6.2832); }
+      ctx.fill();
+    }
+    // vonken van aanraking
+    ctx.globalCompositeOperation = 'lighter';
+    for (i = 0; i < sparks.length; i++) { var sp = sparks[i], a = Math.max(0, sp.life / sp.max); ctx.fillStyle = 'hsla(' + sp.hue + ',95%,65%,' + a + ')'; ctx.beginPath(); ctx.arc(sp.x, sp.y, 1.5 + 2.5 * a, 0, 6.2832); ctx.fill(); }
+    ctx.globalCompositeOperation = 'source-over';
+    // spiegeling in de vloer
+    ctx.save(); ctx.beginPath(); ctx.rect(0, floorY, W, H - floorY); ctx.clip(); ctx.globalAlpha = 0.28;
+    for (b = 0; b < HB; b++) {
+      var m0 = tier[0][b], m1 = tier[1][b]; if (!m0.length && !m1.length) continue;
+      ctx.fillStyle = 'hsl(' + (b * 30 + 15) + ',88%,58%)'; ctx.beginPath();
+      [m0, m1].forEach(function (arr) { for (var j = 0; j < arr.length; j++) { var my = floorY + (floorY - arr[j].y) * 0.5; if (my > H) continue; ctx.moveTo(arr[j].x + rad, my); ctx.arc(arr[j].x, my, rad, 0, 6.2832); } });
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // ---------- aanraken en vegen ----------
+  function spark(x, y, n, hue, sp) {
+    for (var i = 0; i < n; i++) { var a = rnd() * 6.283, v = (20 + rnd() * 90) * sp; if (sparks.length < 260) sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, life: 0.5 + rnd() * 0.7, max: 1.2, hue: hue }); }
+  }
+  function pos(e) { return { x: e.clientX, y: Math.min(e.clientY, floorY - 2) }; }
+  function hueAt(x, y, t) { return ((t * 22 + x / W * 110 + y / floorY * 70) % 360 + 360) % 360 | 0; }
+  canvas.addEventListener('pointerdown', function (e) {
+    var p = pos(e), t = now(); canvas.setPointerCapture(e.pointerId);
+    pointers[e.pointerId] = { x: p.x, y: p.y, lx: p.x, ly: p.y, lt: t, ln: 0 };
+    addSource(p.x, p.y, { amp: 1.5, life: 3.5 }); swipeLevel = Math.max(swipeLevel, 0.5);
+    spark(p.x, p.y, 28, hueAt(p.x, p.y, t), 2.2);
+    if (audio.on) { audio.thump(p.x, 0.32); audio.pluck(audio.pitch(p.y), p.x, 0.22, 3.2, 0.3); audio.pluck(audio.pitch(p.y, 2), p.x, 0.1, 2, 0.15); }
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    var q = pointers[e.pointerId]; if (!q) return; var p = pos(e), t = now();
+    var dx = p.x - q.lx, dy = p.y - q.ly, dist = Math.hypot(dx, dy), dtt = Math.max(0.001, t - q.lt);
+    swipeLevel = Math.max(swipeLevel, Math.min(1, dist / dtt / 1400));
+    if (dist > Math.min(W, H) * 0.06) {                       // vegen: golf per stukje weg
+      var speed = Math.min(1.5, dist / dtt / 900);
+      addSource(p.x, p.y, { amp: 0.6 + speed * 0.7, life: 2.4 });
+      spark(p.x, p.y, 5, hueAt(p.x, p.y, t), 1 + speed);
+      if (audio.on && t - q.ln > 0.08) { q.ln = t; audio.pluck(audio.pitch(p.y), p.x, 0.09 + speed * 0.1, 1.2 + (1 - speed) * 1.6, 0.15 + speed * 0.5); }
+      q.lx = p.x; q.ly = p.y; q.lt = t;
+    }
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function (e) { delete pointers[e.pointerId]; }); });
+
+  var startEl = document.getElementById('start'), muteEl = document.getElementById('mute');
+  document.getElementById('go').addEventListener('click', function () {
+    var ok = false; try { ok = audio.start(); } catch (e) { ok = false; }
+    if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+    startEl.style.display = 'none'; muteEl.style.display = ok ? 'block' : 'none'; muteEl.textContent = 'Geluid uit';
+  });
+  document.getElementById('nogo').addEventListener('click', function () { startEl.style.display = 'none'; });
+  muteEl.addEventListener('click', function () { muteEl.textContent = audio.toggle() ? 'Geluid uit' : 'Geluid aan'; });
+  function keepAwake() { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); }
+  document.addEventListener('visibilitychange', function () {
+    if (!audio.ctx) return; if (document.hidden) audio.ctx.suspend(); else { audio.ctx.resume(); keepAwake(); }
+  });
+  window.addEventListener('resize', build);
+  build(); keepAwake(); randomEvent(); randomEvent(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
