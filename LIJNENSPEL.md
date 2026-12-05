@@ -46,8 +46,12 @@ punten, toonhoogte en stereopositie volgen de positie, ruis en drone volgen de
 spanning en veegsnelheid.
 Op verzoek zijn de losse **tonen** verwijderd: klokjes bij het verschijnen en
 verdwijnen van aantrekkingspunten, tonen bij aanraken en vegen, de glinsterende
-sterretjes en de stijgende spanningstoon. Dronebrom, ruis en de stemmen die de punten
-volgen blijven. Piek 0,65, geen clipping, 0 % onder 100 Hz (headless Chromium).
+sterretjes en de stijgende spanningstoon. Daarna bleken de **stemmen** die de punten volgden nog als hoge, stijgende en dalende
+tonen hoorbaar; die zijn vervangen door gefilterde ruis (bandpass, lage Q) waarvan de
+kleur en stereopositie de positie volgen. Er blijft alleen een vaste dronebrom
+(110/165/220 Hz, alleen de filterhelderheid varieert) plus ruis over; geen enkele
+stemtoon verandert nog van toonhoogte. Piek 0,31, geen clipping, 0 % onder 100 Hz
+(headless Chromium).
 
 ### Deel 2 — geschiedenis van de soundscape
 Verzoek: *rustig vibrato, behalve als alles uit elkaar spat.*

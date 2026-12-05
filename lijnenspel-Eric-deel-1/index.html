@@ -225,7 +225,7 @@
       for (var i = 0; i < len; i++) { b = b * 0.985 + (Math.random() * 2 - 1) * 0.1; d[i] = b; }
       var xf = Math.floor(c.sampleRate * 0.6);
       for (var z = 0; z < xf; z++) { var w = z / xf; d[len - xf + z] = d[len - xf + z] * Math.cos(w * 1.5708) + d[z] * Math.sin(w * 1.5708); }
-      var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true; ns.loopEnd = (len - xf) / c.sampleRate;
+      this.noiseBuf = buf; this.noiseLen = len - xf; var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true; ns.loopEnd = (len - xf) / c.sampleRate;
       var nf = this.nFilter = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 500; nf.Q.value = 1;
       var ng = this.nGain = c.createGain(); ng.gain.value = 0.01; ns.connect(nf); nf.connect(ng); ng.connect(master); ng.connect(send); ns.start();
       master.gain.setTargetAtTime(0.6, c.currentTime, 1.5);
@@ -250,18 +250,19 @@
     },
     // een stem per aantrekkingspunt (of vinger): twee oscillatoren, toon/plek/volume volgen het punt
     voiceNew: function (x, y) {
-      var c = this.ctx, t = c.currentTime, o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
-      o1.type = 'sine'; o2.type = 'triangle'; var f = this.pitch(y); o1.frequency.value = f; o2.frequency.value = f * 2.003; g2.gain.value = 0.3;
-      g.gain.setValueAtTime(0, t); o1.connect(g); o2.connect(g2); g2.connect(g); var p = this.route(g, x, 0.9); o1.start(); o2.start();
-      return { o1: o1, o2: o2, g: g, p: p, lm: 0 };
+      var c = this.ctx, t = c.currentTime, o = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();   // geen toon meer: gefilterde ruis (lage Q)
+      o.buffer = this.noiseBuf; o.loop = true; o.loopEnd = this.noiseLen / c.sampleRate; f.type = 'bandpass'; f.Q.value = 0.6; f.frequency.value = this.freq(y);
+      g.gain.setValueAtTime(0, t); o.connect(f); f.connect(g); var p = this.route(g, x, 0.7); o.start(0, Math.random() * 2);
+      return { o1: o, f: f, g: g, p: p, lm: 0 };
     },
+    freq: function (y) { return 250 + 1100 * (1 - y / floorY); },
     voiceSet: function (v, x, y, vol, tc) {
-      if (!v) return; var t = this.ctx.currentTime, f = this.pitch(y);
-      v.o1.frequency.setTargetAtTime(f, t, 0.25); v.o2.frequency.setTargetAtTime(f * 2.003, t, 0.25);
-      if (v.p) v.p.pan.setTargetAtTime(this.pan(x), t, 0.15); v.g.gain.setTargetAtTime(this.enabled ? vol : 0, t, tc || 0.3);
+      if (!v) return; var t = this.ctx.currentTime;
+      v.f.frequency.setTargetAtTime(this.freq(y), t, 0.4);
+      if (v.p) v.p.pan.setTargetAtTime(this.pan(x), t, 0.15); v.g.gain.setTargetAtTime(this.enabled ? vol * 0.35 : 0, t, tc || 0.3);
     },
     voiceEnd: function (v) {
-      if (!v) return; var t = this.ctx.currentTime; v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.45); v.o1.stop(t + 3); v.o2.stop(t + 3);
+      if (!v) return; var t = this.ctx.currentTime; v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.45); v.o1.stop(t + 3);
     },
     wellStart: function (w, t) {
       if (!this.on) return; var p = wellPos(w, t); w.voice = this.voiceNew(p[0], p[1]);
