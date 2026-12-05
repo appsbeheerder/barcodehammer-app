@@ -9,10 +9,23 @@
 <style>
   html,body{margin:0;height:100%;background:#0a0f2c;overflow:hidden;overscroll-behavior:none}
   canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none}
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,15,44,.72);color:#eef;text-align:center;padding:24px;z-index:2;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  #start h1{margin:0 0 6px;font-size:1.5rem;font-weight:600;letter-spacing:.02em}
+  #start p{margin:0 0 10px;opacity:.78;max-width:22em;line-height:1.4}
+  button{font:inherit;border:1px solid #22d3ee;background:rgba(34,211,238,.12);color:#eef;border-radius:999px;padding:12px 26px;min-width:15em;cursor:pointer}
+  button.alt{border-color:rgba(255,255,255,.3);background:transparent;opacity:.8}
+  #mute{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:3;min-width:0;padding:8px 14px;display:none;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Wolken van stippen en lijnen met willekeurige bliksem en energiegolven"></canvas>
+<div id="start">
+  <h1>Lijnenspel deel 2</h1>
+  <p>Wolken die zich opladen, ontladen en uit elkaar spatten, met een soundscape met rustig vibrato dat meebeweegt met alles wat er gebeurt. Tik om een wolk te laten ontladen.</p>
+  <button id="go">Start met geluid</button>
+  <button id="nogo" class="alt">Start zonder geluid</button>
+</div>
+<button id="mute" aria-label="Geluid aan of uit">Geluid uit</button>
 <script>
 (function () {
   'use strict';
@@ -27,7 +40,7 @@
 
   var canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
   var W, H, dpr, groundY;
-  var clouds = [], bolts = [], rings = [], flash = 0, nextEvent = 2;
+  var clouds = [], bolts = [], rings = [], flash = 0, nextEvent = 2, burstHeat = 0;
   var touch = null;
 
   function makeCloud(i, cols, rows) {
@@ -58,7 +71,9 @@
     W = window.innerWidth; H = window.innerHeight; groundY = H * 0.9;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     var cols = W > H ? 5 : 3, rows = W > H ? 3 : 4;
+    audio.dropVoices();
     clouds = []; for (var i = 0; i < cols * rows; i++) clouds.push(makeCloud(i, cols, rows));
+    audio.makeVoices();
     var t = performance.now() / 1000;
     clouds.forEach(function (c) { var m = center(c, t); c.pts.forEach(function (p) { p.x = m[0] + p.ox * c.rx * W; p.y = m[1] + p.oy * c.ry * Math.min(W, groundY) * 2; }); });
   }
@@ -86,36 +101,159 @@
   }
   function discharge(c, t, fx, fy) {
     var m = fx !== undefined ? [fx, fy] : center(c, t);
-    var tx, ty, others = clouds.filter(function (o) { return o !== c && o.state === 0; });
+    var tgt = null, tx, ty, others = clouds.filter(function (o) { return o !== c && o.state === 0; });
     if (!others.length) others = [c];
     if (rnd() < 0.88) {
       others.sort(function (a, b) { var A = center(a, t), B = center(b, t); return Math.hypot(A[0] - m[0], A[1] - m[1]) - Math.hypot(B[0] - m[0], B[1] - m[1]); });
-      var o = others[Math.min(others.length - 1, (rnd() * rnd() * 5) | 0)], om = center(o, t); tx = om[0] + (rnd() - 0.5) * o.rx * W; ty = om[1]; o.charge = Math.min(1, o.charge + 0.3); o.kick = 1; o.hits += 1;
+      var o = others[Math.min(others.length - 1, (rnd() * rnd() * 5) | 0)], om = center(o, t); tx = om[0] + (rnd() - 0.5) * o.rx * W; ty = om[1]; o.charge = Math.min(1, o.charge + 0.3); o.kick = 1; o.hits += 1; tgt = o;
     } else { tx = m[0] + (rnd() - 0.5) * W * 0.3; ty = groundY; }
     bolts = bolts.concat(bolt(m[0], m[1], tx, ty, 0));
     flash = 0.3; c.charge *= 0.15;
     rings.push({ x: m[0], y: m[1], r: 0, a: 1 });
     c.kick = 1;
+    audio.zap(m, tgt, tx, ty);
   }
   function randomEvent(t) {
     var alive = clouds.filter(function (q) { return q.state === 0; }); if (!alive.length) return;
     var c = alive[(rnd() * alive.length) | 0], roll = rnd();
     if (roll < 0.4 || c.charge > 0.9) discharge(c, t);
-    else { var m = center(c, t); rings.push({ x: m[0], y: m[1], r: 0, a: 1 }); c.kick = 1; c.charge = Math.min(1, c.charge + 0.3); }
+    else { var m = center(c, t); rings.push({ x: m[0], y: m[1], r: 0, a: 1 }); c.kick = 1; c.charge = Math.min(1, c.charge + 0.3); audio.ring(m); }
   }
 
   function burst(c, t) {
-    var m = center(c, t); c.state = 1; c.st = 0; flash = Math.max(flash, 0.2);
+    var m = center(c, t); c.state = 1; c.st = 0; flash = Math.max(flash, 0.2); burstHeat = Math.min(2, burstHeat + 0.7); audio.burst(m);
     rings.push({ x: m[0], y: m[1], r: 0, a: 1, src: c });
     c.pts.forEach(function (p) {
       var dx = p.x - m[0], dy = p.y - m[1], d = Math.hypot(dx, dy) || 1, v = 160 + rnd() * 380;
       p.vx += dx / d * v + (rnd() - 0.5) * 120; p.vy += dy / d * v + (rnd() - 0.5) * 120 - 60;
     });
   }
+  // ---------- geluid ----------
+  // - elke wolk is een zachte stem met rustig vibrato; toon volgt de wolk, helderder naarmate de wolk meer energie heeft
+  // - bliksem: snelle zwiep, donderslag en tonen bij bron en doel; schokgolf: zachte zwiep; treffer: klein klokje
+  // - uit elkaar spatten: krachtige klap en scherven; het rustige vibrato verdwijnt dan en maakt plaats voor een wilde trilling
+  // - nieuwe wolk: stijgend klokje
+  var audio = {
+    on: false, enabled: false, ctx: null, active: 0, lu: 0, lv: 0, voices: [], noiseBuf: null, noiseLen: 0,
+    scale: [110, 130.81, 146.83, 164.81, 196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25],
+    start: function () {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      var c = this.ctx = new AC({ latencyHint: 'playback' }), master = this.master = c.createGain(); master.gain.value = 0;
+      var comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 24; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.35;
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90; hp.Q.value = 0.6;     // niets onder 90 Hz naar de luidspreker
+      var outG = c.createGain(); outG.gain.value = 1.0; var an = c.createAnalyser(); an.fftSize = 512; if (params.has('test')) window.__an = an;
+      master.connect(hp); hp.connect(comp); comp.connect(outG); outG.connect(an); an.connect(c.destination);
+      var send = this.send = c.createGain(); send.gain.value = 0.5;
+      var dl = c.createDelay(2); dl.delayTime.value = 0.42; var fb = c.createGain(); fb.gain.value = 0.47;
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1900;
+      send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
+      // gedeeld vibrato: rustig (4,6 Hz, kleine diepte) en een wilde trilling die alleen bij uit elkaar spatten meedoet
+      var l1 = c.createOscillator(), g1 = this.vib1 = c.createGain(); l1.frequency.value = 4.6; g1.gain.value = 10; l1.connect(g1); l1.start();
+      var l2 = c.createOscillator(), g2 = this.vib2 = c.createGain(); l2.type = 'triangle'; l2.frequency.value = 9.7; g2.gain.value = 0; l2.connect(g2); l2.start();
+      // bromtoon op A
+      var df = this.dFilter = c.createBiquadFilter(); df.type = 'lowpass'; df.frequency.value = 600; df.Q.value = 1.2;
+      var dg = c.createGain(); dg.gain.value = 0.07; df.connect(dg); dg.connect(master); dg.connect(send);
+      [[110, 'sine', 0.7], [110.4, 'sine', 0.5], [164.81, 'triangle', 0.3], [220, 'sine', 0.25]].forEach(function (q) {
+        var o = c.createOscillator(); o.type = q[1]; o.frequency.value = q[0]; var g = c.createGain(); g.gain.value = q[2]; o.connect(g); g.connect(df); o.start();
+      });
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.04; lg.gain.value = 250; lfo.connect(lg); lg.connect(df.frequency); lfo.start();
+      // ruis voor lucht en zwiepen (naadloze lus)
+      var len = c.sampleRate * 3, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), b = 0;
+      for (var i = 0; i < len; i++) { b = b * 0.985 + (Math.random() * 2 - 1) * 0.1; d[i] = b; }
+      var xf = Math.floor(c.sampleRate * 0.6);
+      for (var z = 0; z < xf; z++) { var w = z / xf; d[len - xf + z] = d[len - xf + z] * Math.cos(w * 1.5708) + d[z] * Math.sin(w * 1.5708); }
+      this.noiseBuf = buf; this.noiseLen = len - xf;
+      var ns = c.createBufferSource(); ns.buffer = buf; ns.loop = true; ns.loopEnd = this.noiseLen / c.sampleRate;
+      var nf = this.nFilter = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 600; nf.Q.value = 0.8;
+      var ng = this.nGain = c.createGain(); ng.gain.value = 0.008; ns.connect(nf); nf.connect(ng); ng.connect(master); ng.connect(send); ns.start();
+      master.gain.setTargetAtTime(0.6, c.currentTime, 1.5);
+      this.on = true; this.enabled = true; this.makeVoices();
+      return true;
+    },
+    pitch: function (y) { var i = Math.round((1 - y / groundY) * (this.scale.length - 1)); return this.scale[Math.max(0, Math.min(this.scale.length - 1, i))]; },
+    pan: function (x) { return Math.max(-0.9, Math.min(0.9, (x / W) * 2 - 1)); },
+    route: function (g, x, wet) {
+      var c = this.ctx, p = c.createStereoPanner ? c.createStereoPanner() : null, tail = p || g;
+      if (p) { p.pan.value = this.pan(x); g.connect(p); }
+      tail.connect(this.master); var w = c.createGain(); w.gain.value = wet === undefined ? 0.8 : wet; tail.connect(w); w.connect(this.send); return p;
+    },
+    tone: function (type, f0, f1, att, dur, vol, x, wet, d0) {
+      if (!this.on || !this.enabled || (this.active > 24 && vol < 0.2)) return;
+      var c = this.ctx, t = c.currentTime + (d0 || 0), o = c.createOscillator(), g = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(0.0003, t + dur);
+      o.connect(g); this.route(g, x, wet); o.start(t); o.stop(t + dur + 0.1);
+      this.active++; var self = this; o.onended = function () { self.active--; try { g.disconnect(); } catch (e) {} };
+    },
+    whoosh: function (f0, f1, dur, vol, x, d0, peak) {
+      if (!this.on || !this.enabled) return;
+      var c = this.ctx, t = c.currentTime + (d0 || 0), s = c.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true; s.loopEnd = this.noiseLen / c.sampleRate;
+      var f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * (peak || 0.45)); g.gain.linearRampToValueAtTime(0, t + dur);
+      s.connect(f); f.connect(g); this.route(g, x, 0.9); s.start(t, rnd() * 1.5); s.stop(t + dur + 0.1);
+    },
+    // wolkstemmen
+    makeVoices: function () {
+      if (!this.on) return; var c = this.ctx; this.voices = [];
+      clouds.forEach(function (cl) {
+        var o = c.createOscillator(), g = c.createGain(), v = audio.vib1, v2 = audio.vib2;
+        o.type = 'sine'; o.frequency.value = 220; g.gain.value = 0; v.connect(o.detune); v2.connect(o.detune);
+        o.connect(g); var p = audio.route(g, W / 2, 0.9); o.start(); cl.voice = { o: o, g: g, p: p };
+        audio.voices.push(cl.voice);
+      });
+    },
+    dropVoices: function () {
+      if (!this.on) return; var t = this.ctx.currentTime;
+      this.voices.forEach(function (v) { v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.2); v.o.stop(t + 1.5); });
+      this.voices = [];
+    },
+    zap: function (m, tgt, tx, ty) {
+      if (!this.on) return; var f = this.pitch(m[1]);
+      this.tone('sine', 1900, 340, 0.03, 0.5, 0.045, m[0], 0.7); this.whoosh(2600, 500, 0.5, 0.045, m[0], 0, 0.15);
+      this.whoosh(300, 150, 2.4, 0.09, tx, 0.2, 0.2);                                             // donder
+      this.tone('sine', f * 2, f * 2, 0.03, 2.0, 0.05, m[0], 1); this.tone('sine', this.pitch(ty) * 2, this.pitch(ty) * 2, 0.03, 2.0, 0.045, tx, 1, 0.14);
+      this.ring(m, 0.6);
+    },
+    ring: function (m, k) {
+      if (!this.on) return; var f = this.pitch(m[1]), q = k || 1;
+      this.tone('sine', f * 1.5, f * 0.8, 0.06, 1.7, 0.05 * q, m[0], 1); this.whoosh(300, 900, 1.3, 0.04 * q, m[0], 0, 0.4);
+    },
+    hit: function (m) { if (!this.on) return; var f = this.pitch(m[1]) * 2; this.tone('sine', f, f, 0.03, 1.4, 0.04, m[0], 1); },
+    burst: function (m) {
+      if (!this.on) return; var f = this.pitch(m[1]);
+      this.tone('sine', f * 2, f, 0.02, 0.9, 0.11, m[0], 0.8);                                       // klap
+      this.whoosh(3400, 320, 2.1, 0.13, m[0], 0, 0.06);                                              // scherven en lucht
+      for (var i = 0; i < 5; i++) { var q = this.scale[6 + ((rnd() * 7) | 0)] * (1 + (rnd() - 0.5) * 0.02); this.tone('sine', q * 2, q * 0.9, 0.02, 1.0 + rnd() * 1.2, 0.03, m[0] + (rnd() - 0.5) * W * 0.3, 1, i * 0.04); }
+    },
+    birth: function (m) { if (!this.on) return; var f = this.pitch(m[1]); this.tone('sine', f, f * 2, 0.5, 2.6, 0.045, m[0], 1); this.tone('sine', f * 2, f * 2, 0.03, 1.8, 0.03, m[0], 1, 0.4); },
+    update: function (t) {
+      if (!this.on) return; var ct = this.ctx.currentTime; if (ct - this.lu < 0.1) return; this.lu = ct;
+      var n = clouds.length, burstFrac = 0, charge = 0, i;
+      for (i = 0; i < n; i++) { if (clouds[i].state === 1 || clouds[i].state === 2) burstFrac++; charge += clouds[i].charge; }
+      burstFrac /= n; charge /= n;
+      var chaos = Math.min(1, Math.max(burstHeat, burstFrac * 1.5));               // 0 = rustig, 1 = alles spat uit elkaar
+      this.vib1.gain.setTargetAtTime(10 * (1 - Math.min(1, chaos * 1.5)), ct, 0.3);  // rustig vibrato verdwijnt bij uit elkaar spatten
+      this.vib2.gain.setTargetAtTime(95 * chaos, ct, 0.2);                           // wilde trilling neemt het over
+      this.nGain.gain.setTargetAtTime(this.enabled ? 0.008 + 0.025 * charge + 0.05 * chaos : 0, ct, 0.3);
+      this.nFilter.frequency.setTargetAtTime(500 + 900 * charge + 1600 * chaos, ct, 0.3);
+      this.dFilter.frequency.setTargetAtTime(500 + 700 * charge, ct, 0.5);
+      if (ct - this.lv < 0.2) return; this.lv = ct;                                  // wolkstemmen: 5x per seconde
+      for (i = 0; i < n; i++) {
+        var cl = clouds[i], v = cl.voice; if (!v) continue; var m = center(cl, t), f = this.pitch(m[1]);
+        v.o.frequency.setTargetAtTime(f, ct, 0.3); v.o.detune.setTargetAtTime(cl.charge * 30, ct, 0.4);
+        if (v.p) v.p.pan.setTargetAtTime(this.pan(m[0]), ct, 0.2);
+        v.g.gain.setTargetAtTime(this.enabled ? (0.006 + 0.014 * cl.charge) * cl.alpha : 0, ct, 0.25);
+      }
+    },
+    toggle: function () { this.enabled = !this.enabled; this.master.gain.setTargetAtTime(this.enabled ? 0.6 : 0, this.ctx.currentTime, 0.2); return this.enabled; }
+  };
+
   var last = performance.now(), run = true;
   function loop(now) {
     if (!run) return;
-    var dt = Math.min(0.033, (now - last) / 1000); last = now; var t = now / 1000;
+    if (now - last < 28) { requestAnimationFrame(loop); return; }
+    var dt = Math.min(0.05, (now - last) / 1000); last = now; var t = now / 1000;
+    burstHeat *= Math.exp(-dt * 0.3);
 
     if ((nextEvent -= dt) < 0) { randomEvent(t); nextEvent = 3 + rnd() * 5; }
     clouds.forEach(function (c) { c.charge = Math.min(1, c.charge + dt * (0.018 + rnd() * 0.006)); c.kick *= Math.exp(-3 * dt); });
@@ -132,7 +270,7 @@
         c.hits = Math.max(0, c.hits - dt * 0.04);
         rings.forEach(function (r) {
           if (r.src === c || (r.hit && r.hit.indexOf(c) >= 0)) return;
-          if (Math.abs(Math.hypot(m[0] - r.x, m[1] - r.y) - r.r) < c.rx * W * 0.8) { (r.hit = r.hit || []).push(c); c.hits += 0.7; c.kick = 1; }
+          if (Math.abs(Math.hypot(m[0] - r.x, m[1] - r.y) - r.r) < c.rx * W * 0.8) { (r.hit = r.hit || []).push(c); c.hits += 0.7; c.kick = 1; audio.hit(m); }
         });
         if (c.hits >= c.limit) burst(c, t);
       } else if (c.state === 1) { c.alpha = Math.max(0, 1 - c.st / 3); if (c.st > 3) { c.state = 2; c.st = 0; c.alpha = 0; c.charge = 0; c.hits = 0; } }
@@ -151,7 +289,7 @@
           });
           var nm = center(c, t);
           c.pts.forEach(function (p) { p.vx = p.vy = 0; p.x = nm[0] + p.ox * c.rx * W; p.y = nm[1] + p.oy * c.ry * Math.min(W, groundY) * 2; });
-          c.state = 3; c.st = 0; c.limit = params.has('fragiel') ? 0.8 : 2.5 + rnd() * 1.5; c.charge = rnd() * 0.3;
+          c.state = 3; c.st = 0; c.limit = params.has('fragiel') ? 0.8 : 2.5 + rnd() * 1.5; c.charge = rnd() * 0.3; audio.birth(nm);
         }
       }
       else { c.alpha = Math.min(1, c.st / 2.5); if (c.st > 2.5) { c.state = 0; c.alpha = 1; } }
@@ -171,6 +309,7 @@
     });
     if (touch && touch.fire) { touch.fire = false; var best = null, bd = 1e9; clouds.forEach(function (c) { var m = center(c, t), d = Math.hypot(m[0] - touch.x, m[1] - touch.y); if (d < bd) { bd = d; best = c; } }); if (best) discharge(best, t); }
 
+    audio.update(t);
     draw(t);
     requestAnimationFrame(loop);
   }
@@ -235,8 +374,17 @@
   canvas.addEventListener('pointermove', function (e) { if (touch) { var f = touch.fire; touch = pos(e); touch.fire = f; } });
   ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { touch = null; }); });
 
+  var startEl = document.getElementById('start'), muteEl = document.getElementById('mute');
+  document.getElementById('go').addEventListener('click', function () {
+    var ok = false; try { ok = audio.start(); } catch (err) { ok = false; }
+    if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+    startEl.style.display = 'none'; muteEl.style.display = ok ? 'block' : 'none'; muteEl.textContent = 'Geluid uit';
+  });
+  document.getElementById('nogo').addEventListener('click', function () { startEl.style.display = 'none'; });
+  muteEl.addEventListener('click', function () { muteEl.textContent = audio.toggle() ? 'Geluid uit' : 'Geluid aan'; });
+
   function keepAwake() { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); }
-  document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) { last = performance.now(); keepAwake(); requestAnimationFrame(loop); } });
+  document.addEventListener('visibilitychange', function () { run = !document.hidden; if (audio.ctx) { if (run) audio.ctx.resume(); else audio.ctx.suspend(); } if (run) { last = performance.now(); keepAwake(); requestAnimationFrame(loop); } });
   window.addEventListener('resize', build);
   build(); keepAwake(); requestAnimationFrame(loop);
 })();
