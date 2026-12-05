@@ -91,20 +91,24 @@
       var comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 24; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.35;
       var outG = c.createGain(); outG.gain.value = 0.7;
       var an = c.createAnalyser(); an.fftSize = 512; if (params.has('test')) window.__an = an;
-      master.connect(comp); comp.connect(outG); outG.connect(an); an.connect(c.destination);
-      // lange galm: gegenereerde ruimte-impuls van ongeveer 5 seconden
-      var len = Math.floor(c.sampleRate * 3.2), ir = c.createBuffer(2, len, c.sampleRate);
-      for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch), lp1 = 0; for (var i = 0; i < len; i++) { lp1 += ((Math.random() * 2 - 1) - lp1) * 0.35; d[i] = lp1 * Math.pow(1 - i / len, 2.8); } }
-      var conv = c.createConvolver(); conv.buffer = ir;
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90; hp.Q.value = 0.6;
+      master.connect(hp); hp.connect(comp); comp.connect(outG); outG.connect(an); an.connect(c.destination);
+      // lichte ruimteklank: drie terugkoppelende vertragingen, gedempt en verspreid over links/rechts
       var send = this.send = c.createGain(); send.gain.value = 1;
-      var wet = c.createGain(); wet.gain.value = 0.85; send.connect(conv); conv.connect(wet); wet.connect(master);
+      var wet = c.createGain(); wet.gain.value = 0.6; wet.connect(master);
+      [[0.29, -0.7], [0.43, 0.7], [0.61, 0]].forEach(function (p) {
+        var dl = c.createDelay(1.5), fb = c.createGain(), lp = c.createBiquadFilter(), pn = c.createStereoPanner ? c.createStereoPanner() : null;
+        dl.delayTime.value = p[0]; fb.gain.value = 0.5; lp.type = 'lowpass'; lp.frequency.value = 1600;
+        send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl);
+        if (pn) { pn.pan.value = p[1]; lp.connect(pn); pn.connect(wet); } else lp.connect(wet);
+      });
       // bromtoon van de ruimte: grondtonen met langzame filterbeweging
-      var df = this.dFilter = c.createBiquadFilter(); df.type = 'lowpass'; df.frequency.value = 240; df.Q.value = 1.5;
-      var dg = c.createGain(); dg.gain.value = 0.2; df.connect(dg); dg.connect(master); dg.connect(send);
-      [[36.71, 'sine', 0.7], [36.9, 'sine', 0.5], [55.0, 'triangle', 0.4], [55.25, 'triangle', 0.3], [82.41, 'sine', 0.35], [110.2, 'sine', 0.2]].forEach(function (p) {
+      var df = this.dFilter = c.createBiquadFilter(); df.type = 'lowpass'; df.frequency.value = 700; df.Q.value = 1.2;
+      var dg = c.createGain(); dg.gain.value = 0.11; df.connect(dg); dg.connect(master); dg.connect(send);
+      [[110, 'sine', 0.7], [110.4, 'sine', 0.5], [164.81, 'triangle', 0.35], [165.3, 'triangle', 0.3], [220, 'sine', 0.3], [329.63, 'sine', 0.12]].forEach(function (p) {
         var o = c.createOscillator(); o.type = p[1]; o.frequency.value = p[0]; var g = c.createGain(); g.gain.value = p[2]; o.connect(g); g.connect(df); o.start();
       });
-      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.028; lg.gain.value = 110; lfo.connect(lg); lg.connect(df.frequency); lfo.start();
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.028; lg.gain.value = 380; lfo.connect(lg); lg.connect(df.frequency); lfo.start();
       // glasachtige hoge tonen die zacht zwellen en wegzakken, elk met eigen traagheid
       [[440, 0.041], [659.25, 0.067], [880.5, 0.053], [1318.5, 0.029]].forEach(function (p, i) {
         var o = c.createOscillator(); o.type = 'sine'; o.frequency.value = p[0];
@@ -151,14 +155,14 @@
     // cirkel opent: stijgende veeg, zwellend akkoord en ruisgolf
     open: function (x, y, size) {
       if (!this.enabled) return; var f = this.pitch(y, -2);
-      this.tone('sine', f * 0.5, f * 2, 0, 1.4, 4.2, 0.09 * size, x, 1);
+      this.tone('sine', f, f * 2.6, 0, 1.4, 4.2, 0.08 * size, x, 1);
       this.tone('sine', f, f, 0.1, 1.6, 5.5, 0.05 * size, x, 1); this.tone('sine', f * 1.5, f * 1.5, 0.3, 1.8, 5.5, 0.04 * size, x, 1); this.tone('triangle', f * 2.0, f * 2.0, 0.5, 2, 5, 0.018 * size, x, 1);
       this.whoosh(250, 2200, 3, 0.07 * size, x);
     },
     // stippen komen terug: dalende klank
     close: function (x, y) {
       if (!this.enabled) return; var f = this.pitch(y, 1);
-      this.tone('sine', f * 2, f * 0.5, 0, 0.6, 3.6, 0.06, x, 1); this.tone('sine', 62, 38, 0, 0.1, 2.2, 0.16, x, 0.4);
+      this.tone('sine', f * 2, f * 0.5, 0, 0.6, 3.6, 0.06, x, 1); this.tone('sine', 150, 100, 0, 0.1, 1.8, 0.08, x, 0.4);
       this.whoosh(1800, 200, 2.6, 0.04, x);
     },
     twinkle: function () {
@@ -166,7 +170,7 @@
       this.tone('sine', f, f, 0, 0.01, 2.4, 0.035, x, 1); this.tone('sine', f * 2.76, f * 2.76, 0, 0.005, 0.9, 0.01, x, 1);
     },
     boom: function (x, y) {
-      if (!this.enabled) return; this.tone('sine', 78, 32, 0, 0.01, 1.8, 0.3, x, 0.5); this.whoosh(150, 900, 1.2, 0.07, x);
+      if (!this.enabled) return; this.tone('sine', 190, 105, 0, 0.01, 1.4, 0.16, x, 0.5); this.whoosh(150, 900, 1.2, 0.07, x);
     },
     ping: function (x, y, speed) {
       if (!this.enabled) return; var f = this.pitch(y);
