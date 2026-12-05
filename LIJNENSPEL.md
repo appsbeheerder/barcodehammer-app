@@ -6,7 +6,7 @@ HTML/JS, geen buildstap, elk deel is één bestand `index.html`.
 | Deel | Map | Onderwerp | Geluid |
 |---|---|---|---|
 | 1 | `lijnenspel-Eric-deel-1/` | Stippenraster met oranje lijnen en aantrekkingspunten | meebewegende soundscape |
-| 2 | `lijnenspel-Eric-deel-2/` | Wolken, energie, bliksem, schokgolven, uit elkaar spattende wolken | weergeluiden + rustig vibrato |
+| 2 | `lijnenspel-Eric-deel-2/` | Wolken, energie, bliksem, schokgolven, rustig uitdovende wolken | weergeluiden + rustig vibrato |
 | 3 | `lijnenspel-Eric-deel-3/` | Gegolfde horizontale lijnen met interferentie | soundscape |
 | 4 | `lijnenspel-Eric-deel-4/` | Verkleurende stippen, patronen, dunne rode lijnen | soundscape, reageert op aanraken/vegen |
 | 5 | `lijnenspel-Eric-deel-5/` | Stippen die uitvergroten en vervagen, kosmisch | kosmische soundscape |
@@ -106,6 +106,14 @@ Verzoek: *rustig vibrato, behalve als alles uit elkaar spat.*
    energy × (0,008 + 0,035 × vlaag) + nawerking; de filterfrequentie stijgt mee.
    Bij rust is de wind bijna weg, bij bliksem, schokgolven en uiteenspatten wordt hij
    duidelijk luider.
+8. **Wolken doven rustig uit in plaats van uit elkaar te spatten.** Genoeg treffers
+   (`hits ≥ limit`) starten nog steeds het einde van een wolk, maar nu zonder flits,
+   schokgolf en wegvliegende stippen: de wolk vervaagt in 5 s (voorheen 3 s) en er
+   verschijnt later elders een nieuwe. Geluid: een zachte lage luchtzucht (5 s) met
+   een heel zachte verre rol, geen knal. Omdat er niets meer uit elkaar spat is
+   `chaos` altijd 0: het vibrato blijft altijd rustig en de wilde trilling is
+   uitgeschakeld. Punten 2–6 hierboven (explosie-geluid en nawerking) zijn daarmee
+   niet meer van toepassing op deel 2; ze blijven staan als geschiedenis.
 
 ### Metingen (headless Chromium, Playwright)
 Deel 2, `?seed=5` en `?fragiel=1`: geen scriptfouten, geen clipping,
