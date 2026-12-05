@@ -73,6 +73,12 @@ Verzoek: *rustig vibrato, behalve als alles uit elkaar spat.*
    260 Hz; galmterugkoppeling 0,4. **Status:** oorzaak niet vastgesteld; de ingreep
    is een aanname (abrupt afkappen). Mogelijke andere oorzaak: drukte op de
    hoofdthread bij het opnieuw opbouwen van een wolk — niet gemeten.
+5. **Feedback: onnatuurlijke stilte na de explosie.** De zachtere uitloop (stap 4)
+   liet het geluid aan het eind te abrupt wegvallen. Nu volgt na de klap een
+   “nawerking”: twee verre, zachtere donderrollen na ca. 3–5 s en 7–10 s, en een
+   windbed dat ca. 10 s langzaam wegtrekt (`afterHeat`, tijdconstante ~10 s; wind-
+   basis iets hoger, 0,003). Piek 0,29 bij `?fragiel=1`, 0,9 % onder 100 Hz.
+   Hoe natuurlijk het klinkt moet op een telefoon beoordeeld worden.
 
 ### Metingen (headless Chromium, Playwright)
 Deel 2, `?seed=5` en `?fragiel=1`: geen scriptfouten, geen clipping,

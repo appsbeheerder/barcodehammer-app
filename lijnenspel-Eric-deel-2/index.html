@@ -40,7 +40,7 @@
 
   var canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
   var W, H, dpr, groundY;
-  var clouds = [], bolts = [], rings = [], flash = 0, nextEvent = 2, burstHeat = 0;
+  var clouds = [], bolts = [], rings = [], flash = 0, nextEvent = 2, burstHeat = 0, afterHeat = 0;
   var touch = null;
 
   function makeCloud(i, cols, rows) {
@@ -121,7 +121,7 @@
   }
 
   function burst(c, t) {
-    var m = center(c, t); c.state = 1; c.st = 0; flash = Math.max(flash, 0.2); burstHeat = Math.min(2, burstHeat + 0.7); audio.burst(m);
+    var m = center(c, t); c.state = 1; c.st = 0; flash = Math.max(flash, 0.2); burstHeat = Math.min(2, burstHeat + 0.7); afterHeat = Math.min(1.5, afterHeat + 0.6); audio.burst(m);
     rings.push({ x: m[0], y: m[1], r: 0, a: 1, src: c });
     c.pts.forEach(function (p) {
       var dx = p.x - m[0], dy = p.y - m[1], d = Math.hypot(dx, dy) || 1, v = 160 + rnd() * 380;
@@ -234,7 +234,7 @@
     ring: function (m, k) { if (!this.on) return; this.whoosh(150, 520, 1.8, 0.1 * (k || 1), m[0], 0, 0.5); this.thunder(m[0], 0.12 * (k || 1), 1.6, 0.1); },
     hit: function (m) { if (!this.on) return; this.thunder(m[0], 0.12, 1.1, 0); this.whoosh(500, 1400, 0.6, 0.025, m[0], 0, 0.3); },
     burst: function (m) {
-      if (!this.on) return; this.crack(m[0], 0.07); this.thunder(m[0], 0.26, 4.5, 0.08); this.whoosh(1800, 250, 2.4, 0.05, m[0], 0.05, 0.2);
+      if (!this.on) return; this.crack(m[0], 0.07); this.thunder(m[0], 0.26, 5.5, 0.08); this.thunder(m[0] + (rnd() - 0.5) * W * 0.6, 0.09, 6, 3 + rnd() * 2); this.thunder(m[0] + (rnd() - 0.5) * W * 0.6, 0.05, 6, 7 + rnd() * 3); this.whoosh(1800, 250, 2.4, 0.05, m[0], 0.05, 0.2);
     },
     birth: function (m) { if (!this.on) return; this.whoosh(250, 800, 3, 0.05, m[0], 0, 0.7); },
     update: function (t) {
@@ -246,8 +246,8 @@
       this.vib1.gain.setTargetAtTime(10 * (1 - Math.min(1, chaos * 1.5)), ct, 0.3);  // rustig vibrato verdwijnt bij uit elkaar spatten
       this.vib2.gain.setTargetAtTime(95 * chaos, ct, 0.2);                           // wilde trilling neemt het over
       var gs = Math.sin(ct * 0.23) + 0.7 * Math.sin(ct * 0.61 + 1.7) + 0.5 * Math.sin(ct * 1.43 + 0.4), gust = Math.pow(Math.max(0, (gs + 0.6) / 2.2), 2.2);   // lange windstiltes en felle vlagen
-      this.nGain.gain.setTargetAtTime(this.enabled ? 0.002 + 0.028 * gust + 0.008 * charge + 0.025 * chaos : 0, ct, 0.4);
-      this.nFilter.frequency.setTargetAtTime(250 + 900 * gust + 500 * charge + 900 * chaos, ct, 0.4);
+      this.nGain.gain.setTargetAtTime(this.enabled ? 0.003 + 0.028 * gust + 0.008 * charge + 0.025 * chaos + 0.02 * Math.min(1, afterHeat) : 0, ct, 0.8);
+      this.nFilter.frequency.setTargetAtTime(250 + 900 * gust + 500 * charge + 900 * chaos + 500 * Math.min(1, afterHeat), ct, 0.8);
       this.dFilter.frequency.setTargetAtTime(500 + 700 * charge, ct, 0.5);
       if (ct - this.lv < 0.2) return; this.lv = ct;                                  // wolkstemmen: 5x per seconde
       for (i = 0; i < n; i++) {
@@ -265,7 +265,7 @@
     if (!run) return;
     if (now - last < 28) { requestAnimationFrame(loop); return; }
     var dt = Math.min(0.05, (now - last) / 1000); last = now; var t = now / 1000;
-    burstHeat *= Math.exp(-dt * 0.3);
+    burstHeat *= Math.exp(-dt * 0.3); afterHeat *= Math.exp(-dt * 0.1);
 
     if ((nextEvent -= dt) < 0) { randomEvent(t); nextEvent = 3 + rnd() * 5; }
     clouds.forEach(function (c) { c.charge = Math.min(1, c.charge + dt * (0.018 + rnd() * 0.006)); c.kick *= Math.exp(-3 * dt); });
